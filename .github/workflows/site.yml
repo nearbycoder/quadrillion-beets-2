@@ -35,8 +35,16 @@ jobs:
       - name: Add the game
         env:
           GH_TOKEN: ${{ github.token }}
+        # Take the web version from the newest published game release (a v* tag), not from whichever release
+        # is marked latest: publishing the trailer release would otherwise leave the site without the game.
         run: |
-          gh release download -p QuadrillionBeets2-Web.zip
+          tag=$(gh release list --exclude-drafts --exclude-pre-releases -L 50 --json tagName,publishedAt \
+            -q '[.[] | select(.tagName | startswith("v"))] | sort_by(.publishedAt) | last | .tagName // empty')
+          if [ -z "$tag" ]; then
+            echo "::error::No published game release (v*) yet. Publish one with QuadrillionBeets2-Web.zip, then run this again."
+            exit 1
+          fi
+          gh release download "$tag" -p QuadrillionBeets2-Web.zip
           unzip -q QuadrillionBeets2-Web.zip -d site/play
       - name: Add the trailer
         env:
