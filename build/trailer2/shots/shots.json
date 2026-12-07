@@ -1,0 +1,366 @@
+[
+ {
+  "name": "A01",
+  "list": "town",
+  "section": "A",
+  "seconds": 6,
+  "purpose": "slow push through the dead square at walking height, every lamp dark"
+ },
+ {
+  "name": "A02",
+  "list": "town",
+  "section": "A",
+  "seconds": 5,
+  "purpose": "one lamp post dying: it catches, buzzes and goes out (the grid sputtering)"
+ },
+ {
+  "name": "A03",
+  "list": "town",
+  "section": "A",
+  "seconds": 5,
+  "purpose": "Bolt's radio mast on Turbine Ridge against the night: slow orbit up its height, the signal's source"
+ },
+ {
+  "name": "A04",
+  "list": "town",
+  "section": "A",
+  "seconds": 5,
+  "purpose": "dead power lines across the Ridge: low under the wires, long lens, the poles marching off"
+ },
+ {
+  "name": "A05",
+  "list": "town",
+  "section": "A",
+  "seconds": 5,
+  "purpose": "the dead Beetaloo from Beetsburg, 9-degree long lens, sputtering red and cyan on the horizon"
+ },
+ {
+  "name": "B01",
+  "list": "town",
+  "section": "B",
+  "seconds": 4,
+  "purpose": "THE STUDIO: Bolt at his charging dock, locked-off broadcast camera, a cold monitor light on him, power off"
+ },
+ {
+  "name": "B02",
+  "list": "town",
+  "section": "B",
+  "seconds": 4,
+  "purpose": "ARCHIVE: the Big Zap. Lightning hammers the Beetaloo from a storm sky (graded as found footage)"
+ },
+ {
+  "name": "B03",
+  "list": "town",
+  "section": "B",
+  "seconds": 5,
+  "purpose": "every volt into the ground: a strike in a field at night and the beets burst up from it in a ring, glowing"
+ },
+ {
+  "name": "B04",
+  "list": "town",
+  "section": "B",
+  "seconds": 5,
+  "purpose": "256,088: a crane up off the soil over the Bog's biggest field at dawn, rows to the horizon (the counter rolls in the edit)"
+ },
+ {
+  "name": "C01",
+  "list": "town",
+  "section": "C",
+  "seconds": 4.5,
+  "purpose": "LIVE FROM Town Hall steps: mayor, news-remote framing (crash zoom in, handheld, off-centre for the lower-third)"
+ },
+ {
+  "name": "C02",
+  "list": "town",
+  "section": "C",
+  "seconds": 4.5,
+  "purpose": "LIVE FROM the Shed: tilly, news-remote framing (crash zoom in, handheld, off-centre for the lower-third)"
+ },
+ {
+  "name": "C03",
+  "list": "town",
+  "section": "C",
+  "seconds": 4.5,
+  "purpose": "LIVE FROM the substation: trix, news-remote framing (crash zoom in, handheld, off-centre for the lower-third)"
+ },
+ {
+  "name": "C04",
+  "list": "town",
+  "section": "C",
+  "seconds": 4.5,
+  "purpose": "LIVE FROM the lab, Turbine Ridge: prof, news-remote framing (crash zoom in, handheld, off-centre for the lower-third)"
+ },
+ {
+  "name": "C05",
+  "list": "town",
+  "section": "C",
+  "seconds": 4.5,
+  "purpose": "LIVE FROM under the willow, Soggy Bottom Bog: mother, news-remote framing (crash zoom in, handheld, off-centre for the lower-third)"
+ },
+ {
+  "name": "C06",
+  "list": "town",
+  "section": "C",
+  "seconds": 4.5,
+  "purpose": "LIVE FROM the docks, Brine Beach: captain, news-remote framing (crash zoom in, handheld, off-centre for the lower-third)"
+ },
+ {
+  "name": "C07",
+  "list": "town",
+  "section": "C",
+  "seconds": 4.5,
+  "purpose": "LIVE FROM base camp, Frostbeet Peaks: sven, news-remote framing (crash zoom in, handheld, off-centre for the lower-third)"
+ },
+ {
+  "name": "C08",
+  "list": "town",
+  "section": "C",
+  "seconds": 4.5,
+  "purpose": "LIVE FROM Borscht Canyon: dusty, news-remote framing (crash zoom in, handheld, off-centre for the lower-third)"
+ },
+ {
+  "name": "D01",
+  "list": "late",
+  "section": "D",
+  "seconds": 2.6,
+  "purpose": "SURGE POV: ZapHoe, then a whip pan out (the cut lands on the next shot's whip in)"
+ },
+ {
+  "name": "D02",
+  "list": "late",
+  "section": "D",
+  "seconds": 2.6,
+  "purpose": "SURGE POV: Scythe, then a whip pan out (the cut lands on the next shot's whip in)"
+ },
+ {
+  "name": "D03",
+  "list": "late",
+  "section": "D",
+  "seconds": 2.6,
+  "purpose": "SURGE POV: Lasso, then a whip pan out (the cut lands on the next shot's whip in)"
+ },
+ {
+  "name": "D04",
+  "list": "late",
+  "section": "D",
+  "seconds": 2.6,
+  "purpose": "SURGE POV: Magnet, then a whip pan out (the cut lands on the next shot's whip in)"
+ },
+ {
+  "name": "D05",
+  "list": "late",
+  "section": "D",
+  "seconds": 2.6,
+  "purpose": "SURGE POV: WaterCannon, then a whip pan out (the cut lands on the next shot's whip in)"
+ },
+ {
+  "name": "D06",
+  "list": "late",
+  "section": "D",
+  "seconds": 2.6,
+  "purpose": "SURGE POV: MoleBot, then a whip pan out (the cut lands on the next shot's whip in)"
+ },
+ {
+  "name": "D07",
+  "list": "late",
+  "section": "D",
+  "seconds": 2.6,
+  "purpose": "SURGE POV: BoomBox, then a whip pan out (the cut lands on the next shot's whip in)"
+ },
+ {
+  "name": "D08",
+  "list": "late",
+  "section": "D",
+  "seconds": 2.6,
+  "purpose": "SURGE POV: TornadoJar, then a whip pan out (the cut lands on the next shot's whip in)"
+ },
+ {
+  "name": "D09",
+  "list": "late",
+  "section": "D",
+  "seconds": 2.6,
+  "purpose": "SURGE POV: ThunderRod, then a whip pan out (the cut lands on the next shot's whip in)"
+ },
+ {
+  "name": "D10",
+  "list": "late",
+  "section": "D",
+  "seconds": 2.6,
+  "purpose": "SURGE POV: Tractor, then a whip pan out (the cut lands on the next shot's whip in)"
+ },
+ {
+  "name": "D11",
+  "list": "late",
+  "section": "D",
+  "seconds": 4,
+  "purpose": "robots: a low Dutch-angle dolly beside a column of Pluckers, Collectors and Haulers rolling at camera speed"
+ },
+ {
+  "name": "D12",
+  "list": "late",
+  "section": "D",
+  "seconds": 4,
+  "purpose": "drones: lying on our back in the grass as a fleet of Drones flies over, low to high"
+ },
+ {
+  "name": "D13",
+  "list": "late",
+  "section": "D",
+  "seconds": 1.6,
+  "purpose": "12 LANDS 01/12: Allotments, a fast low drone pass with a roll (one beat each in the cut)"
+ },
+ {
+  "name": "D14",
+  "list": "late",
+  "section": "D",
+  "seconds": 1.6,
+  "purpose": "12 LANDS 02/12: Sugarbeet Prairie, a fast low drone pass with a roll (one beat each in the cut)"
+ },
+ {
+  "name": "D15",
+  "list": "late",
+  "section": "D",
+  "seconds": 1.6,
+  "purpose": "12 LANDS 03/12: Wobbly Orchard, a fast low drone pass with a roll (one beat each in the cut)"
+ },
+ {
+  "name": "D16",
+  "list": "late",
+  "section": "D",
+  "seconds": 1.6,
+  "purpose": "12 LANDS 04/12: Soggy Bottom Bog, a fast low drone pass with a roll (one beat each in the cut)"
+ },
+ {
+  "name": "D17",
+  "list": "late",
+  "section": "D",
+  "seconds": 1.6,
+  "purpose": "12 LANDS 05/12: Turbine Ridge, a fast low drone pass with a roll (one beat each in the cut)"
+ },
+ {
+  "name": "D18",
+  "list": "late",
+  "section": "D",
+  "seconds": 1.6,
+  "purpose": "12 LANDS 06/12: Brine Beach, a fast low drone pass with a roll (one beat each in the cut)"
+ },
+ {
+  "name": "D19",
+  "list": "late",
+  "section": "D",
+  "seconds": 1.6,
+  "purpose": "12 LANDS 07/12: Frostbeet Peaks, a fast low drone pass with a roll (one beat each in the cut)"
+ },
+ {
+  "name": "D20",
+  "list": "late",
+  "section": "D",
+  "seconds": 1.6,
+  "purpose": "12 LANDS 08/12: Borscht Canyon, a fast low drone pass with a roll (one beat each in the cut)"
+ },
+ {
+  "name": "D21",
+  "list": "late",
+  "section": "D",
+  "seconds": 1.6,
+  "purpose": "12 LANDS 09/12: The Underroot, a fast low drone pass with a roll (one beat each in the cut)"
+ },
+ {
+  "name": "D22",
+  "list": "late",
+  "section": "D",
+  "seconds": 1.6,
+  "purpose": "12 LANDS 10/12: Volt Island, a fast low drone pass with a roll (one beat each in the cut)"
+ },
+ {
+  "name": "D23",
+  "list": "late",
+  "section": "D",
+  "seconds": 1.6,
+  "purpose": "12 LANDS 11/12: Smuggler's Cove, a fast low drone pass with a roll (one beat each in the cut)"
+ },
+ {
+  "name": "D24",
+  "list": "late",
+  "section": "D",
+  "seconds": 1.6,
+  "purpose": "12 LANDS 12/12: Summit Patch, a fast low drone pass with a roll (one beat each in the cut)"
+ },
+ {
+  "name": "E01",
+  "list": "town",
+  "section": "E",
+  "seconds": 5,
+  "purpose": "the eight Thunder Stones woken by lightning, a broadcast-helicopter spiral down over the square"
+ },
+ {
+  "name": "E02",
+  "list": "town",
+  "section": "E",
+  "seconds": 6,
+  "purpose": "the Storm Bridge heaves up out of the sea, from the waterline, rain and lightning"
+ },
+ {
+  "name": "F01",
+  "list": "town",
+  "section": "F",
+  "seconds": 7,
+  "purpose": "THE MONEY SHOT: the power comes back from the square in a ring, lamps and windows stutter on, the crane rises and pulls back over Beetsburg"
+ },
+ {
+  "name": "F02",
+  "list": "town",
+  "section": "F",
+  "seconds": 5,
+  "purpose": "A01 again with the power coming back: the wave runs up the square past the camera, lamp by lamp, to the Town Hall"
+ },
+ {
+  "name": "F03",
+  "list": "town",
+  "section": "F",
+  "seconds": 4,
+  "purpose": "the Ridge wakes: the lab lights up from the inside, the turbines turning behind"
+ },
+ {
+  "name": "F05",
+  "list": "town",
+  "section": "F",
+  "seconds": 4,
+  "purpose": "DJ Shallot takes over the broadcast: live from Volt Island, fireworks behind, crash zoom"
+ },
+ {
+  "name": "F06",
+  "list": "town",
+  "section": "F",
+  "seconds": 8,
+  "purpose": "the whole island in golden light as the power ring races out to the coast, the Beetaloo blazing (TR2-C: was night to morning)"
+ },
+ {
+  "name": "F07",
+  "list": "late",
+  "section": "F",
+  "seconds": 5,
+  "purpose": "the colour flood: robots and drones crossing the Prairie in full sun, a crane up into a sky of flying beets"
+ },
+ {
+  "name": "G01",
+  "list": "town",
+  "section": "G",
+  "seconds": 8,
+  "purpose": "end plate under the logo: Beetsburg at blue hour with every light on, a slow drift (darkened in the edit)"
+ },
+ {
+  "name": "G02",
+  "list": "town",
+  "section": "G",
+  "seconds": 7,
+  "purpose": "the studio again, power on: Bolt signs off, warm lamplight now instead of the cold monitor"
+ },
+ {
+  "name": "F04",
+  "list": "town",
+  "section": "F",
+  "seconds": 6,
+  "purpose": "the Beetaloo from underneath: a worm's-eye looking straight up its side as it glows from the bottom up"
+ }
+]

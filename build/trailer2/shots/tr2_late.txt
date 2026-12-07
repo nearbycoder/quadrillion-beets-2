@@ -1,0 +1,309 @@
+new
+wait 1
+load @REPO@/game/Assets/Scripts/Dev/LateSaves/busy_late.json
+wait 3
+hud 0
+quality 3
+hour 11
+wait 2
+tool ZapHoe
+tool Scythe
+tool Lasso
+tool Magnet
+tool WaterCannon
+tool MoleBot
+tool BoomBox
+tool TornadoJar
+tool ThunderRod
+tool Tractor
+maxall
+ability
+# D01: SURGE POV: ZapHoe, then a whip pan out (the cut lands on the next shot's whip in)
+storm 0
+clear
+fire 0
+spin 0 0
+go 212.45 -33.58 0 12
+equip ZapHoe
+wait 1
+film D01 2.6
+ hand .1
+ at .15 fire 1
+ at 1.85 spin 16 0
+ at 2.5 spin 0 0
+end
+# D02: SURGE POV: Scythe, then a whip pan out (the cut lands on the next shot's whip in)
+storm 0
+clear
+fire 0
+spin 0 0
+go 85.2 95.41 47 12
+equip Scythe
+wait 1
+film D02 2.6
+ hand .1
+ at .15 fire 1
+ at 1.85 spin -16 0
+ at 2.5 spin 0 0
+end
+# D03: SURGE POV: Lasso, then a whip pan out (the cut lands on the next shot's whip in)
+storm 0
+clear
+fire 0
+spin 0 0
+go 194.37 -74.75 94 12
+equip Lasso
+wait 1
+film D03 2.6
+ hand .1
+ at .15 fire 1
+ at 1.85 spin 16 0
+ at 2.5 spin 0 0
+end
+# D04: SURGE POV: Magnet, then a whip pan out (the cut lands on the next shot's whip in)
+storm 0
+clear
+fire 0
+spin 0 0
+go 33.19 -78.64 141 22
+equip Magnet
+film D04 2.6
+ hand .1
+ at .15 fire 1
+ at 1.85 spin -16 0
+ at 2.5 spin 0 0
+end
+# D05: SURGE POV: WaterCannon, then a whip pan out (the cut lands on the next shot's whip in)
+storm 0
+clear
+fire 0
+spin 0 0
+go 7.82 -141.83 188 12
+equip WaterCannon
+wait 1
+film D05 2.6
+ hand .1
+ at .15 fire 1
+ at 1.85 spin 16 0
+ at 2.5 spin 0 0
+end
+# D06: SURGE POV: MoleBot, then a whip pan out (the cut lands on the next shot's whip in)
+storm 0
+clear
+fire 0
+spin 0 0
+go 93.49 144.51 235 22
+equip MoleBot
+film D06 2.6
+ hand .1
+ at .15 fire 1
+ at 1.85 spin -16 0
+ at 2.5 spin 0 0
+end
+# D07: SURGE POV: BoomBox, then a whip pan out (the cut lands on the next shot's whip in)
+storm 0
+clear
+fire 0
+spin 0 0
+go -123.91 13.5 282 22
+equip BoomBox
+film D07 2.6
+ hand .1
+ at .15 fire 1
+ at 1.85 spin 16 0
+ at 2.5 spin 0 0
+end
+# D08: SURGE POV: TornadoJar, then a whip pan out (the cut lands on the next shot's whip in)
+storm 0
+clear
+fire 0
+spin 0 0
+go -245.69 94.61 329 22
+equip TornadoJar
+film D08 2.6
+ hand .1
+ at .15 fire 1
+ at 1.85 spin -16 0
+ at 2.5 spin 0 0
+end
+# D09: SURGE POV: ThunderRod, then a whip pan out (the cut lands on the next shot's whip in)
+storm 0
+clear
+fire 0
+spin 0 0
+go 203.81 -145.96 16 22
+equip ThunderRod
+film D09 2.6
+ hand .1
+ at .15 fire 1
+ at 1.85 spin 16 0
+ at 2.5 spin 0 0
+end
+# D10: SURGE POV: Tractor, then a whip pan out (the cut lands on the next shot's whip in)
+storm 0
+clear
+fire 0
+spin 0 0
+go 122.9 -84.04 63 22
+equip Tractor
+film D10 2.6
+ hand .1
+ at .15 fire 1
+ at 1.85 spin -16 0
+ at 2.5 spin 0 0
+end
+# D11: robots: a low Dutch-angle dolly beside a column of Pluckers, Collectors and Haulers rolling at camera speed
+storm 0
+clear
+fire 0
+spin 0 0
+film D11 4
+ hand .15
+ at -.3 march 100 2 1 0 6 4 2.4 6
+ key 0 96 g2.2 -4 100 g.8 5 44 10
+ key 4 116 g2.4 -4 120 g.8 5 46 7
+end
+# D12: drones: lying on our back in the grass as a fleet of Drones flies over, low to high
+storm 0
+clear
+fire 0
+spin 0 0
+film D12 4
+ hand .1
+ at -.4 march 92 -10 0 1 5 3 4 7 air
+ key 0 92 g.4 6 92 g10 -6 62 0
+ key 4 92 g.4 6 92 g14 14 66 25
+end
+# D13: 12 LANDS 01/12: Allotments, a fast low drone pass with a roll (one beat each in the cut)
+storm 0
+clear
+fire 0
+spin 0 0
+film D13 1.6
+ hand .2
+ key 0 -33.58 g18 -20.47 -76.81 g1 -36.2 64 9
+ key 1.6 -61.77 g7 -30.73 -76.81 g1 -36.2 70 -3.6
+end
+# D14: 12 LANDS 02/12: Sugarbeet Prairie, a fast low drone pass with a roll (one beat each in the cut)
+storm 0
+clear
+fire 0
+spin 0 0
+film D14 1.6
+ hand .2
+ key 0 202.1 g18 18.24 212.45 g1 -26.58 64 -9
+ key 1.6 208.85 g7 -10.99 212.45 g1 -26.58 70 3.6
+end
+# D15: 12 LANDS 03/12: Wobbly Orchard, a fast low drone pass with a roll (one beat each in the cut)
+storm 0
+clear
+fire 0
+spin 0 0
+film D15 1.6
+ hand .2
+ key 0 42 g18 135.69 87.75 g1 140.5 64 9
+ key 1.6 71.84 g7 138.82 87.75 g1 140.5 70 -3.6
+end
+# D16: 12 LANDS 04/12: Soggy Bottom Bog, a fast low drone pass with a roll (one beat each in the cut)
+storm 0
+clear
+fire 0
+spin 0 0
+film D16 1.6
+ hand .2
+ key 0 -160.07 g18 -0.62 -159.27 g1 45.38 64 -9
+ key 1.6 -159.55 g7 29.38 -159.27 g1 45.38 70 3.6
+end
+# D17: 12 LANDS 05/12: Turbine Ridge, a fast low drone pass with a roll (one beat each in the cut)
+storm 0
+clear
+fire 0
+spin 0 0
+film D17 1.6
+ hand .2
+ key 0 -29.25 g18 198.55 -74.81 g1 204.95 64 9
+ key 1.6 -58.96 g7 202.73 -74.81 g1 204.95 70 -3.6
+end
+# D18: 12 LANDS 06/12: Brine Beach, a fast low drone pass with a roll (one beat each in the cut)
+storm 0
+clear
+fire 0
+spin 0 0
+film D18 1.6
+ hand .2
+ key 0 -83.91 g18 -119.03 -95.82 g1 -163.46 64 -9
+ key 1.6 -91.68 g7 -148 -95.82 g1 -163.46 70 3.6
+end
+# D19: 12 LANDS 07/12: Frostbeet Peaks, a fast low drone pass with a roll (one beat each in the cut)
+storm 0
+clear
+fire 0
+spin 0 0
+film D19 1.6
+ hand .2
+ key 0 -260.7 g18 -153.47 -289.02 g1 -117.22 64 9
+ key 1.6 -279.17 g7 -129.83 -289.02 g1 -117.22 70 -3.6
+end
+# D20: 12 LANDS 08/12: Borscht Canyon, a fast low drone pass with a roll (one beat each in the cut)
+storm 0
+clear
+fire 0
+spin 0 0
+film D20 1.6
+ hand .2
+ key 0 237.4 g18 -135.56 259.7 g1 -95.33 64 -9
+ key 1.6 251.94 g7 -109.33 259.7 g1 -95.33 70 3.6
+end
+# D21: 12 LANDS 09/12: The Underroot, a fast low drone pass with a roll (one beat each in the cut)
+storm 0
+clear
+fire 0
+spin 0 0
+film D21 1.6
+ hand .2
+ key 0 -292.07 -33 -372.3 -319.58 -44 -352.31 66 9
+ key 1.6 -308.25 -38 -360.54 -319.58 -44 -352.31 70 -3.6
+end
+# D22: 12 LANDS 10/12: Volt Island, a fast low drone pass with a roll (one beat each in the cut)
+storm 0
+clear
+fire 0
+spin 0 0
+film D22 1.6
+ hand .2
+ key 0 425.48 g18 26.64 394.11 g1 -7.01 64 -9
+ key 1.6 405.02 g7 4.69 394.11 g1 -7.01 70 3.6
+end
+# D23: 12 LANDS 11/12: Smuggler's Cove, a fast low drone pass with a roll (one beat each in the cut)
+storm 0
+clear
+fire 0
+spin 0 0
+film D23 1.6
+ hand .2
+ key 0 -109.89 g30 -252.52 -83.89 g1 -207.49 60 9
+ key 1.6 -97.89 g15 -231.74 -83.89 g1 -207.49 66 -3.6
+end
+# D24: 12 LANDS 12/12: Summit Patch, a fast low drone pass with a roll (one beat each in the cut)
+storm 0
+clear
+fire 0
+spin 0 0
+film D24 1.6
+ hand .2
+ key 0 -337.36 g18 1.53 -298.78 g1 26.58 64 -9
+ key 1.6 -312.2 g7 17.87 -298.78 g1 26.58 70 3.6
+end
+# F07: the colour flood: robots and drones crossing the Prairie in full sun, a crane up into a sky of flying beets
+storm 0
+clear
+fire 0
+spin 0 0
+film F07 5
+ hand .12
+ at -.3 march 150 -40 0 1 5 3 3.2 6
+ at -.3 march 140 -40 0 1 4 2 4 7 air
+ at .6 tr suck 160 -30 22 30 150 12 -10
+ key 0 132 g1 -58 160 g2 -30 52
+ key 5 128 g16 -70 165 g3 -20 58
+end

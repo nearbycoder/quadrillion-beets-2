@@ -1,0 +1,93 @@
+new
+wait 1
+hud 0
+quality 3
+hour 10
+wait 2
+film RC_TUNNEL 3.2
+ sky morning
+ at 0 tr2 express 11.2 6 10 3.2
+ key 0 -173.60 5.89 -23.78 -182.71 4.57 -28.99 38
+ key 3.2 -173.60 5.89 -23.78 -177.82 4.61 -27.95 38
+end
+tr2 expressoff
+film RC_SIDE 4
+ sky morning
+ at 0 tr2 express 36 4 4 4
+ key 0 -157.18 6.13 -19.27 -156.30 5.03 -23.38 42
+ key 4 -155.22 6.16 -18.85 -154.35 5.06 -22.96 42
+end
+tr2 expressoff
+film RC_WHEELS_L 1
+ sky morning
+ at 0 tr2 expressat 46
+ key 0 -156.22 5.49 -20.91 -155.72 5.04 -23.25 34
+ key 1 -156.22 5.49 -20.91 -155.72 5.04 -23.25 34
+end
+tr2 expressoff
+film RC_WHEELS_R 1
+ sky morning
+ at 0 tr2 expressat 46
+ key 0 -155.22 5.49 -25.60 -155.72 5.04 -23.25 34
+ key 1 -155.22 5.49 -25.60 -155.72 5.04 -23.25 34
+end
+tr2 expressoff
+film RC_BEND_OUT 4
+ sky morning
+ at 0 tr2 express 84 3.5 3.5 4
+ key 0 -112.74 5.00 -22.21 -111.16 4.40 -16.42 42
+ key 4 -111.36 5.03 -22.65 -109.26 4.43 -17.04 42
+end
+tr2 expressoff
+film RC_BEND_IN 4
+ sky morning
+ at 0 tr2 express 84 3.5 3.5 4
+ key 0 -109.44 5.30 -10.15 -112.13 4.38 -16.18 44
+ key 4 -106.97 5.33 -10.95 -110.20 4.42 -16.71 44
+end
+tr2 expressoff
+film RC_OVER 1
+ sky morning
+ at 0 tr2 expressat 94.5
+ key 0 -112.12 21.38 -16.17 -112.13 4.38 -16.18 50
+ key 1 -112.12 21.38 -16.17 -112.13 4.38 -16.18 50
+end
+tr2 expressoff
+film RC_ENDON 1
+ sky morning
+ at 0 tr2 expressat 55
+ key 0 -136.74 5.71 -19.22 -144.56 5.05 -20.88 30
+ key 1 -136.74 5.71 -19.22 -144.56 5.05 -20.88 30
+end
+tr2 expressoff
+film RC_ENDON_BEND 1
+ sky morning
+ at 0 tr2 expressat 96
+ key 0 -103.44 5.50 -20.85 -110.20 4.42 -16.71 32
+ key 1 -103.44 5.50 -20.85 -110.20 4.42 -16.71 32
+end
+tr2 expressoff
+film RC_END 4
+ sky morning
+ at 0 tr2 express 78.0 5 3 4
+ key 0 -106.23 6.90 -26.68 -113.11 4.37 -15.98 44
+ key 4 -106.23 6.90 -26.68 -103.94 4.50 -19.80 44
+end
+tr2 expressoff
+tr npcs
+film RC_STATION 5
+ sky morning
+ at .3 tr train 0 4.5
+ key 0 -21.07 g1.4 -37.52 -21.69 g1 -30.95 45
+ key 5 -21.07 g1.4 -37.52 -23.39 g1 -29.89 45
+end
+tr2 railcheck
+new
+wait 1
+hud 0
+quality 3
+wait 2
+film RC_ARRIVAL 7
+ pre 19.6
+ at -19.6 scene arrival
+end

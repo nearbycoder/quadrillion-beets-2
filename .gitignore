@@ -7,8 +7,15 @@ game/[Uu]ser[Ss]ettings/
 game/*.csproj
 game/*.sln
 game/*.slnx
-# Builds
-build/
+# Builds (only the new trailer's pipeline, its fonts and its notes are kept)
+/build/*
+!/build/trailer2/
+/build/trailer2/*
+!/build/trailer2/src/
+!/build/trailer2/mk/
+!/build/trailer2/fonts/
+!/build/trailer2/shots/
+!/build/trailer2/*.md
 # The recorded soundtrack goes in the game, not in the repository (see blender/music.py)
 game/Assets/Score/
 game/Assets/Score.meta

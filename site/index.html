@@ -15,14 +15,14 @@
 <meta property="og:image" content="https://nearbycoder.github.io/quadrillion-beets-2/img/card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Quadrillion Beets 2: Electric Beetaloo logo over Volt Island at dusk">
+<meta property="og:image:alt" content="The Quadrillion Beets 2: Electric Beetaloo logo on a Radio Beetsburg broadcast slate: on air, out now, free, with Bolt signing off on a monitor">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Quadrillion Beets 2: Electric Beetaloo">
 <meta name="twitter:description" content="256,088 supercharged beets, 20 tools, 12 lands and one dead power station. Free and open source.">
 <meta name="twitter:image" content="https://nearbycoder.github.io/quadrillion-beets-2/img/card.jpg">
 <link rel="icon" href="img/icon.png">
 <link rel="apple-touch-icon" href="img/icon.png">
-<link rel="preload" href="fonts/LilitaOne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ChakraPetch-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="media/hero.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
@@ -84,40 +84,44 @@
 <section class="trailer" id="trailer" aria-labelledby="trailer-h">
   <div class="wrap">
     <h2 id="trailer-h">Watch the trailer</h2>
-    <p class="sub">Ninety seconds of thunder, beets and one very proud robot. Sound on.</p>
-    <div class="film">
-      <video controls preload="none" playsinline poster="media/trailer.webp" src="trailer.mp4">
-        <track kind="captions" srclang="en" label="English" src="media/trailer.vtt">
-        <a href="trailer.mp4">Download the trailer</a>
-      </video>
+    <p class="sub">An emergency broadcast from a town with no power, read by its only robot. Stay tuned for the part where the lights come back on. Sound on.</p>
+    <div class="monitor">
+      <p class="station" aria-hidden="true"><span class="on">On air</span><span>Radio Beetsburg</span><b>88.8</b><small>FM</small></p>
+      <div class="film">
+        <video controls preload="none" playsinline poster="media/trailer.webp" src="trailer.mp4">
+          <track kind="captions" srclang="en" label="English" src="media/trailer.vtt">
+          <a href="trailer.mp4">Download the trailer</a>
+        </video>
+      </div>
+      <p class="slug" aria-hidden="true">Emergency broadcast · Bolt reporting</p>
     </div>
   </div>
 </section>
 
 <section class="story" id="story" aria-labelledby="story-h">
   <div class="wrap">
-    <p class="eyebrow">Previously, on Quadrillion Beets</p>
+    <p class="eyebrow">The story so far</p>
     <h2 id="story-h">The robots pulled up one last beet. It was wearing boots. It was you.</h2>
     <p class="sub">Now you're on the mainland, and the mainland has a problem.</p>
     <ol class="chapters">
       <li>
-        <img src="media/shots/z_storm.webp" width="1280" height="720" alt="Lightning strikes the sea beside the Beetaloo in a storm" loading="lazy">
+        <img src="media/shots/z_storm.webp" width="1280" height="720" alt="Lightning forks down over the dark Beetaloo on a stormy night" loading="lazy">
         <div><span class="num">1</span><h3>The Big Zap</h3>
         <p>A freak lightning storm hit the Beetaloo, the giant beet-shaped power station that runs the town of Beetsburg. Every volt in the grid went into the ground.</p></div>
       </li>
       <li>
-        <img src="media/shots/z_beetaloo.webp" width="1280" height="720" alt="The Beetaloo power station, dark, on its island at night" loading="lazy">
+        <img src="media/shots/z_beetaloo.webp" width="1280" height="720" alt="Beetsburg's town square at night with every lamp dark" loading="lazy">
         <div><span class="num">2</span><h3>A town in the dark</h3>
         <p>The lights are off, the town is broke and the Mayor is panicking. The soil, full of free electricity, did what soil does. It grew beets.</p>
         <button class="say" data-voice="cut_town_reveal_1" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Bolt: “It is usually on.”</button></div>
       </li>
       <li>
-        <img src="media/shots/z_stones.webp" width="1280" height="720" alt="Beams of light rise from the Thunder Stones around the town square at dusk" loading="lazy">
+        <img src="media/shots/z_stones.webp" width="1280" height="720" alt="Lightning strikes the Thunder Stones around the town square at night, beams of light rising from them" loading="lazy">
         <div><span class="num">3</span><h3>Eight Thunder Stones</h3>
         <p>Catch Mandrakes in the big fields and feed one to each Thunder Stone in the ring around the town square. Mother Mandrake will explain. Loudly.</p></div>
       </li>
       <li>
-        <video data-src="media/bridge.mp4" data-poster="media/bridge.webp" muted loop playsinline preload="none" aria-label="The Storm Bridge rises out of a stormy sea towards Volt Island"></video>
+        <video data-src="media/bridge.mp4" data-poster="media/bridge.webp" muted loop playsinline preload="none" aria-label="The Storm Bridge rises out of a stormy sea at dusk, seen from the waterline"></video>
         <div><span class="num">4</span><h3>The Storm Bridge</h3>
         <p>Wake all eight and a storm raises a bridge out of the sea to Volt Island, where four Volt Pylons and a big lever are waiting.</p></div>
       </li>
@@ -152,37 +156,37 @@
       </div>
       <div class="lands" aria-live="polite">
         <article class="land" id="land-town" data-area="town">
-          <img src="media/shots/a_town.webp" width="1280" height="720" alt="Beetsburg's town square, with the town hall, the Shed and the eight Thunder Stones" loading="lazy">
+          <img src="media/shots/a_town.webp" width="1280" height="720" alt="Beetsburg at night with its lights back on, the town hall, the Shed and the ring of Thunder Stones seen from above" loading="lazy">
           <div><h3>Beetsburg</h3><p class="facts">The town · no beets, all gossip</p>
           <p>The town square: the Shed, town hall, the station, the substation and the ring of Thunder Stones. Everyone you meet passes through here sooner or later.</p></div>
         </article>
         <article class="land" id="land-allotments" data-area="allotments">
-          <img src="media/shots/a_allotments.webp" width="1280" height="720" alt="A walled vegetable garden full of beets beside the town" loading="lazy">
+          <img src="media/shots/a_allotments.webp" width="1280" height="720" alt="A walled vegetable garden with a beet field inside its round wall" loading="lazy">
           <div><h3>0 · The Allotments</h3><p class="facts">1 field · 300 beets · where you start</p>
           <p>A walled vegetable garden, and where the Beet Express comes off the rails. Clear it and the garden gate opens into town.</p></div>
         </article>
         <article class="land" id="land-prairie" data-area="prairie">
-          <img src="media/shots/a_prairie.webp" width="1280" height="720" alt="Rolling grassland with beet fields, windpumps and the sea beyond" loading="lazy">
+          <img src="media/shots/a_prairie.webp" width="1280" height="720" alt="A beet field on green grassland below tall grey cliffs" loading="lazy">
           <div><h3>1 · Sugarbeet Prairie</h3><p class="facts">6 fields · 10,700 beets · the key is on its pedestal in the Shed</p>
           <p>Golden rolling grassland, windpumps and hay. The first big fields, and the first place your robots really earn their keep.</p></div>
         </article>
         <article class="land" id="land-orchard" data-area="orchard">
-          <img src="media/shots/a_orchard.webp" width="1280" height="720" alt="Hills of crooked fruit trees between beet fields" loading="lazy">
+          <img src="media/shots/a_orchard.webp" width="1280" height="720" alt="A beet field on a hill among rocks and crooked fruit trees" loading="lazy">
           <div><h3>2 · Wobbly Orchard</h3><p class="facts">5 fields · 16,000 beets · opened with the Prairie key</p>
           <p>Hills of crooked fruit trees, beehives and a cider press. “The bees have been informed. The bees do not care.”</p></div>
         </article>
         <article class="land" id="land-bog" data-area="bog">
-          <img src="media/shots/a_bog.webp" width="1280" height="720" alt="A marsh of willows, reeds and ponds below grey cliffs" loading="lazy">
+          <img src="media/shots/a_bog.webp" width="1280" height="720" alt="A long beet field below grey cliffs, willows beyond" loading="lazy">
           <div><h3>3 · Soggy Bottom Bog</h3><p class="facts">6 fields · 26,400 beets · opened with the Orchard key</p>
           <p>Boardwalks, reeds, fireflies, willows and ponds. Mother Mandrake lives deep inside, and she knows what the Thunder Stones want.</p></div>
         </article>
         <article class="land" id="land-ridge" data-area="ridge">
-          <img src="media/shots/a_ridge.webp" width="1280" height="720" alt="A high grassy plateau lined with white wind turbines" loading="lazy">
+          <img src="media/shots/a_ridge.webp" width="1280" height="720" alt="A beet field on a high grassy plateau with white wind turbines" loading="lazy">
           <div><h3>4 · Turbine Ridge</h3><p class="facts">5 fields · 27,500 beets · opened with the Bog key</p>
           <p>A high, windy plateau of wind turbines, with Professor Kohlrabi's lab and a broken mine lift that goes a very long way down.</p></div>
         </article>
         <article class="land" id="land-beach" data-area="beach">
-          <img src="media/shots/a_beach.webp" width="1280" height="720" alt="Beet fields on the sand at dusk, a lighthouse and a pirate ship beyond" loading="lazy">
+          <img src="media/shots/a_beach.webp" width="1280" height="720" alt="A beet field on the sand at dusk below red cliffs, the sea beyond" loading="lazy">
           <div><h3>5 · Brine Beach</h3><p class="facts">6 fields · 35,000 beets · opened with the Ridge key</p>
           <p>Sand, docks, a lighthouse, pickle barrels and Captain Redbeard's ship, which has not left the docks in some time.</p></div>
         </article>
@@ -267,7 +271,7 @@
     <h2 id="tools-h">Twenty ways to pull a beet</h2>
     <p class="sub">The first game's eight tools come back unchanged, so anything you mastered still works. The twelve new ones each do something the old ones can't. Upgrade one all the way and a Beet Soul unlocks its special ability.</p>
     <figure class="reel">
-      <video data-src="media/tools.mp4" data-poster="media/tools.webp" muted loop playsinline preload="none" aria-label="The Zap Hoe, Scythe, Lasso, Boom Box and Thunder Rod in action"></video>
+      <video data-src="media/tools.mp4" data-poster="media/tools.webp" muted loop playsinline preload="none" aria-label="The Tornado Jar, Water Cannon, Zap Hoe, Lasso and Thunder Rod in action"></video>
     </figure>
     <div class="filter" role="group" aria-label="Show tools">
       <button aria-pressed="true" data-show="all">All 20</button><button aria-pressed="false" data-show="new">12 new</button><button aria-pressed="false" data-show="old">8 returning</button>
@@ -310,7 +314,7 @@
         <figcaption><h3>Ride the Beet Rail</h3><p>Nine stations. Walk somewhere once and the train will take you back.</p></figcaption>
       </figure>
       <figure class="tile">
-        <video data-src="media/daynight.mp4" data-poster="media/daynight.webp" muted loop playsinline preload="none" aria-label="Beetsburg as the afternoon turns to night"></video>
+        <video data-src="media/daynight.mp4" data-poster="media/daynight.webp" muted loop playsinline preload="none" aria-label="Beetsburg as the afternoon turns to a stormy night and the lamps come on"></video>
         <figcaption><h3>Day, night and storms</h3><p>A 24-minute day. Beets glow after dark, and lightning knocks them loose.</p></figcaption>
       </figure>
       <figure class="tile">
@@ -454,14 +458,14 @@
     </div>
     <h3 class="shots-h">Screenshots</h3>
     <ul class="shots">
-      <li><a href="press/shots/a_volt.jpg"><img src="media/shots/a_volt-s.webp" width="480" height="270" alt="Volt Island and the Beetaloo" loading="lazy"></a></li>
-      <li><a href="press/shots/a_town.jpg"><img src="media/shots/a_town-s.webp" width="480" height="270" alt="Beetsburg" loading="lazy"></a></li>
-      <li><a href="press/shots/z_stones.jpg"><img src="media/shots/z_stones-s.webp" width="480" height="270" alt="The Thunder Stones waking" loading="lazy"></a></li>
+      <li><a href="press/shots/g_power.jpg"><img src="media/shots/g_power-s.webp" width="480" height="270" alt="The Beetaloo powered up at night, fireworks over it" loading="lazy"></a></li>
+      <li><a href="press/shots/a_town.jpg"><img src="media/shots/a_town-s.webp" width="480" height="270" alt="Beetsburg at night with its lights back on" loading="lazy"></a></li>
+      <li><a href="press/shots/z_stones.jpg"><img src="media/shots/z_stones-s.webp" width="480" height="270" alt="Lightning wakes the Thunder Stones" loading="lazy"></a></li>
+      <li><a href="press/shots/g_water.jpg"><img src="media/shots/g_water-s.webp" width="480" height="270" alt="The Water Cannon soaking a beet field, beets bursting up out of the soil under a red and white lighthouse" loading="lazy"></a></li>
+      <li><a href="press/shots/g_robots.jpg"><img src="media/shots/g_robots-s.webp" width="480" height="270" alt="Robots and drones at work" loading="lazy"></a></li>
+      <li><a href="press/shots/g_mandrakes.jpg"><img src="media/shots/g_mandrakes-s.webp" width="480" height="270" alt="Mandrakes bursting out of a field" loading="lazy"></a></li>
+      <li><a href="press/shots/g_bridge.jpg"><img src="media/shots/g_bridge-s.webp" width="480" height="270" alt="The Storm Bridge rising out of the sea at dusk" loading="lazy"></a></li>
       <li><a href="press/shots/a_underroot.jpg"><img src="media/shots/a_underroot-s.webp" width="480" height="270" alt="The Underroot" loading="lazy"></a></li>
-      <li><a href="press/shots/a_orchard.jpg"><img src="media/shots/a_orchard-s.webp" width="480" height="270" alt="Wobbly Orchard" loading="lazy"></a></li>
-      <li><a href="press/shots/a_canyon.jpg"><img src="media/shots/a_canyon-s.webp" width="480" height="270" alt="Borscht Canyon" loading="lazy"></a></li>
-      <li><a href="press/shots/a_beach.jpg"><img src="media/shots/a_beach-s.webp" width="480" height="270" alt="Brine Beach at dusk" loading="lazy"></a></li>
-      <li><a href="press/shots/z_beetaloo.jpg"><img src="media/shots/z_beetaloo-s.webp" width="480" height="270" alt="The dead Beetaloo at night" loading="lazy"></a></li>
     </ul>
   </div>
 </section>
@@ -472,7 +476,7 @@
     <img src="img/logo-640.webp" width="640" height="328" alt="" loading="lazy">
     <div>
       <p><b>Quadrillion Beets 2: Electric Beetaloo</b> by Josh Hamilton, made with Unity and Blender. The sequel to <a href="https://nearbycoder.github.io/quadrillion-beets/">Quadrillion Beets</a>, which began as a tribute to <i>Quadrillion Carrots</i>; not connected to the makers of that game.</p>
-      <p>Music, sound effects and voices made with ElevenLabs. Fonts: Lilita One, Fredoka and Nunito, under the Open Font License.</p>
+      <p>Music, sound effects and voices made with ElevenLabs. Fonts: Chakra Petch, Space Mono, DSEG7, Fredoka and Nunito, under the Open Font License.</p>
       <p class="links"><a href="https://github.com/nearbycoder/quadrillion-beets-2">GitHub</a> · <a href="support/">Player support</a> · <a href="privacy/">Privacy policy</a> · <a href="#press">Press kit</a> · <a href="https://buymeacoffee.com/nearbycoder">Buy me a coffee</a></p>
     </div>
   </div>

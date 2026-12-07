@@ -1,0 +1,137 @@
+# Lane MK: key-art stills for the marketing kit (App Store, site, poster, card, installer), a new game: the cast at
+# home, the town with its power on at night, the Thunder Stones, the Big Zap. Static cameras; mk.py keeps one frame.
+new
+wait 1
+hud 0
+quality 3
+hour 10
+wait 2
+# K_bolt: Bolt at his charging dock, power on, morning
+tr2 power on
+storm 0
+clear
+hour 10
+film K_bolt 1.6
+ sky morning
+ at .2 tr hello bolt
+ key 0 3.95 4.72 4.55 6 4.55 6 34
+ key 1.6 3.95 4.72 4.55 6 4.55 6 34
+end
+# K_mayor .. K_dusty: the cast at home, news-remote framing (off-centre for a lower-third)
+tr2 power on
+hour 10
+film K_mayor 1.6
+ sky morning
+ at .2 tr hello mayor
+ key 0 -7.98 6.13 24.76 -8.13 6.05 28.36 33
+ key 1.6 -7.98 6.13 24.76 -8.13 6.05 28.36 33
+end
+film K_tilly 1.6
+ sky morning
+ at -.3 tr fill 25.1 2 22.4 6 2.6 1 .92 .82
+ at .2 tr hello tilly
+ key 0 25.52 4.67 21.76 24.97 4.55 23.25 34
+ key 1.6 25.52 4.67 21.76 24.97 4.55 23.25 34
+end
+film K_trix 1.6
+ sky morning
+ at .2 tr hello trix
+ key 0 17.09 4.66 -15.32 18.7 4.58 -18.06 33
+ key 1.6 17.09 4.66 -15.32 18.7 4.58 -18.06 33
+end
+film K_prof 1.6
+ sky morning
+ at .2 tr hello prof
+ key 0 19.41 19.1 228.78 20.22 18.55 231.12 33
+ key 1.6 19.41 19.1 228.78 20.22 18.55 231.12 33
+end
+hour 19.3
+film K_mother 1.6
+ sky dusk
+ at .2 tr hello mother
+ key 0 -122.98 3.94 70.02 -126.01 3.86 72.75 34
+ key 1.6 -122.98 3.94 70.02 -126.01 3.86 72.75 34
+end
+hour 10
+film K_captain 1.6
+ sky morning
+ at .2 tr hello captain
+ key 0 -24.49 4.33 -180.31 -25.75 4.25 -183.2 33
+ key 1.6 -24.49 4.33 -180.31 -25.75 4.25 -183.2 33
+end
+film K_sven 1.6
+ sky morning
+ at .2 tr hello sven
+ key 0 -195.21 3.95 51.43 -198.02 3.87 53.06 33
+ key 1.6 -195.21 3.95 51.43 -198.02 3.87 53.06 33
+end
+film K_dusty 1.6
+ sky morning
+ at .2 tr hello dusty
+ key 0 139.56 3.33 -138.36 141.42 3.25 -141.42 33
+ key 1.6 139.56 3.33 -138.36 141.42 3.25 -141.42 33
+end
+# K_dj: DJ Shallot live from Volt Island at night, fireworks behind
+hour 23
+film K_dj 2.4
+ sky night
+ at -.35 storm 0
+ at -.6 tr2 finished 1
+ at -.5 tr npc dj 386.57 28.7 290
+ at -.4 tr lit 1
+ at -.3 tr fill 385.16 2 29.21 6 2.5 1 .5 .9
+ at -.3 tr fireworks 418.52 17.07 4 26 36 12 16
+ at .2 tr hello dj
+ at 2.3 tr2 finished 0
+ key 0 383.6 6.1 30.6 386.57 5.75 28.7 30
+ key 2.4 383.6 6.1 30.6 386.57 5.75 28.7 30
+end
+# K_townon: Beetsburg at night with every light on and the Thunder Stones lit, from crane height
+tr2 power on
+storm 0
+clear
+hour 22.5
+film K_townon 1
+ sky night
+ at -.35 storm 0
+ at -.4 tr wake
+ key 0 -14 g30 -60 2 g1 12 54
+ key 1 -14 g30 -60 2 g1 12 54
+end
+# K_square: the square at street level, night, power on, stones lit
+film K_square 1
+ sky night
+ at -.35 storm 0
+ at -.4 tr wake
+ key 0 -3 g1.6 -36 -2 g5 30 50
+ key 1 -3 g1.6 -36 -2 g5 30 50
+end
+# K_dark: the same square with the power off (story: a town in the dark)
+film K_dark 1
+ sky night
+ at -.35 storm 0
+ at -.4 tr2 power off
+ key 0 -2 g1.6 -30 -9 g3.6 34 44
+ key 1 -2 g1.6 -30 -9 g3.6 34 44
+end
+tr2 power on
+# K_plate: Beetsburg at blue hour, every light on (the end-slate plate)
+clear
+film K_plate 1
+ sky dusk
+ at -.4 hour 20.6
+ at -.35 storm 0
+ key 0 -40 g27 -59 0 g4 12 45
+ key 1 -40 g27 -59 0 g4 12 45
+end
+# K_stones: the eight Thunder Stones struck awake in a storm, from a news helicopter
+hour 23
+film K_stones 4
+ sky night
+ at -.4 storm 1
+ at .2 tr stones .3
+ key 0 22 g24 -14 0 g1 0 54 6
+ key 4 22 g24 -14 0 g1 0 54 6
+end
+storm 0
+clear

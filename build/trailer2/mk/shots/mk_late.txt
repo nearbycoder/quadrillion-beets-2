@@ -1,0 +1,154 @@
+# Lane MK: key-art stills from the busy late-game save: the Water Cannon, the robot crew and drones, the twelve lands,
+# Mandrakes, the Storm Bridge, the Big Zap and the Beetaloo powered up at night. Static cameras (POV for the tool); mk.py
+# keeps one frame of each (PICK).
+new
+wait 1
+load @REPO@/game/Assets/Scripts/Dev/LateSaves/busy_late.json
+wait 3
+hud 0
+quality 3
+hour 10.5
+wait 2
+tool ZapHoe
+tool Scythe
+tool Lasso
+tool Magnet
+tool WaterCannon
+tool MoleBot
+tool BoomBox
+tool TornadoJar
+tool ThunderRod
+tool Tractor
+maxall
+ability
+# T_water: the Water Cannon through the player's eyes, aimed so the burst of beets sits mid-frame under the lighthouse
+# and the sea ("go" lands a moment after it is given: wait first). Replaced the close Tornado Jar POV after lead review.
+storm 0
+clear
+fire 0
+go 7.82 -141.83 188 15
+equip WaterCannon
+wait 1.5
+film T_water 3.5
+ at .2 fire 1
+end
+fire 0
+clear
+equip Hand
+# R_robots: the robot crew with the beets cleared round them (Film draws beets taller, so robots in a planted field
+# vanish under the leaves), drones overhead
+film R_robots 2.4
+ sky morning
+ at -.3 bare 100 2 34
+ at -.3 march 100 2 1 0 7 6 2.3 5
+ at -.3 march 92 2 1 0 4 2 4 6 air
+ key 0 112.5 g.6 4.6 100 g1.6 1.5 46
+ key 2.4 112.5 g.6 4.6 100 g1.6 1.5 46
+end
+clear
+# L_*: the twelve lands, a low drone view of each
+film L_allotments 1
+ key 0 -52 g10 -27 -76.81 g1 -36.2 66 2
+ key 1 -52 g10 -27 -76.81 g1 -36.2 66 2
+end
+film L_prairie 1
+ key 0 206 g10 0 212.45 g1 -26.58 66 -2
+ key 1 206 g10 0 212.45 g1 -26.58 66 -2
+end
+film L_orchard 1
+ key 0 62 g10 138 87.75 g1 140.5 66 2
+ key 1 62 g10 138 87.75 g1 140.5 66 2
+end
+film L_bog 1
+ key 0 -159.7 g10 19 -159.27 g1 45.38 66 -2
+ key 1 -159.7 g10 19 -159.27 g1 45.38 66 -2
+end
+film L_ridge 1
+ key 0 -49 g10 201 -74.81 g1 204.95 66 2
+ key 1 -49 g10 201 -74.81 g1 204.95 66 2
+end
+film L_beach 1
+ sky dusk
+ key 0 -89 g10 -138 -95.82 g1 -163.46 66 -2
+ key 1 -89 g10 -138 -95.82 g1 -163.46 66 -2
+end
+film L_peaks 1
+ key 0 -150 62 -70 -280 30 20 52
+ key 1 -150 62 -70 -280 30 20 52
+end
+film L_canyon 1
+ key 0 140 g30 -120 190 g2 -171 52
+ key 1 140 g30 -120 190 g2 -171 52
+end
+film L_underroot 1
+ key 0 -302.8 -36 -364.5 -319.58 -44 -352.31 68 2
+ key 1 -302.8 -36 -364.5 -319.58 -44 -352.31 68 2
+end
+film L_volt 1
+ key 0 240 g30 -20 372 g8 10 50
+ key 1 240 g30 -20 372 g8 10 50
+end
+film L_cove 1
+ key 0 -70 30 -228 -88 1.6 -207 50
+ key 1 -70 30 -228 -88 1.6 -207 50
+end
+film L_summit 1
+ key 0 -325 72 20 -292 52 27 55
+ key 1 -325 72 20 -292 52 27 55
+end
+# M_mandrakes: Mandrakes burst out of a field and run (P5's set-up)
+tr nobots 130 -8 30
+film M_mandrakes 1.4
+ from -15 0
+ at -.5 mandrake 128 -8
+ at -.5 mandrake 129 -10
+ at -.5 mandrake 128 -5.5
+ at -.48 mandrake 126 -12
+ at -.48 mandrake 127 -7
+ at -.48 mandrake 125 -9
+ at -.46 mandrake 130 -6.5
+ at -.46 mandrake 130 -9.5
+ key 0 135 g1.1 -8 128 g.75 -8 50
+ key 1.4 135 g1.1 -8 128 g.75 -8 50
+end
+clear
+# B_rise: the Storm Bridge heaves up out of the sea at dusk, from the waterline
+hour 19.3
+film B_rise 4.5
+ sky dusk
+ expose .4
+ at -.4 storm 1
+ at -.3 tr bridge 0
+ at .1 tr rise 4
+ at 1 tr sky 290 0 10 6 4
+ key 0 281 1.8 -6 300 5 12 34
+ key 4.5 281 1.8 -6 300 5 12 34
+end
+storm 0
+clear
+# K_zap: the Big Zap, lightning hammering the dead Beetaloo (the late save's Beetaloo is dark until it is switched on)
+hour 23
+film K_zap 3
+ sky night
+ at -.4 storm 1
+ at -.3 tr lit 0
+ at .1 tr sky 372 0 10 6 2.6
+ at .4 tr strike 372 34 10
+ at 1.3 tr strike 368 30 12
+ at 2.2 tr strike 376 38 8
+ key 0 300 g5 44 372 g18 10 36
+ key 3 300 g5 44 372 g18 10 36
+end
+storm 0
+clear
+# V_beetaloo: the Beetaloo powered up at night from the Storm Bridge, on the right third, fireworks over it
+hour 22.5
+film V_beetaloo 2.6
+ sky night
+ expose .25
+ at -.4 tr bridge 1
+ at -.4 tr lit 1
+ at -.3 tr fireworks 372 10 5 30 44
+ key 0 300 g3 -2 372 g24 34 50
+ key 2.6 300 g3 -2 372 g24 34 50
+end

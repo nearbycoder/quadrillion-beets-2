@@ -4367,3 +4367,397 @@ left running. No audio was generated and no paid API was called. world.py is unt
 - The DJ's name tag sat offset in one batch shot. That is harness-only, not seen in play.
 - `edit.py`'s unseeded dither makes `segs.py` drift ±10% between renders. Measure with a seeded render, like
   `$W/seeded_draft.py`.
+
+## Lane TR2-A: "Radio Beetsburg" trailer pre-production + the train on its rails
+
+*Done, 2026-12-07. Five Mac builds in a scratch APFS clone: b0 baseline, b1 railcheck, b2 train fix, b3 PowerGrid + `-size`, b4 `tr2 finished`. Each was rsync --delete, BeetsBuild.All, BeetsBuild.Mac: 302 MB, 0 errors. No ElevenLabs calls. Nothing committed.*
+
+**Train (the owner's "the train is still not on the tracks").** Measured with the new `tr2 railcheck`: rail mesh vs meta.json's `rail` path vs every wheel, every few metres.
+
+The rails match the path exactly (centre 0.000, gauge 1.200, head 0.000). The train was the problem, in two ways:
+1. **Model.** `town.py`'s wheelset lathed the tyres turned the wrong way. Each wheel's flange hung 5 cm *outside* the near rail, so from the arrival camera the wheels looked as if they ran beside the track.
+   - Fix: lathe rotation `(0, 0, 90*sx)`.
+   - The carriage is now its own `Carriage` part. Its wheels Wheel3/Wheel4 stay root children because the FBX export turns grandchildren 90°. `RailLine.MakeTrain` re-parents them at runtime.
+   - Train.fbx and CrashedTrain.fbx were regenerated in a sandbox. The "before" export equals the repo's fbx, the body is unchanged (6,703 vertices), and only the 108 tyre vertices per wheel moved.
+2. **Pose.** `Scenes` placed the whole train as one rigid body on a chord between two path points. On the bend (s 84–102) the middle wheels and the carriage sat up to 0.50 m off the rail and ±4 cm in height.
+   - Fix: the new static `Story/RailLine.cs` replaces Scenes' nested `RailPath`. It holds the path, `MakeTrain` and `Pose`. The engine is posed on its axles (front axle plus 2.4 m) and the carriage separately on its own (5.9 m to 9.5 m back).
+   - After: every wheel is within 0.032 m sideways (the engine's middle axle on the tightest bend) and 3 mm of rail height along the whole line.
+   - `world.py` was not touched.
+
+Evidence is in `build/trailer2/train_fix/`:
+- `before_after_line.jpg`, `before_after_bend.jpg`;
+- 15 shots before and after: tunnel, side, both wheel close-ups, bend in/out, overhead, end-on, end-on on the bend, the garden end, the station, and the real arrival cutscene;
+- `railcheck_before.log` and `railcheck_after.log`.
+
+**The trailer (`build/trailer2/`, everything new; `build/trailer/` untouched):**
+- **Bible:** `BIBLE.md`.
+  - Concept: Bolt hosts an emergency broadcast after the Big Zap.
+  - 92.8 s: 90.0 s of music on a 128 bpm grid, plus a button.
+  - 7 sections; an off→on grade; a new type system (Chakra Petch / Space Mono / DSEG, OFL, in `fonts/`).
+  - Cyan/magenta broadcast against beet red; transitions: signal drops, tears, CRT collapse.
+  - Logo tune-in, a left-aligned end slate, an all-new sound language, the marketing kit.
+- **Script:** `SCRIPT.md`, generated from `src/lines.py`. 34 lines and 10 voices; 22 are cut from or match in-game lines, whose recordings are fallbacks.
+- **VO:**
+  - `src/vo.py`: eleven_v3; the cast's own designed voices (voice-ids.json); voice.py's per-character chain; 4 takes per line with alternating stability; at most 2 requests at once; only missing takes are made.
+    - It refuses any voice not named "Beets2 …", which keeps out the account's personal clones and the first trailer's narrator.
+    - `--dry-run`: **136 requests, 6,968 characters** (Bolt 3,760).
+  - `src/vo_qa.py`: Whisper small.en, word match, length against `fit`; writes `vo/qa.json` and `vo/picks.json`.
+- **Score:** `MUSIC.md` and `src/score.py`.
+  - Electro-funk at 128 bpm, 7 sections, 48 bars, 90.0 s. Three variants (electro / synthfunk / filterdisco), recorded one at a time.
+  - No names in the prompts, and "Beetaloo" never appears.
+  - `--dry-run`: **3 requests, 270 s of music, 8,445 plan characters**.
+  - `analyze` measures each take's real tempo and grid. On the first trailer's score it read 117.45 bpm, matching P5.
+- **Shots:** `src/shots.py` → `shots/tr2_town.txt` (27), `shots/tr2_late.txt` (25) and `shots/shots.json`; 52 shots, 180 s of footage. `src/film.sh LIST draft|look|full`.
+  - Drafted at 1280x720p60: `drafts/contact_sheet.jpg`; clips in `drafts/clips/`.
+  - Five shots were re-framed after the first draft:
+    - C02: Tilly stands inside the Shed.
+    - C04: Prof is in knee-high grass.
+    - D19, D23: the land passes came in through rock.
+    - F05: a new game hides the DJ, now handled by `tr2 finished 1` at his after-party spot.
+- **Look-dev:** `lookdev/` (`00_overview.jpg`; 18 frames), from `src/look.py`, comped on 1080p game frames. `look.py` is the graphics library for stage 2's edit. It covers:
+  - power off / on, with before/after;
+  - lower-third, the scream tear strip, the CRT collapse → drop strip, LIVE FROM card;
+  - logo tune-in strip and locked frame, end slate;
+  - POWER SURGE ident, 12 LANDS counter, studio, 256,088 counter, archive;
+  - App Store template at 2868x1320 (×2) and the site still template.
+
+**Game code** (the train fix is the only gameplay change; everything else is Dev):
+- `Story/RailLine.cs` (new static class) and `Story/Scenes.cs` (uses it).
+- `Dev/Trailer2.cs` (new static class): `tr2 railcheck | express | expressat | expressoff | power | finished`.
+- `Dev/PowerGrid.cs` (new MonoBehaviour, own file, dev-only): lamps, windows and bulbs off, sputtering, or coming back in a ring.
+- `Dev/AutoTest.cs`: `tr2` case.
+- `Dev/Film.cs`: `-size W H` (4 sub-frames; crf 18 under 2000 px).
+- `blender/town.py`, `Models/Town/Train.fbx`, `CrashedTrain.fbx`.
+
+All the new `.cs.meta` files are in the repo.
+
+**To flag:**
+- `build/` is git-ignored, so none of `build/trailer2/` will be committed unless the lead wants it to be (the first trailer was the same).
+- FarDraw-instanced far lamps may not dim in very wide shots: PowerGrid only reaches live renderers.
+- B03's beets ring is hard to read in the draft.
+- F05's fireworks are out of frame.
+- `tr2 finished` sets `Game.Finished` only for the shot and resets it at 3.9 s.
+
+## Lane MK: "Radio Beetsburg" marketing kit (App Store, site media, card, poster, installer)
+
+*Done, 2026-12-07. Two full Mac builds in a scratch APFS clone (rsync --delete, BeetsBuild.All, BeetsBuild.Mac: 302 MB, 0 errors; the second for the tools redo below). No C# changes: every take uses the existing `film` / AutoTest / `tr` / `tr2` commands. At most 2 games at once, each killed by its own PID. App copy and clone deleted, nothing left running. No ElevenLabs. Nothing committed.*
+
+**What was made** (all in the BIBLE.md look via `build/trailer2/src/look.py`, nothing forked; Lilita and the shouted words are gone from all of it):
+- **App Store, 26 shots** (`app-store/screenshots/`, 5 views × 5 devices + the duo-inner title, same sizes, names `NN-device-view.jpg`, manifest rewritten). Each is a graded 4K key-art frame with the station bug, signal meter, a readout chip and a Bolt-voiced headline plate:
+  1. power: "BRING THE POWER BACK." / "Bolt says it is usually on." (the lit Beetaloo at night)
+  2. tools: "TWENTY TOOLS." / "Beets float up. Bolt stays indoors." (the Water Cannon in use, chip TOOL 14/20 · WATER CANNON)
+  3. robots: "ROBOTS. DRONES." / "Some of them owe Bolt money."
+  4. lands: "TWELVE LANDS." over a 12-monitor wall + a DSEG "256,088" readout
+  5. cast: "TEN NEIGHBOURS." / "All of them have opinions." over 10 live monitors (upright on phones)
+  - duo-inner title: logo, ON AIR box "12 LANDS · 20 TOOLS / 256,088 BEETS", Bolt's monitor.
+- **Site:** hero loop (night, power on, town lit, no story storm) + poster; 6 clip loops (tools montage, robots, mandrakes, rail, dusk-into-storm "daynight", bridge), all graded power-on; 21 stills (13 lands, 3 story chapters, 5 new `g_*` gallery shots) as `media/shots/*.webp`, `-s.webp` and `press/shots/*.jpg`; `media/trailer.webp` (new trailer poster: the logo lock over the town plate, "THIS IS RADIO BEETSBURG. PLEASE STAND BY.").
+- **Card** `site/img/card.jpg` (1200×630) and **poster** `build/trailer2/out/poster.jpg` (2560×1440, `look.end_slate`): ON AIR · OUT NOW · FREE, Windows · macOS · Linux · Web browser, URL. No TR2-B hero PNGs existed, so both use my own K_plate/K_bolt takes.
+- **Installer background** `art/installer_bg.jpg` (1360×860, the window's 2×): the dusk town plate, graded, with scanlines, bug and meter.
+- **Contact sheet** `build/trailer2/mk_contact.jpg`: every App Store view on 3 devices, the title, card, poster, installer, trailer poster and all site stills.
+
+**Tools redo (lead review).** The first "TWENTY TOOLS" used a close Tornado Jar POV. At phone size its two smeared funnels, cut-off jar and grey cliff read as a texture glitch. Tried and rejected:
+- a distant tornado (the funnel is translucent and nearly vanishes against the sky);
+- the Thunder Rod (its strike buries the camera in leaves);
+- the Zap Hoe (the arc lands small and far).
+
+It is now `T_water` in `mk_late.txt`: the Water Cannon fired at pitch 15 by the Brine Beach lighthouse, frame 0.7 s.
+- The cannon and jet are whole, with a burst of beets and spray mid-frame, a drone overhead, and the lighthouse, sea and sky behind.
+- The headline plate is capped at 56% of the width so it never covers the cannon.
+- Re-filmed through the real `mk_late.txt`, and all 5 devices re-rendered.
+- The gallery still `g_tornado` is now `g_water`: `site/index.html` is updated and the g_tornado files are deleted.
+- The site check was re-run with the same results.
+
+**Re-run** (needs a Mac test build; see the memory rule: rsync --delete, then BeetsBuild.All, then BeetsBuild.Mac):
+- Key art: `MK_APP=…app build/trailer2/mk/film.sh build/trailer2/mk/shots/mk_town.txt KEYS` and the same for `mk_late.txt` (both can run together; 33 takes, about 15 minutes).
+- Everything from the keys: `uv run --with numpy --with pillow python build/trailer2/src/mk.py KEYS [appstore site card poster installer trailerposter contact]`. `PICK` in mk.py says which moment of each take is used.
+- Wrappers: `app-store/capture.sh` (films, then `mk.py appstore`; `MK_KEYS=dir` reuses keys), `art/capture-bg.sh` (films K_plate only, then `mk.py installer`), `site/tools/encode.sh hero clips` (hero/clips from `site/tools/shots/hero.txt` / `clips.txt`, graded with `build/trailer2/src/mk_grade.py`), `MK_KEYS=dir site/tools/encode.sh stills`.
+
+**Site changes** (layout untouched; download, play, guide links, "free" copy, support and privacy pages unchanged):
+- Fonts: Lilita → Chakra Petch (headings), Space Mono (eyebrows, kickers), DSEG7 (the stats numbers), subset woff2s in `site/fonts/` with OFL texts (`site/tools/assets.sh` builds them from `build/trailer2/fonts`). `.story h2` max-width 16em → 19em so the heading still sets on two lines.
+- Accent yellow → cyan `#22E6FF` (`--volt`, `--volt-hi`, `--volt-d`, the glow rgb), new `--onair` magenta.
+- Trailer section: the `<video>` (still `trailer.mp4`, same track and fallback link) now sits in a `.monitor` frame with an "On air · Radio Beetsburg 88.8 FM" station line and an "Emergency broadcast · Bolt reporting" slug; new sub-line ("An emergency broadcast from a town with no power, read by its only robot…"). "Previously, on Quadrillion Beets" → "The story so far". Alt texts and aria-labels match the new media. Gallery: 8 new shots.
+- `site/tools/shots/places.txt` deleted (stills now come from the key art); `clips.txt` and `hero.txt` rewritten.
+
+**Site check** (headless Chrome over a throwaway local server, stopped afterwards; index, support, privacy at 375 and 1440 px), before → after identical in every count:
+- index: 80 / 86 images all load, 8 videos of which only the deploy-only `trailer.mp4` fails locally (as before), all 8 posters 200, 20 local links OK, 0 failed requests, 0 console errors, 0 horizontal overflow, "free" 6 / 7 times, 10 download/play links.
+- support, privacy: clean.
+
+**Sizes** (old → new):
+- App Store screenshots 31.2 → 25.6 MB. Card 124 → 135 KB. Installer 313 → 298 KB. Trailer poster 87 → 99 KB. Fonts 80 → 90 KB.
+- Hero (first view): poster 92 → 134 KB, AV1 1080 1.17 → 1.48 MB, H.264 1080 1.30 → 1.37 MB, 720 453 → 555 KB (crf raised by 1–2 to hold the lit night town to this).
+- Clips: tools 1.40 → 1.98 MB, robots 0.90 → 0.98, mandrakes 0.99 → 0.66, rail 0.70 → 0.72, daynight 0.49 → 0.43, bridge 0.72 → 0.54.
+- Stills: media/shots 1.6 → 2.9 MB and press/shots 6.4 → 9.0 MB, almost all from the 5 new gallery shots (lazy-loaded; press JPGs only on click).
+
+**For the lead:**
+- `build/trailer2/` is gitignored, but the repo pipelines above now need `build/trailer2/src/look.py`, `mk.py`, `mk_grade.py`, `build/trailer2/mk/` and `build/trailer2/fonts/`. Commit them (or un-ignore those paths) when you publish.
+- `trailer.vtt`: `build/trailer2/out/trailer.vtt` did not exist when I finished, so `site/media/trailer.vtt` is still the *old* trailer's captions. Copy TR2-B's file over it when the new `trailer.mp4` deploys.
+- `en-US.json` has no screenshot caption fields, so nothing changed there.
+- "FREE" is on the card, poster and site, but left out of the App Store shots (Apple doesn't allow pricing in screenshots).
+- The App Store shots are composites (no game HUD): graded frames plus broadcast graphics. If review wants in-game UI, `Dev/Store.cs`'s `as` capture path still exists, though the store pipeline no longer uses it.
+- The poster is the end slate (`look.end_slate`), matching TR2-B's final card.
+- `macos/installer.py`'s DMG panel text is still in the old game-UI style; only the background image changed.
+- Cast portraits (`site/img/cast`), tool and icon art and the map are game art and were not restyled.
+
+## Lane TR2-B: "Radio Beetsburg", the finished trailer
+
+*Done, 2026-12-07. Three Mac builds in my own APFS clone (rsync --delete, BeetsBuild.All, BeetsBuild.Mac; each 302 MB, 48 fields / 256,088 beets, 0 errors). Builds 1 and 2 were tests (the ring, then `glowlog`); build 3 filmed every clip. Clone, app and test clips are deleted, and no game process is left running. No commits.*
+
+**Deliverables** (`build/trailer2/out/`):
+
+| file | size | notes |
+|---|---|---|
+| `beets2_radio_1440p.mp4` | 431 MB | 2560×1440p60, x264 crf 18 high@5.1, AAC 320k |
+| `beets2_radio_1080p.mp4` | 197 MB | crf 19 high@4.2, AAC 192k |
+| `beets2_radio_web1080.mp4` | 23.9 MB | two-pass H.264 High 1.8 Mbps, faststart (moov first), AAC 192k, light hqdn3d before encoding |
+| `trailer.vtt` | 45 cues | the burnt-in captions |
+| `contact_sheet.jpg` | | 49 shots × 3 frames, with time code, section and grade |
+| `hero_*.png` ×8 | | clean 2560×1440 graded frames, time code in the name: B03 beet ring 0:16.9, C02 Tilly 0:32.4, D11 robots 0:49.7, F01 power back 1:08.6, F04 Beetaloo 1:11.9, F05 DJ 1:15.4, F06 sunrise 1:18.3, logo locked 1:22.6 |
+
+- `poster.jpg` is lane MK's and is untouched.
+- **Loudness** (ffmpeg ebur128): −14.0 LUFS (web and 1080p −14.1), true peak −2.3 dBTP on the 1440p and −2.1 on the others.
+- The mix is limited to −2.4 dBTP because AAC added about 0.7 dB; the first encode at −1.7 read −1.4 on the AAC files.
+- **Length:** 95.0 s = 90.0 s of music plus the button.
+
+**Score: filterdisco_37, no time-stretch.**
+- It is the only take whose energy follows the concept: a −20 dB low-passed groove (about 500 Hz rolloff), opening up, full, a filtered build, the full drop, then the outro.
+- electro_11 sits at a flat −12 dB with a one-bar sub drop every 8 bars. synthfunk_23 has no breakdown.
+- Its real tempo is **128.00 bpm**. librosa's "129.2" is its own quantisation: 60·22050/512/20 = 129.199.
+- TR2-A's table missed that the take is silent for its first 15.0 s.
+- I re-cut it on bar lines (8 ms equal-gain joins) to the bible's 48-bar map (`tl2.SCORE`), so the sections land at A 0 / B 9.375 / C 24.375 / D 39.375 / E 58.125 / F 65.625 / G 80.625.
+- Because nothing is stretched, the Professor's "128 beets per minute" is literally true.
+- A folded kick envelope put the kick onset 35 ms after the bar line, so `SCORE_T0` is 15.035.
+
+**VO** (no new audio; `vo2.py`):
+- 29 of the 34 lines are used, each with the best Whisper-perfect take that fits its slot.
+- Processing: pauses tightened (0.16 s between words, 0.34 s for scripted pauses) and Rubber Band speed-ups on b04 1.07×, f04 1.08× and f01 1.04×.
+- f02 ends on "vegetables" because the DJ takes over.
+- Cut lines, with the reasons in `vo2.CUT`: c03 and c04 (C has 15 s for 16 s of lines), d05 (no room in D), d08 (the 12-lands run plays better on music and the counter), g01 (the logo says it).
+- Bolt is in the studio (a small room); the cast come down a phone line (320–3300 Hz, saturation, hiss); from the drop on, everyone is on air at full band. The scream overloads the line.
+- **Whisper on the final mix** (`mixqa2.py`, small.en, each line cut from the 1440p AAC at its slot): 28 of 29 lines score ≥ 0.9, mean 0.985.
+- b01 scores 0.90: "Beetaloo" is heard as "beetle at night".
+- f02 scores 0.67: the window stops where the DJ comes in, so it hears "veg-". On a longer window it hears "vegetable beets", so the words are clear.
+
+**The edit** (`edit2.py`, all graphics from `look.py`):
+- Cuts sit on the score's grid: bar lines in A–C, beats in D and F, one land a beat for the 12-lands run.
+- Grades: off, remote (the cast at 80%), archive (B02), surge (D, the on grade at 50→72% with 8% scanlines), storm, on, and the bloom-in on the first 12 frames of F.
+- Package: tuning open, bug and meter, captions, lower-thirds, the LIVE FROM card with channel flicks, signal drops, the scream's tear, the POWER SURGE band, insets, the 256,088 counter, LANDS 01–12, POWER LEVEL 100→110, the CRT collapse, the logo tune and degauss lock, the slate with its monitor (Bolt / Tilly / Bolt), the carrier drop to static, and 256,088 → 256,089 on "eighty-nine".
+- The render runs 8–10 workers in about 6 minutes.
+
+**Sound design** (`sfx2.py`, all synthesised, plus the game's `radio_on`, `beetaloo_on` and the clips' own recorded sound): static, the tuning sweep, hum, drone, relay clacks, blips, glitches, the klaxon, blowout, whine-down, CRT off, surge-up, ring thunks, degauss, carrier off. Nothing comes from the first trailer.
+
+**Mix** (`mix2.py`):
+- The score ducks 7 dB under voices in A–C and G, 8 in E, and 10.5 in D and F, where the full band would otherwise sit level with the voices.
+- B's thin radio groove is lifted 5 dB so it is still heard under Bolt.
+
+**Fixes to TR2-A's draft:**
+- **Far lamps:** the lights still glowing in power-off wides were the Beetaloo, because F05's `tr lit 1` carried into F06 (F06 now starts with `tr lit 0`), and the lab and Tesla coils, which the grid ignored (now in `PowerGrid.Lampish`). `tr2 glowlog` was added to find them.
+- **B03's ring:** new `tr2 ring` command (beets burst up in a ring with dirt, cyan sparks and a halo); closer, higher camera.
+- **F05's fireworks:** fired behind the DJ, in frame.
+- **Also:**
+  - C shots run 4.5 s; Tilly gets a fill light.
+  - D11's dolly keeps pace with the robots.
+  - F02 now mirrors A01.
+  - F06 and G02 run longer.
+  - F04 is filmed last.
+- **In the edit:**
+  - A05 read as murk, so A03 (the radio mast and the moon) replaces it.
+  - B04 holds until the counter lands on 256,088.
+  - F02's lamps never visibly come on, so its slot uses F01's lit square from above.
+  - New in-points for F01 (the lamps ring on under "one hundred percent"), F06 (the sunrise flood is now on screen), D02 (it opened in dark leaves) and D23 (it ended inside a rock).
+- **Train:** final-build railcheck shows wheel side 0.000 and tread–rail ≤ 1 mm. The only rail in the cut is the empty station track in F01's crane shot, and no shot shows the train.
+
+**Smoothness** (`segs2.py` = the old `smooth.py`/`segs.py` method, per shot on the exact clip ranges the cut uses, 3 frames off each end; 4473 frames):
+- dups 5. None is a held frame: 3 are F01's lightning flashes, 1 is D01's zap flash, and 1 is F05's crash zoom coming to rest.
+- stops 167 (0.037/frame, against the old trailer's 0.052).
+- camera jerks 37, all on lightning, zap flashes or the whip pans.
+- pops 242, mostly E01/E02 lightning.
+- No shot needed re-filming.
+
+**Files changed:**
+- **Game** (dev only, gameplay unchanged):
+  - `Dev/PowerGrid.cs`: `Lampish` now includes the lab and Tesla coils; new `Slots()`.
+  - `Dev/Trailer2.cs`: `tr2 ring`, `tr2 glowlog`.
+- **Edited** in `build/trailer2/src`:
+  - `shots.py`: the shot fixes above.
+  - `look.py`: `grade_off` gains optional `grain`/`grain_px` arguments. The defaults are unchanged, so MK's output is identical. The edit uses .015 at 1.5 px, which looks the same but halves the 1440p master; per-pixel grain made it 1.3 GB.
+- **New** in `build/trailer2/src`: `build2.sh`, `sublist.py`, `vo_pick2.py`, `vo2.py`, `vo2_qa.py`, `sfx2.py`, `tl2.py` (the whole cut as data), `mix2.py`, `edit2.py`, `mux2.sh`, `segs2.py`, `sheet2.py`, `mixqa2.py`.
+- Work files are in `build/trailer2/work/`: VO, stems, `mix.wav`, `mix.json`, `mixqa2*.json`.
+
+**Re-run:**
+1. `vo2.py work`.
+2. `mix2.py CLIPS`.
+3. `edit2.py CLIPS render PIC.mp4`.
+4. `mux2.sh PIC.mp4 work/mix.wav out`.
+5. `sheet2.py`.
+
+CLIPS is the full-res clip folder from `film.sh <list> full`.
+
+**For the lead:**
+- Copy `out/trailer.vtt` and `out/beets2_radio_web1080.mp4` to the site's `trailer.vtt` and `trailer.mp4` when you publish (MK left the old captions in place).
+- `build/` is gitignored, so commit `build/trailer2/src` if the pipeline should live in the repo.
+
+**Honest critique:**
+- A and the C remotes are dark by design, and on a phone the 2 s of A04 power lines is murky.
+- F01 opens on a dark square for about 1.3 s before its lamps come on. The drop's colour arrives only with F04 and the F06 sunrise, so F's first bars rely on the lamps and the ON AIR bug more than on colour.
+- The end slate holds a static layout for 7.5 s, carried by the inset and the captions.
+- The web encode softens the beet fields in D at 1.8 Mbps.
+- The mix was judged by meters, plots and Whisper, not by ear. Someone should listen to the D ducking and the B groove level on speakers.
+
+## Lane TR2-C: "Radio Beetsburg" polish (payoff, legibility, end slate, b01)
+
+*Done, 2026-12-07. Three Mac builds in my own APFS clone (rsync --delete, BeetsBuild.All, BeetsBuild.Mac; each 302 MB, 0 errors):*
+- *build 1: the moon and golden moods, `skyto`, `sunyaw`, the wave peak and `tr2 flash`;*
+- *build 2: retuned moods;*
+- *build 3: the final golden mood, used for the re-film of F01–F04 and F06.*
+
+*Clone, app copies and test encodes are deleted, and no game, Unity or ffmpeg process of mine is left running. No commits, no new audio. The final full-res clips are kept for re-renders in `/private/tmp/claude-501/-Users-nearby--t3-projects-beets-2/16e0148c-b0e2-41fe-872a-f6dd65db4d06/scratchpad/clips` (scratch space, so copy them somewhere durable if you want them past a reboot).*
+
+**Deliverables** (`build/trailer2/out/`, all overwritten):
+
+| file | size | notes |
+|---|---|---|
+| `beets2_radio_1440p.mp4` | 506 MB | 95.0 s, settings unchanged from TR2-B (bigger because F is now bright, colourful picture) |
+| `beets2_radio_1080p.mp4` | 230 MB | |
+| `beets2_radio_web1080.mp4` | **24.76 MB** (24,758,907 B) | faststart (moov at byte 36). Two-pass x264 veryslow, 1880k video, AAC 160k |
+| `trailer.vtt` | 45 cues | Generated from the same `CAPS` as the burnt-in captions. Two cue times near 10 s moved for the new b01 take |
+| `contact_sheet.jpg` | | regenerated |
+| `hero_*.png` ×8 | | B03 0:16.9, C02 0:32.4, D11 0:49.7, F01 1:08.6, F04 1:12.0, F05 1:15.4, F06 golden flood 1:17.4 (replaces `..._F06_sunrise-flood`), LOGO 1:22.6 |
+| `review/01–07_*.jpg` | | before/after strips (top TR2-B, bottom TR2-C, same time codes) |
+| `review/curves_luma_saturation.png` | | luma, colourfulness and warmth per second, before and after |
+
+- `poster.jpg` belongs to lane MK and is untouched. Its `look.end_slate(...)` call uses the defaults, which are unchanged.
+
+**Loudness** (ebur128, true peak):
+
+| file | integrated | true peak |
+|---|---|---|
+| 1440p | −14.0 LUFS | −2.3 dBTP |
+| 1080p | −14.1 LUFS | −2.2 dBTP |
+| web | −14.1 LUFS | −1.6 dBTP |
+
+The web file's peak is AAC 160k's overshoot. It is inside −1.5, but with only 0.1 dB to spare.
+
+**Whisper** (`mixqa2.py` on the decoded AAC of the final 1440p, `work/mixqa2_tr2c_final.json`): 28 of 29 lines ≥ 0.9, mean 0.985.
+- f02 scores 0.67, the same as TR2-B: the window ends where the DJ cuts in at "veg-".
+- b01 scores 0.90 on the master ("...hit the beat of Lou") and **1.00 on the web file** ("beat-a-loo").
+- The web file overall: mean 0.989.
+
+**Smoothness** (`segs2.py`, the same method and clip ranges as TR2-B, 4457 frames):
+
+| | TR2-B | TR2-C |
+|---|---|---|
+| stops | 167 (0.037/frame) | **147 (0.033/frame)** |
+| dups | 5 | 2 |
+| camera jerks | 37 | 33 |
+| pops | 242 | 228 |
+
+Every remaining event is on lightning, zap flashes or the settle at the end of a crash zoom. None is a real hitch.
+
+**The fixes** (strips in `build/trailer2/out/review/`):
+
+1. **The payoff, F 65.6–80.6 s** (`01_drop_power_on.jpg`, `curves_luma_saturation.png`). F was the darkest musical section after A, and is now the brightest, warmest and most colourful.
+
+   | F | before | after |
+   |---|---|---|
+   | mean luma | .181 | **.600** |
+   | colourfulness (Hasler–Süsstrunk) | .244 | **.425** |
+   | chroma | .203 | .458 |
+   | warmth (R−B) | −.009 | **+.313** |
+
+   For comparison, D, the next brightest section, has luma .442 and colourfulness .286.
+   - **Re-filmed** F01–F06 in a new `golden` mood: low warm sun, blue sky, neutral shade, thin fog.
+   - F01 opens at night and blends to golden over 1.3 s (`skyto golden 1.0 1.3`) as the power wave runs out.
+   - The `wave` command takes a new *peak* argument, so the lamps overshoot to 3× and settle.
+   - F06 runs a second wide wave with the Beetaloo lit.
+   - In the edit, a new `power_on` transition (a bright line, the picture opening white-hot, then settling over 22 frames) replaces the bloom-in.
+   - A `hot` grade (warmth, saturation 1.3, bloom, black floor) adds a lift over F's first bar.
+   - F re-cut on the grid: F01 3.75 s → F03 → F02 → F04 → F05 3.75 s → F06 → F07.
+   - **Honest note:** golden hour is a stylised time jump from the night power-on. It reads as "the colour came back", which is the brief.
+
+2. **Shots ending in foliage or mush** (`02_surge_warning_D02.jpg`, `03_surge_zaphoe_D01_inset.jpg`, `04_surge_D05_D23.jpg`).
+   - The tool POVs (D01/D02/D03/D05) were re-filmed level (pitch 12° not 22°) with a 1 s settle.
+   - Under "WARNING. POWER SURGE." the slot is now D05 → D03, each cut inside its readable window. The game's harvest magnet throws beets into the lens about 0.7 s in, and that cannot be changed without touching gameplay.
+   - The surge opening was re-ordered: D10, D05, D03, D01, D07 (in at .92, so the shockwave lands on screen), D09, D01b, D04.
+   - D06 in at .2.
+   - D23 was re-filmed from 52 m to 28 m, no longer ending in the rocks.
+   - The Scythe POV was dropped.
+
+3. **Murky first half** (`05_dead_air_A.jpg`, `06_remotes_C01_C05_B.jpg`).
+   - A01–A04 were re-filmed in a new `moon` mood: a cold blue key, sky and fog lifted.
+   - A `sunyaw` per shot puts the moon behind the subject for rim light.
+   - Lightning reveals use the new `tr2 flash` command (a double flash with a 0.13 s gap): a bolt plus a lift in exposure, sky and sun.
+   - A04 was raised (camera 2.6 m, look 8.5 m), so the power lines are silhouettes against sky, not murk.
+   - New `moon` grade for re-filmed footage: cold tint, gamma .78–1.05, a light vignette.
+   - The older night footage in B and C gets a lifted `off`/`remote` grade, with gamma, rim lift and cold tint.
+
+   | section | mean luma before | after |
+   |---|---|---|
+   | A | .147 | .201 |
+   | B | .253 | .359 |
+   | C | .195 | .251 |
+
+   A's colourfulness rose from .051 to .139, now a deliberate blue (warmth −.198).
+   - C01 Mayor and C05 Mother Mandrake read at phone size now.
+
+4. **The end slate** (`07_logo_and_slate.jpg`):
+   - a 7% push over the 7.5 s;
+   - the plate lifted ×1.4 and the logo plate lifted;
+   - the signal bars count up, then pulse on the beat;
+   - the ON AIR pill and glow pulse on the beat;
+   - a bottom ticker band (magenta BULLETIN box, cyan Space Mono crawl);
+   - the captions moved under Bolt's monitor.
+
+   "ON AIR · OUT NOW · FREE" and the platform list (Windows, macOS, Linux, Web browser) are unchanged.
+
+5. **b01 "Beetaloo".** Every existing take was tried in the mix, and none is heard as "Beetaloo" by Whisper. Take 2 is the most stable ("beat of Lou" / "beat-a-loo").
+   - Taken alone it scores 1.00 in `vo2_qa`.
+   - B02's archive thunder at 12.4 s was masking it, so `CLIP_GAIN` B02 went from −6 to −12 dB.
+   - No new audio was generated.
+
+6. **Critical watch and web encode.**
+   - Clip gains were lowered on the re-filmed shots: A −11, the surge POVs −9, the F waves −14, so their recorded sound doesn't fight VO and score.
+   - The web encode was retuned (veryslow, aq-mode 3, psy-rd 1.0/0.15, deblock −1, 5 B-frames, 6 refs, lighter hqdn3d, 1880k + AAC 160k).
+
+   SSIM against the master scaled to 1080p, from TR2-B's settings on this picture to the final encode:
+
+   | | TR2-B settings | final |
+   |---|---|---|
+   | surge fields (39.4–58.1 s) | .853 | **.864** |
+   | whole film | .869 | **.882** |
+   | F | | .892 |
+
+**Files changed:**
+- **Game** (dev only, gameplay unchanged, one MonoBehaviour per file):
+  - `Dev/Film.cs`:
+    - the `moon` and `golden` moods;
+    - `skyto MOOD T SECONDS` (a smooth blend between moods);
+    - `sunyaw DEG`;
+    - `Film.Flash(k)`, a lightning lift that decays at 5/s.
+  - `Dev/PowerGrid.cs`: `wave x z speed width [peak]`, overshoot that settles.
+  - `Dev/Trailer2.cs`: `tr2 flash K`.
+- **`build/trailer2/src`:**
+  - `shots.py`: A, D tool POVs, D23 and F, plus the `bolt()` helper. Regenerated `shots/tr2_town.txt`, `tr2_late.txt` and `shots.json`.
+  - `look.py`: backward compatible. Optional `cold`/`rim`/`gamma` on `grade_off`, `lift`/`thresh`/`black` on `grade_on`, `onair` on `end_slate`, `xy` on `caption`. Checked pixel-identical at the defaults for `grade_off`, `grade_on`, `end_slate`, `site_still`, `store_shot`, `caption` and `lower_third`, so MK's site and App Store outputs don't change.
+  - `edit2.py`: the moon/remote/hot grades, `power_on`, and the live slate (push, bars, pulse, ticker).
+  - `tl2.py`: the D and F re-cuts, the in-points, and `CLIP_GAIN`.
+  - `vo2.py`: b01 is take 2.
+  - `mux2.sh`: the web encode settings.
+- Work: `work/vo/b01.wav` and `work/mix.wav` were rebuilt, plus the new `work/mixqa2_tr2c_final.json`.
+
+**Re-run:** the same as TR2-B, with CLIPS = the kept clip folder above:
+1. `vo2.py work`
+2. `mix2.py CLIPS`
+3. `edit2.py CLIPS render PIC.mp4`
+4. `mux2.sh PIC.mp4 work/mix.wav out`
+5. `sheet2.py`
+
+**For the lead:** copy `out/beets2_radio_web1080.mp4` and `out/trailer.vtt` to the site's `trailer.mp4`/`trailer.vtt` when publishing. I did not touch `site/`.
+
+**Honest critique:**
+- b01 "Beetaloo" scores 0.90 on the master: it sits at the threshold, not clearly above it. It is the best of the existing takes; a clean re-read would be the real fix.
+- The golden F is a time jump: lamps come on at night, then it is late afternoon. It sells "the colour floods back", but a literal-minded viewer could notice.
+- F05's fireworks barely read in daylight, and foreground grass partly crosses the DJ.
+- Tool POVs are cut short: each is under a second, because of the game's beet magnet.
+- The G slate is livelier but still dark on average (luma .149), since the monitor and logo sit over a night plate.
+- The mix was judged by meters and Whisper, not by human ears. Give it a listen on laptop speakers and on headphones before release.
+- The web AAC at 160k (to fit 25 MB) is a small step down from 192k. The true peak is −1.6 dBTP, inside the limit with 0.1 dB to spare.

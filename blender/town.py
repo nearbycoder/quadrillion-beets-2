@@ -921,7 +921,10 @@ def wheelset(P, z, r, color=RED, spokes=8):
     """An axle with two spoked wheels, centred at (0, r, z), turning about X."""
     for sx in (-1, 1):
         x = sx * GAUGE / 2
-        P.lathe([(r - .07, -.06), (r, -.06), (r, .04), (r + .05, .05), (r + .05, .08), (r - .07, .08)], '5a5e66', 'Metal', (x, r, z), (0, 0, 90), seg=18, exact=True, smooth=True)
+        # TR2-A: the tyre's flange (the r + .05 lip) on the inside of each rail, as on a real wheel. Both tyres were turned
+        # the same way, so the -X wheels had theirs outside the rail, hanging 5 cm down over its outer face: from that side
+        # (the arrival's camera) every wheel looked as if it ran beside the rail instead of on it
+        P.lathe([(r - .07, -.06), (r, -.06), (r, .04), (r + .05, .05), (r + .05, .08), (r - .07, .08)], '5a5e66', 'Metal', (x, r, z), (0, 0, 90 * sx), seg=18, exact=True, smooth=True)
         P.lathe([(r - .06, -.02), (r * .3, -.02), (r * .2, -.07), (0, -.07)], color, 'Paint', (x, r, z), (0, 0, 90 * sx), seg=12, exact=True)
         for k in range(spokes):
             a = k / spokes * 360
@@ -1132,10 +1135,15 @@ def station():
 
 def train():
     """Beet Express: engine (front +Z) and one carriage. y 0 is the rail top, rails 1.2 m apart. Wheel0-2 (engine) and
-    Wheel3-4 (carriage) each turn about their local X axis."""
+    Wheel3-4 (carriage) each turn about their local X axis. TR2-A: the carriage is its own part, Carriage, pivoted on its
+    front axle (0, 0, -4.45), so the arrival (RailLine.Pose) can bend the train round its curve;
+    at the stations it stays in line, as before."""
     m = Model('Train', FOLDER, aodist=.8)
     def wh(i, z, r): return m.part(f'Wheel{i}', (0, r, z))
-    loco(m.parts[0], wh); carriage(m.parts[0], wh)
+    loco(m.parts[0], wh)
+    car = m.part('Carriage', (0, 0, -4.45))
+    car.rng = m.parts[0].rng       # the same dice as when it was built into the engine's part: colours unchanged
+    carriage(car, wh)   # Wheel3-4 stay children of the root: the FBX export turns a grandchild's offset 90 degrees
     return m
 
 

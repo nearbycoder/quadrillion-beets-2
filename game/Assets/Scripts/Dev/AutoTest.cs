@@ -719,6 +719,9 @@ namespace Beets
                 case "tr": // lane TR: trailer set pieces, see Dev/Trailer.cs
                     Trailer.Cmd(this, a);
                     break;
+                case "tr2": // lane TR2-A: the second trailer's set pieces and the railway check, see Dev/Trailer2.cs
+                    Trailer2.Cmd(this, a);
+                    break;
                 case "as": // lane AS: store screenshot sizes, touch interface, upright deck, see Dev/Store.cs
                     Store.Cmd(this, a);
                     break;

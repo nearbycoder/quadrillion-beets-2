@@ -7,11 +7,18 @@ here=$(cd "$(dirname "$0")" && pwd); repo=$(cd "$here/../.." && pwd); site=$repo
 ic=$res/Icons
 mkdir -p "$site"/img/{cast,tools,icons} "$site"/media/voice "$site"/press
 
-# Fonts: Fredoka (the game's UI face) as a Latin subset; Lilita One and Nunito are already in site/fonts.
+# Fonts: Fredoka (the game's UI face) as a Latin subset; Nunito is already in site/fonts. The "Radio Beetsburg" faces
+# (Chakra Petch Bold, Space Mono Bold, DSEG7 Classic Bold; lane MK) are subset from build/trailer2/fonts below.
 uv run -q --with fonttools --with brotli pyftsubset "$repo/game/Assets/Fonts/Fredoka-SemiBold.ttf" \
   --unicodes="U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215" \
   --layout-features='*' --flavor=woff2 --output-file="$site/fonts/Fredoka.woff2"
 cp "$repo/game/Assets/Fonts/OFL-Fredoka.txt" "$site/fonts/OFL-Fredoka.txt"
+tf=$repo/build/trailer2/fonts; lat="U+0020-007E,U+00A0,U+00B7,U+00D7,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2026,U+2022"
+for f in ChakraPetch-Bold SpaceMono-Bold; do
+  uv run -q --with fonttools --with brotli pyftsubset "$tf/$f.ttf" --unicodes="$lat" --layout-features='kern,liga' --flavor=woff2 --output-file="$site/fonts/$f.woff2"
+done
+uv run -q --with fonttools --with brotli pyftsubset "$tf/DSEG7Classic-Bold.ttf" --unicodes="U+0020,U+002C-003A" --flavor=woff2 --output-file="$site/fonts/DSEG7Classic-Bold.woff2"
+cp "$tf"/OFL_ChakraPetch.txt "$tf"/OFL_SpaceMono.txt "$tf"/OFL_DSEG.txt "$site/fonts/"
 
 # Portraits rendered in the game (512 px, transparent) -> 320 px for the cast cards.
 for p in bolt trix mayor tilly prof mother captain sven dusty dj; do
@@ -46,10 +53,7 @@ for v in bark_bolt_4 cut_town_reveal_1 bark_trix_0 bark_mayor_3 bark_tilly_1 bar
   ffmpeg -v error -y -i "$res/Voice/$v.mp3" -ac 1 -ar 22050 -b:a 40k -map_metadata -1 "$site/media/voice/$v.mp3"
 done
 
-# The trailer's poster: a frame of the trailer itself ("BEET STORM!"), if the trailer has been rendered here.
-tr=$repo/build/trailer/beets2_trailer_1440p.mp4
-if [[ -f $tr ]]; then
-  t=$(mktemp -d); ffmpeg -v error -y -ss 52 -i "$tr" -frames:v 1 -vf scale=1600:-2 "$t/poster.png"
-  cwebp -quiet -q 78 "$t/poster.png" -o "$site/media/trailer.webp"; rm -rf "$t"
-fi
+# The trailer's poster, the social card and the stills are lane MK's "Radio Beetsburg" kit, made from key-art takes:
+#   MK_KEYS=dir uv run --with numpy --with pillow python build/trailer2/src/mk.py "$MK_KEYS" trailerposter card site
+# (the old trailer's "BEET STORM!" frame is no longer used).
 echo "assets done"

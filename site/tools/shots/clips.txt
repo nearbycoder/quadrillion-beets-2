@@ -1,62 +1,68 @@
-# The short looping clips: tools in use, robots and drones, Mandrakes, the Beet Rail, a day turning to night and the
-# Storm Bridge. Tool clips come first, while it is still day.
+# The short looping clips (lane MK re-plan): five tools in use (Tornado Jar, Water Cannon, Zap Hoe, Lasso, Thunder
+# Rod), a robot crew and a fleet of drones, Mandrakes, the Beet Rail, dusk into a stormy night, and the Storm Bridge from
+# the waterline. Tool clips come first, while it is still day. encode.sh grades them all power-on (mk_grade.py).
 new
 wait 1
 load @REPO@/game/Assets/Scripts/Dev/LateSaves/busy_late.json
 wait 3
 hud 0
 quality 3
-hour 10
+hour 10.5
 wait 2
-tool ZapHoe
-tool Scythe
 tool Lasso
-tool BoomBox
+tool WaterCannon
+tool TornadoJar
+tool ThunderRod
+tool ZapHoe
 maxall
 ability
+clear
+# each "go" lands a moment after it is given: wait before every take (the first frames were still in the town square)
+go -245.69 94.61 329 18
+equip TornadoJar
+wait 1.5
+film c_tornado 3
+ at .1 fire 1
+ at .45 fire 0
+end
+fire 0
+clear
+go 7.82 -141.83 188 20
+equip WaterCannon
+wait 1.5
+film c_water 3
+ at .2 fire 1
+end
+fire 0
+clear
 go 200 -52 180 18
 equip ZapHoe
+wait 1.5
 film c_zaphoe 3
  at .2 fire 1
 end
 fire 0
-go 90 -104 180 25
-equip Scythe
-film c_scythe 3
- at .2 fire 1
-end
-fire 0
+clear
 go 81 -2 180 12
 equip Lasso
+wait 1.5
 film c_lasso 3
  at .2 fire 1
 end
 fire 0
-go 140 10 180 14
-equip BoomBox
-film c_boombox 3
- at .2 fire 1
- at .5 fire 0
-end
-fire 0
+clear
 go 259 -64 180 10
 equip ThunderRod
+wait 1.5
 film c_thunder 3
  at .2 fire 1
  at .5 fire 0
 end
 fire 0
-load @REPO@/game/Assets/Scripts/Dev/LateSaves/busy_late.json
-wait 3
-hud 0
-hour 10
+clear
+equip Hand
 wait 1
-film c_rail 7
- sky morning
- at .5 tr train 0 5
- key 0 -80 46 -70 0 g2 0 50
- key 7 -46 22 -50 -8 g2 -14 50
-end
+# the robot crew: beets cleared round them so they aren't lost under the leaves (Film draws the beets taller)
 film c_robots 5
  sky morning
  at -.3 bare 100 2 34
@@ -66,14 +72,14 @@ film c_robots 5
  key 5 115 g.7 4.9 104 g1.4 2 42
 end
 clear
+equip Hand
 film c_drones 4
  at -.5 march 100 -20 0 1 5 3 4 7 air
  key 0 100 g.8 8 100 g9 -6 60
  key 4 100 g1 9 100 g12 0 62
 end
 clear
-# lane P5: busy_late's robots work this field and drove through the shot, and the polished beets' leaves reach the old
-# .55 m eye line (the camera began inside a beet): robots off round it, the eye at 1.1 m, just over the leaves
+# busy_late's robots work this field and drive through the shot, and the beets' leaves reach .55 m (lane P5)
 tr nobots 130 -8 30
 film c_mandrakes 4
  pre .6
@@ -91,22 +97,42 @@ film c_mandrakes 4
  key 4 140 g1.1 -8 133 g.75 -8 52
 end
 clear
-film c_daynight 6.4
+load @REPO@/game/Assets/Scripts/Dev/LateSaves/busy_late.json
+wait 3
+hud 0
+hour 10
+wait 1
+film c_rail 7
+ sky morning
+ at .5 tr train 0 5
+ key 0 -80 46 -70 0 g2 0 50
+ key 7 -46 22 -50 -8 g2 -14 50
+end
+clear
+# dusk into a stormy night over the town: lamps come on, beets glow, lightning knocks them loose
+film c_night 6.4
  speed 2
- at -.4 hour 15.5
- at 0 tr hours 15.5 22.2 6.4
+ expose .5
+ at -.4 hour 17.5
+ at 0 tr hours 17.5 21.3 6.4
+ at 3.2 storm 1
+ at 4.4 tr strike 20 4 -30
+ at 5.4 tr strike 34 4 -18
  key 0 40 g14 -40 0 g3 5 52
  key 6.4 30 g10 -30 -4 g3 6 50
 end
-hour 17
-storm 1
-wait 2
-film c_bridge 10
+storm 0
+clear
+hour 19.3
+wait 1
+film c_bridge 5
  sky dusk
- hand .2
+ expose .4
+ at -.4 storm 1
  at -.3 tr bridge 0
- at .8 tr rise 7.5
- at 0 tr sky 289 0 10 9 9
- key 0 280 g4 -10 288 g2 10 50
- key 10 293 g5 -8 290 g3 10 50
+ at .1 tr rise 4.4
+ at 1 tr sky 290 0 10 6 4
+ key 0 281 1.8 -6 300 5 12 34
+ key 5 282 2 -5.4 300 5.4 12 33
 end
+storm 0

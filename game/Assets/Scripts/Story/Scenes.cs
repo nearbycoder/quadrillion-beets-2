@@ -533,39 +533,6 @@ namespace Beets
                                                                                if (g) g.SetActive(true);
                                                                            Story.Event("arrived");
                                                                        });
-        /// <summary>Lane RL: the Beet Express's line, from world.py (meta.json "rail"): where the train's front axle goes, every
-        /// railStep metres, from inside the tunnel under the Frostbeet Peaks to the end of the rails (y the rail top), then off
-        /// the end through the garden wall into the wreck (y the ground). Distances are metres along it from its start.</summary>
-        [Serializable]
-        class RailPath
-        {
-            public float[] rail;
-            public float railFace, railDark, railEnd, railStep = .5f;
-            public int N => rail == null ? 0 : rail.Length / 3;
-            public float Length => (N - 1) * railStep;
-            Vector3 Pt(int i) => new Vector3(rail[i * 3], rail[i * 3 + 1], rail[i * 3 + 2]);
-            public Vector3 At(float s)
-            {
-                float u = Mathf.Clamp(s / railStep, 0, N - 1.0001f);
-                int i = (int)u;
-                return Vector3.Lerp(Pt(i), Pt(i + 1), u - i);
-            }
-            public Vector3 Left(float s) => Vector3.Cross(Flat(At(s + 1) - At(s - 1)), Vector3.up);
-            /// <summary>The line, or (world data from before it had one) a straight run in over the ground, as the scene was.</summary>
-            public static RailPath Load(Vector3 cp, Vector3 dir)
-            {
-                var t = Resources.Load<TextAsset>("World/meta");
-                var r = t ? JsonUtility.FromJson<RailPath>(t.text) : null;
-                if (r != null && r.N > 40) return r;
-                var pts = new List<float>();
-                for (float s = -64; s <= 1.46f; s += .5f)
-                {
-                    var p = Ground(cp + dir * s);
-                    pts.AddRange(new[] { p.x, p.y, p.z });
-                }
-                return new RailPath { rail = pts.ToArray(), railFace = 18, railDark = 18, railEnd = 99 };
-            }
-        }
         static IEnumerator ArrivalBody()
         {
             var lines = Cut("arrival");
@@ -573,7 +540,7 @@ namespace Beets
             var bb = Beetaloo;
             Vector3 town = Town, volt = bb.center, top = new Vector3(bb.center.x, bb.max.y, bb.center.z);
             crashed = Find("CrashedTrain", "BeetExpress", "TrainCrash");
-            var line = crashed ? RailPath.Load(crashed.position, Flat(crashed.forward)) : null;
+            var line = crashed ? RailLine.Load(crashed.position, Flat(crashed.forward)) : null; // TR2-A: Story/RailLine.cs
             Black(); // lane Y: at once: the fade's .22 s let the Allotments show for a moment before the opening
             P.ShotW = 1;
             P.ShotPos = new Vector3(-150, 120, -400);
@@ -615,16 +582,12 @@ namespace Beets
             if (crashed)
             {
                 Vector3 cp = crashed.position, dir = Flat(crashed.forward);
-                const float front = 1.45f, axles = 9.5f;        // Train (town.py): front axle ahead of its origin, front to back axle
                 const float wait = .6f, v0 = 13, vb = 21, vf = 10; // m/s out of the portal, at the buffer stop, into the wreck
                 float s0 = line.railDark - 2.2f, sR = line.railEnd, sF = line.Length;     // the nose starts just inside the dark
                 float t1 = 2 * (Mathf.Min(sR, sF) - s0) / (v0 + vb), t2 = 2 * Mathf.Max(0, sF - sR) / (vb + vf), run = wait + t1 + t2;
-                // Lane RL: the whole train (as at the stations, wheels that turn), not a copy of the wreck with its heap of soil
-                var model = Object.FindObjectsByType<Station>(FindObjectsInactive.Include, FindObjectsSortMode.None).Select(st => st.train).FirstOrDefault(tr => tr);
-                var train = Prefab("Train") ?? Prefab("BeetExpress") ?? (model ? Object.Instantiate(model.gameObject) : null);
-                if (!train) train = Object.Instantiate(crashed.gameObject);
-                foreach (var c in train.GetComponentsInChildren<Collider>()) Object.Destroy(c);
-                train.SetActive(true);
+                // Lane RL: the whole train (as at the stations, wheels that turn), not a copy of the wreck with its heap of soil.
+                // TR2-A: made and posed by RailLine, which bends the carriage round the curve so every wheel stays on the rails
+                var train = RailLine.MakeTrain(crashed);
                 Keep(train);
                 var wheels = train.GetComponentsInChildren<Transform>().Where(w => w.name.StartsWith("Wheel", StringComparison.Ordinal)).ToArray();
                 float S(float t)
@@ -635,11 +598,7 @@ namespace Beets
                     t = Mathf.Min(t - t1, t2);
                     return sR + vb * t + .5f * (vf - vb) / Mathf.Max(t2, 1e-3f) * t * t;
                 }
-                void Pose(float s)
-                {
-                    Vector3 a = line.At(s), b = line.At(s - axles), f = (a - b).normalized;
-                    train.transform.SetPositionAndRotation(a - f * front, Quaternion.LookRotation(f));
-                }
+                void Pose(float s) => RailLine.Pose(train.transform, line, s);
                 // the buffer stop and the rubble of the wall come out as the train goes through them
                 smashed.Clear();
                 var stop = Find("BufferStop");
@@ -741,7 +700,7 @@ namespace Beets
                                                 float k1 = Mathf.SmoothStep(0, 1, Mathf.Clamp01(t / 1.4f));
                                                 float seen = Mathf.SmoothStep(0, 1, Mathf.Clamp01((s - line.railFace + 1) / 12));
                                                 Vector3 cam = Vector3.Lerp(p0, c1, k1), at = Vector3.Lerp(mouth, o + f * 3.3f + Vector3.up * 1.3f, seen);
-                                                float w2 = Mathf.SmoothStep(0, 1, Mathf.Clamp01((s - front - (sc - 9)) / 13));
+                                                float w2 = Mathf.SmoothStep(0, 1, Mathf.Clamp01((s - RailLine.Front - (sc - 9)) / 13));
                                                 cam = Vector3.Lerp(cam, o + l * 6.5f + Vector3.up * 2.6f - f, w2);
                                                 at = Vector3.Lerp(at, o + f * 5 + Vector3.up * 1.2f, w2);
                                                 float e = Mathf.SmoothStep(0, 1, Mathf.Clamp01((t - (tR - .3f)) / Mathf.Max(.1f, run - tR + .3f)));

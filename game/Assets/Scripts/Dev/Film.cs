@@ -20,7 +20,10 @@ namespace Beets
     ///   film name seconds
     ///     key  time  x y z  x y z  fov roll     camera position, what it looks at (y can be g+1.5, above the ground)
     ///     at   time  command                    any AutoTest command, at that moment of the clip
-    ///     sky  dawn|day|dusk|storm              lighting
+    ///     sky  dawn|day|dusk|storm              lighting (lane TR2-C: also moon, a legible moonlit blue, and golden, a hot low sun)
+    ///     skyto mood t seconds                  lane TR2-C: from clip time t the lighting blends to another mood over some
+    ///                                           seconds (the power coming back: night to golden)
+    ///     sunyaw degrees                        lane TR2-C: the sun's (or moon's) compass direction for this shot, for rim light
     ///     hand amount, focus metres fstop       handheld wobble, shallow focus (0 metres follows what the camera looks at)
     ///     expose k                              k stops brighter (or darker) than the sky's own exposure, for this shot only
     ///     speed k                               slow motion (k < 1) or fast (k > 1), filmed that way so every frame is
@@ -55,6 +58,16 @@ namespace Beets
                                    sky = new Color(.24f, .24f, .56f), side = new Color(.2f, .17f, .42f), ground = new Color(.12f, .08f, .22f),
                                    top = new Color(.015f, .015f, .09f), mid = new Color(.08f, .06f, .26f), hor = new Color(.3f, .16f, .46f),
                                    exposure = .55f, cloud = new Color(.22f, .18f, .46f), shade = new Color(.07f, .05f, .2f) },
+            // lane TR2-C: "moon" is the dead town still readable on a phone: a low, cold, bright moon for rim light and a
+            // blue sky with the horizon lifted so silhouettes stand against it; "golden" is the power back on: a warm low sun
+            // under a clear blue sky, thin air and neutral fill, so every colour of the island comes back, not just orange
+            ["moon"] = new Mood { yaw = 60, pitch = 16, power = 1.7f, fogK = .005f, sun = new Color(.6f, .76f, 1), fog = new Color(.16f, .22f, .42f),
+                                  sky = new Color(.34f, .42f, .78f), side = new Color(.24f, .28f, .56f), ground = new Color(.12f, .12f, .26f),
+                                  top = new Color(.02f, .04f, .16f), mid = new Color(.1f, .16f, .42f), hor = new Color(.34f, .44f, .8f),
+                                  exposure = .8f, cloud = new Color(.36f, .42f, .74f), shade = new Color(.1f, .1f, .3f) },
+            ["golden"] = new Mood { yaw = -70, pitch = 19, power = 2.6f, fogK = .0017f, sun = new Color(1, .8f, .52f), fog = new Color(.86f, .8f, .76f),
+                                    sky = new Color(.55f, .62f, .84f), side = new Color(.68f, .6f, .56f), ground = new Color(.34f, .3f, .26f),
+                                    top = new Color(.1f, .3f, .82f), mid = new Color(.5f, .64f, .9f), hor = new Color(1.4f, .92f, .6f), cloud = new Color(1.35f, 1, .86f), exposure = .26f, shade = new Color(.5f, .46f, .66f) },
             ["dusk"] = new Mood { yaw = -70, pitch = 11, power = 2, fogK = .006f, sun = new Color(1, .42f, .26f), fog = new Color(.72f, .36f, .5f),
                                   sky = new Color(.36f, .3f, .6f), side = new Color(.5f, .3f, .46f), ground = new Color(.26f, .14f, .22f),
                                   top = new Color(.07f, .06f, .3f), mid = new Color(.5f, .18f, .5f), hor = new Color(1.3f, .5f, .36f), cloud = new Color(1.1f, .5f, .52f), exposure = .35f, shade = new Color(.36f, .18f, .42f) },
@@ -65,7 +78,13 @@ namespace Beets
         int W = 2560, H = 1440, sub = 16, open = 9;
         float speed = 1, fixedWas;
         float clock, secs, hand, dof = -1, stop = 2.8f, slow = 1, lift;
-        string mood = "day";
+        string mood = "day", moodTo;
+        float moodAt, moodFor = 1, sunYaw = float.NaN;
+        static Mood Mix(Mood a, Mood b, float k) => new Mood {
+            yaw = Mathf.LerpAngle(a.yaw, b.yaw, k), pitch = Mathf.Lerp(a.pitch, b.pitch, k), power = Mathf.Lerp(a.power, b.power, k), fogK = Mathf.Lerp(a.fogK, b.fogK, k),
+            sun = Color.Lerp(a.sun, b.sun, k), fog = Color.Lerp(a.fog, b.fog, k), sky = Color.Lerp(a.sky, b.sky, k), side = Color.Lerp(a.side, b.side, k),
+            ground = Color.Lerp(a.ground, b.ground, k), top = Color.Lerp(a.top, b.top, k), mid = Color.Lerp(a.mid, b.mid, k), hor = Color.Lerp(a.hor, b.hor, k),
+            cloud = Color.Lerp(a.cloud, b.cloud, k), shade = Color.Lerp(a.shade, b.shade, k), exposure = Mathf.Lerp(a.exposure, b.exposure, k) };
         Vector3? from;
         bool on;
         int tick;
@@ -108,6 +127,9 @@ namespace Beets
             // the same moments drawn per second either way (480), the shutter open just over half of each frame
             (W, H, sub, open) = Fps >= 60 ? (2560, 1440, 8, 5) : (2560, 1440, 16, 9);
             if (draft) (W, H, sub, open) = (640, 360, 2, 1);
+            // lane TR2-A: -size W H, a draft at any size (720p60 pre-production drafts: -size 1280 720), lighter blur
+            int si = Array.IndexOf(args, "-size");
+            if (si >= 0 && si + 2 < args.Length) (W, H, sub, open) = (int.Parse(args[si + 1]), int.Parse(args[si + 2]), 4, 2);
             speed = 1;
             keys.Clear();
             acts.Clear();
@@ -116,6 +138,8 @@ namespace Beets
             from = null;
             dof = -1;
             mood = "day";
+            moodTo = null;
+            sunYaw = float.NaN;
             float pre = .4f;
             foreach (var a in lines)
                 switch (a[0])
@@ -129,6 +153,14 @@ namespace Beets
                     break;
                 case "sky":
                     mood = a[1];
+                    break;
+                case "skyto": // lane TR2-C
+                    moodTo = a[1];
+                    moodAt = F(a[2]);
+                    moodFor = Mathf.Max(.01f, F(a[3]));
+                    break;
+                case "sunyaw": // lane TR2-C
+                    sunYaw = F(a[1]);
                     break;
                 case "hand":
                     hand = F(a[1]);
@@ -159,7 +191,7 @@ namespace Beets
             Directory.CreateDirectory(dir);
             ff = Process.Start(new ProcessStartInfo("/opt/homebrew/bin/ffmpeg",
                                                     $"-v error -y -f rawvideo -pix_fmt rgba -s {W}x{H} -r {Fps} -i - -vf vflip,format=yuv420p " +
-                                                    $"-c:v libx264 -preset veryfast -crf {(draft ? 24 : 9)} \"{Path.Combine(dir, name + ".mp4")}\"") {
+                                                    $"-c:v libx264 -preset veryfast -crf {(draft ? 24 : W < 2000 ? 18 : 9)} \"{Path.Combine(dir, name + ".mp4")}\"") {
                 UseShellExecute = false, RedirectStandardInput = true
             });
             wav = new List<float>();
@@ -233,6 +265,7 @@ namespace Beets
         {
             if (!on) return;
             clock += Time.captureDeltaTime;
+            flash = Mathf.MoveTowards(flash, 0, Time.captureDeltaTime / Mathf.Max(.0001f, speed) * 5);
             while (acts.Count > 0 && clock >= acts[0].t)
             {
                 var c = acts[0].cmd;
@@ -264,11 +297,26 @@ namespace Beets
         }
         static float shake;
         public static void Shake(float k) => shake = Mathf.Max(shake, k);
+        // lane TR2-C: a lightning flash that lights the whole shot for a moment (tr2 flash k): the sun (the moon) and the
+        // exposure jump and die away in about a fifth of a second; only in a shot with a sky mood
+        static float flash;
+        public static void Flash(float k) => flash = Mathf.Max(flash, k);
 
         void LateUpdate()
         {
             if (!on) return;
-            if (moods.TryGetValue(mood, out var m) && cam.transform.position.y > -15)
+            bool has = moods.TryGetValue(mood, out var m);
+            if (has && moodTo != null && moods.TryGetValue(moodTo, out var m2)) // lane TR2-C: the lighting blending to another mood
+                m = Mix(m, m2, Mathf.SmoothStep(0, 1, Mathf.Clamp01((clock - moodAt) / moodFor)));
+            if (has && !float.IsNaN(sunYaw)) m.yaw = sunYaw;
+            if (has && flash > 0) // lane TR2-C: lightning
+            {
+                m.power += flash * 5;
+                m.sun = Color.Lerp(m.sun, new Color(.85f, .92f, 1), flash);
+                m.exposure += flash * .9f;
+                m.sky += new Color(.4f, .45f, .6f) * flash;
+            }
+            if (has && cam.transform.position.y > -15)
             {
                 env.sun.transform.rotation = Quaternion.Euler(m.pitch, m.yaw, 0);
                 env.sun.color = m.sun;
