@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadrillion Beets 2: Electric Beetaloo · a free farming game</title>
+<meta name="description" content="The Big Zap knocked out the Beetaloo and grew 256,088 supercharged beets. Pull them up with 20 ridiculous tools, put robots to work and switch the lights back on. Free and open source for Windows, Mac, Linux and your browser.">
+<meta name="theme-color" content="#0f0826">
+<link rel="canonical" href="https://nearbycoder.github.io/quadrillion-beets-2/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Quadrillion Beets 2">
+<meta property="og:title" content="Quadrillion Beets 2: Electric Beetaloo">
+<meta property="og:description" content="256,088 supercharged beets, 20 tools, 12 lands and one dead power station. Free and open source.">
+<meta property="og:url" content="https://nearbycoder.github.io/quadrillion-beets-2/">
+<meta property="og:image" content="https://nearbycoder.github.io/quadrillion-beets-2/img/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Quadrillion Beets 2: Electric Beetaloo logo over Volt Island at dusk">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Quadrillion Beets 2: Electric Beetaloo">
+<meta name="twitter:description" content="256,088 supercharged beets, 20 tools, 12 lands and one dead power station. Free and open source.">
+<meta name="twitter:image" content="https://nearbycoder.github.io/quadrillion-beets-2/img/card.jpg">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/LilitaOne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Fredoka.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="media/hero.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Quadrillion Beets 2: Electric Beetaloo","url":"https://nearbycoder.github.io/quadrillion-beets-2/","image":"https://nearbycoder.github.io/quadrillion-beets-2/img/card.jpg","description":"A free, open-source first-person farming game. Pull up 256,088 supercharged beets, put robots to work and switch the Beetaloo back on.","genre":["Farming","Incremental","Adventure"],"gamePlatform":["Windows","macOS","Linux","Web browser"],"playMode":"SinglePlayer","author":{"@type":"Person","name":"Josh Hamilton"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"license":"https://opensource.org/licenses/MIT","isBasedOn":"https://nearbycoder.github.io/quadrillion-beets/"}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="top" id="top">
+  <nav class="bar" aria-label="Main">
+    <a class="mark" href="#top" aria-label="Quadrillion Beets 2, back to the top"><img src="img/logo-640.webp" width="640" height="328" alt=""></a>
+    <button class="menu" id="menu" aria-expanded="false" aria-controls="links"><span></span><span class="sr">Menu</span></button>
+    <ul id="links">
+      <li><a href="#trailer">Trailer</a></li>
+      <li><a href="#story">Story</a></li>
+      <li><a href="#world">World</a></li>
+      <li><a href="#cast">Cast</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#guide">Guide</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="btn small" href="#download">Get it free</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <video class="sky" id="sky" muted loop playsinline preload="none" poster="media/hero.webp" aria-hidden="true" tabindex="-1">
+      <source data-src="media/hero-1080.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(min-width: 900px)">
+      <source data-src="media/hero-1080.mp4" type="video/mp4" media="(min-width: 900px)">
+      <source data-src="media/hero-720.mp4" type="video/mp4">
+    </video>
+    <div class="pitch">
+      <p class="kicker">The sequel to <a href="https://nearbycoder.github.io/quadrillion-beets/">Quadrillion Beets</a> · free and open source</p>
+      <h1><img src="img/logo-1100.webp" srcset="img/logo-640.webp 640w, img/logo-1100.webp 1100w" sizes="(min-width: 700px) 560px, 86vw" width="1100" height="563" alt="Quadrillion Beets 2: Electric Beetaloo" fetchpriority="high"></h1>
+      <p class="hook">The Big Zap knocked out the Beetaloo and poured every volt into the soil. Now Beetsburg is buried in <b>256,088 supercharged beets.</b> Pull them all up and switch the lights back on.</p>
+      <div class="go">
+        <a class="btn big" href="play/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play in your browser</a>
+        <a class="btn big glass" id="get" href="#download"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m-5-5 5 5 5-5M4 19h16"/></svg><span>Download free</span></a>
+      </div>
+      <p class="also">Windows · Mac · Linux · web. iPhone and iPad coming soon. <a href="https://github.com/nearbycoder/quadrillion-beets-2">Source on GitHub</a></p>
+    </div>
+    <div class="row" id="row" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="counter" aria-label="The game in numbers">
+  <p class="left"><b id="left">256,088</b> <span id="say">beets to go. Pull one.</span></p>
+  <ul class="stats">
+    <li><b>12</b> lands</li>
+    <li><b>20</b> tools</li>
+    <li><b>10</b> voiced characters</li>
+    <li><b>4</b> kinds of robot</li>
+    <li><b>0</b> adverts</li>
+  </ul>
+</section>
+
+<section class="trailer" id="trailer" aria-labelledby="trailer-h">
+  <div class="wrap">
+    <h2 id="trailer-h">Watch the trailer</h2>
+    <p class="sub">Ninety seconds of thunder, beets and one very proud robot. Sound on.</p>
+    <div class="film">
+      <video controls preload="none" playsinline poster="media/trailer.webp" src="trailer.mp4">
+        <track kind="captions" srclang="en" label="English" src="media/trailer.vtt">
+        <a href="trailer.mp4">Download the trailer</a>
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="story" id="story" aria-labelledby="story-h">
+  <div class="wrap">
+    <p class="eyebrow">Previously, on Quadrillion Beets</p>
+    <h2 id="story-h">The robots pulled up one last beet. It was wearing boots. It was you.</h2>
+    <p class="sub">Now you're on the mainland, and the mainland has a problem.</p>
+    <ol class="chapters">
+      <li>
+        <img src="media/shots/z_storm.webp" width="1280" height="720" alt="Lightning strikes the sea beside the Beetaloo in a storm" loading="lazy">
+        <div><span class="num">1</span><h3>The Big Zap</h3>
+        <p>A freak lightning storm hit the Beetaloo, the giant beet-shaped power station that runs the town of Beetsburg. Every volt in the grid went into the ground.</p></div>
+      </li>
+      <li>
+        <img src="media/shots/z_beetaloo.webp" width="1280" height="720" alt="The Beetaloo power station, dark, on its island at night" loading="lazy">
+        <div><span class="num">2</span><h3>A town in the dark</h3>
+        <p>The lights are off, the town is broke and the Mayor is panicking. The soil, full of free electricity, did what soil does. It grew beets.</p>
+        <button class="say" data-voice="cut_town_reveal_1" aria-pressed="false"><span class="dot" aria-hidden="true"></span>Bolt: “It is usually on.”</button></div>
+      </li>
+      <li>
+        <img src="media/shots/z_stones.webp" width="1280" height="720" alt="Beams of light rise from the Thunder Stones around the town square at dusk" loading="lazy">
+        <div><span class="num">3</span><h3>Eight Thunder Stones</h3>
+        <p>Catch Mandrakes in the big fields and feed one to each Thunder Stone in the ring around the town square. Mother Mandrake will explain. Loudly.</p></div>
+      </li>
+      <li>
+        <video data-src="media/bridge.mp4" data-poster="media/bridge.webp" muted loop playsinline preload="none" aria-label="The Storm Bridge rises out of a stormy sea towards Volt Island"></video>
+        <div><span class="num">4</span><h3>The Storm Bridge</h3>
+        <p>Wake all eight and a storm raises a bridge out of the sea to Volt Island, where four Volt Pylons and a big lever are waiting.</p></div>
+      </li>
+    </ol>
+    <p class="cliff">What happens when you pull that lever is called an <b>Electric Beetaloo</b>. Nobody in Beetsburg has ever seen one.</p>
+  </div>
+</section>
+
+<section class="world" id="world" aria-labelledby="world-h">
+  <div class="wrap">
+    <p class="eyebrow">2.6 times the land of the first game</p>
+    <h2 id="world-h">Twelve lands to clear</h2>
+    <p class="sub">Every field you clear pays out: a speed boost, a bigger harvest, more income, a propeller for a robot, or the key to the next gate. Walk somewhere once and the Beet Rail will take you back.</p>
+    <div class="atlas" id="atlas">
+      <div class="map">
+        <img src="img/map.webp" width="790" height="660" alt="" loading="lazy">
+        <ol class="pins" aria-label="Places on the map">
+          <li style="--x:44.3%;--y:50%"><button class="pin town" data-area="town" aria-label="Beetsburg">★</button></li>
+          <li style="--x:34.6%;--y:55.5%"><button class="pin" data-area="allotments" aria-label="The Allotments">0</button></li>
+          <li style="--x:62.8%;--y:50.6%"><button class="pin" data-area="prairie" aria-label="Sugarbeet Prairie">1</button></li>
+          <li style="--x:51.1%;--y:32.4%"><button class="pin" data-area="orchard" aria-label="Wobbly Orchard">2</button></li>
+          <li style="--x:31.6%;--y:39.7%"><button class="pin" data-area="bog" aria-label="Soggy Bottom Bog">3</button></li>
+          <li style="--x:41.9%;--y:15.2%"><button class="pin" data-area="ridge" aria-label="Turbine Ridge">4</button></li>
+          <li style="--x:42.5%;--y:68.3%"><button class="pin" data-area="beach" aria-label="Brine Beach">5</button></li>
+          <li style="--x:13.4%;--y:44.5%"><button class="pin" data-area="peaks" aria-label="Frostbeet Peaks">6</button></li>
+          <li style="--x:67.5%;--y:74.1%"><button class="pin" data-area="canyon" aria-label="Borscht Canyon">7</button></li>
+          <li style="--x:6%;--y:94%"><button class="pin deep" data-area="underroot" aria-label="The Underroot">8</button></li>
+          <li style="--x:90.9%;--y:48.8%"><button class="pin" data-area="volt" aria-label="Volt Island">9</button></li>
+          <li style="--x:33.7%;--y:81.4%"><button class="pin secret" data-area="cove" aria-label="Smuggler's Cove">10</button></li>
+          <li style="--x:6.5%;--y:45.9%"><button class="pin secret" data-area="summit" aria-label="Summit Patch">11</button></li>
+        </ol>
+      </div>
+      <div class="lands" aria-live="polite">
+        <article class="land" id="land-town" data-area="town">
+          <img src="media/shots/a_town.webp" width="1280" height="720" alt="Beetsburg's town square, with the town hall, the Shed and the eight Thunder Stones" loading="lazy">
+          <div><h3>Beetsburg</h3><p class="facts">The town · no beets, all gossip</p>
+          <p>The town square: the Shed, town hall, the station, the substation and the ring of Thunder Stones. Everyone you meet passes through here sooner or later.</p></div>
+        </article>
+        <article class="land" id="land-allotments" data-area="allotments">
+          <img src="media/shots/a_allotments.webp" width="1280" height="720" alt="A walled vegetable garden full of beets beside the town" loading="lazy">
+          <div><h3>0 · The Allotments</h3><p class="facts">1 field · 300 beets · where you start</p>
+          <p>A walled vegetable garden, and where the Beet Express comes off the rails. Clear it and the garden gate opens into town.</p></div>
+        </article>
+        <article class="land" id="land-prairie" data-area="prairie">
+          <img src="media/shots/a_prairie.webp" width="1280" height="720" alt="Rolling grassland with beet fields, windpumps and the sea beyond" loading="lazy">
+          <div><h3>1 · Sugarbeet Prairie</h3><p class="facts">6 fields · 10,700 beets · the key is on its pedestal in the Shed</p>
+          <p>Golden rolling grassland, windpumps and hay. The first big fields, and the first place your robots really earn their keep.</p></div>
+        </article>
+        <article class="land" id="land-orchard" data-area="orchard">
+          <img src="media/shots/a_orchard.webp" width="1280" height="720" alt="Hills of crooked fruit trees between beet fields" loading="lazy">
+          <div><h3>2 · Wobbly Orchard</h3><p class="facts">5 fields · 16,000 beets · opened with the Prairie key</p>
+          <p>Hills of crooked fruit trees, beehives and a cider press. “The bees have been informed. The bees do not care.”</p></div>
+        </article>
+        <article class="land" id="land-bog" data-area="bog">
+          <img src="media/shots/a_bog.webp" width="1280" height="720" alt="A marsh of willows, reeds and ponds below grey cliffs" loading="lazy">
+          <div><h3>3 · Soggy Bottom Bog</h3><p class="facts">6 fields · 26,400 beets · opened with the Orchard key</p>
+          <p>Boardwalks, reeds, fireflies, willows and ponds. Mother Mandrake lives deep inside, and she knows what the Thunder Stones want.</p></div>
+        </article>
+        <article class="land" id="land-ridge" data-area="ridge">
+          <img src="media/shots/a_ridge.webp" width="1280" height="720" alt="A high grassy plateau lined with white wind turbines" loading="lazy">
+          <div><h3>4 · Turbine Ridge</h3><p class="facts">5 fields · 27,500 beets · opened with the Bog key</p>
+          <p>A high, windy plateau of wind turbines, with Professor Kohlrabi's lab and a broken mine lift that goes a very long way down.</p></div>
+        </article>
+        <article class="land" id="land-beach" data-area="beach">
+          <img src="media/shots/a_beach.webp" width="1280" height="720" alt="Beet fields on the sand at dusk, a lighthouse and a pirate ship beyond" loading="lazy">
+          <div><h3>5 · Brine Beach</h3><p class="facts">6 fields · 35,000 beets · opened with the Ridge key</p>
+          <p>Sand, docks, a lighthouse, pickle barrels and Captain Redbeard's ship, which has not left the docks in some time.</p></div>
+        </article>
+        <article class="land" id="land-peaks" data-area="peaks">
+          <img src="media/shots/a_peaks.webp" width="1280" height="720" alt="Snowy mountain shelves dotted with pine trees" loading="lazy">
+          <div><h3>6 · Frostbeet Peaks</h3><p class="facts">5 fields · 36,800 beets · opened with the Beach key</p>
+          <p>Snowy mountain shelves, pine trees, ice and Sven's base camp. Three of his goats are stuck on ledges.</p></div>
+        </article>
+        <article class="land" id="land-canyon" data-area="canyon">
+          <img src="media/shots/a_canyon.webp" width="1280" height="720" alt="A red rock canyon with flat-topped mesas and cacti" loading="lazy">
+          <div><h3>7 · Borscht Canyon</h3><p class="facts">6 fields · 46,500 beets · opened with the Peaks key</p>
+          <p>Red rock, mesas, geysers and mine carts, and the biggest beet anyone has ever seen. Dusty thinks it's gold.</p></div>
+        </article>
+        <article class="land" id="land-underroot" data-area="underroot">
+          <img src="media/shots/a_underroot.webp" width="1280" height="720" alt="A vast purple cave lit by glowing crystals, a beet field on its floor" loading="lazy">
+          <div><h3>8 · The Underroot</h3><p class="facts">3 fields · 24,000 beets · fix the mine lift on Turbine Ridge</p>
+          <p>A vast cave of glowing roots and crystals, under the sea in the far corner of the map. Twice the size of the first game's cave.</p></div>
+        </article>
+        <article class="land" id="land-volt" data-area="volt">
+          <img src="media/shots/a_volt.webp" width="1280" height="720" alt="A small island in the sea with the giant beet-shaped Beetaloo in the middle" loading="lazy">
+          <div><h3>9 · Volt Island</h3><p class="facts">3 fields · 31,000 beets · cross the Storm Bridge</p>
+          <p>A storm-blasted island with the Beetaloo in the middle. The only way over is a bridge that isn't there yet.</p></div>
+        </article>
+        <article class="land" id="land-cove" data-area="cove">
+          <img src="media/shots/a_cove.webp" width="1280" height="720" alt="A hidden sandy cove with a pool and a beet patch inside a ring of cliffs" loading="lazy">
+          <div><h3>10 · Smuggler's Cove</h3><p class="facts">Secret · 1 field · 777 beets</p>
+          <p>A hidden beach somewhere on Brine Beach. One of the postcards knows where.</p></div>
+        </article>
+        <article class="land" id="land-summit" data-area="summit">
+          <img src="media/shots/a_summit.webp" width="1280" height="720" alt="A beet patch on top of a snowy peak, the island far below" loading="lazy">
+          <div><h3>11 · Summit Patch</h3><p class="facts">Secret · 1 field · 1,111 beets</p>
+          <p>A patch of beets on the highest peak. Getting up there is the puzzle.</p></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cast" id="cast" aria-labelledby="cast-h">
+  <div class="wrap">
+    <p class="eyebrow">New in the sequel: people</p>
+    <h2 id="cast-h">Meet Beetsburg</h2>
+    <p class="sub">Ten characters with voices, faces and opinions. They give directions, hand out errands and have something to say about everything you do. Press play to hear them.</p>
+    <ul class="people" tabindex="0" aria-label="The cast">
+      <li style="--c:#7fe3ff"><img src="img/cast/bolt.webp" width="320" height="320" alt="" loading="lazy">
+        <h3>Bolt</h3><p class="role">The Plucker robot who pulled you up in the first game. Literal, loyal, speaks in capitals. Calls you on the radio.</p>
+        <button class="say" data-voice="bark_bolt_4" aria-pressed="false"><span class="dot" aria-hidden="true"></span>“I once pulled up a beet that was wearing boots. It was you. I think about it a lot.”</button></li>
+      <li style="--c:#ffd23f"><img src="img/cast/trix.webp" width="320" height="320" alt="" loading="lazy">
+        <h3>Trix Volt</h3><p class="role">Beet electrician. Fast-talking, excitable, a bit reckless. Wants the Beetaloo back on more than anyone.</p>
+        <button class="say" data-voice="bark_trix_0" aria-pressed="false"><span class="dot" aria-hidden="true"></span>“Fun fact: a lightning bolt is five times hotter than the sun! Not-fun fact: I've been hit by four.”</button></li>
+      <li style="--c:#f4e9c8"><img src="img/cast/mayor.webp" width="320" height="320" alt="" loading="lazy">
+        <h3>Mayor Parsnip Puddleworth</h3><p class="role">Long, pale and pompous. Lost his bobblehead collection in the Big Zap. Takes credit for everything you do.</p>
+        <button class="say" data-voice="bark_mayor_3" aria-pressed="false"><span class="dot" aria-hidden="true"></span>“If anyone asks, I was very brave during the Big Zap. Very brave. Under a table. Bravely.”</button></li>
+      <li style="--c:#e7b3ff"><img src="img/cast/tilly.webp" width="320" height="320" alt="" loading="lazy">
+        <h3>Tilly Turnip</h3><p class="role">Runs the Shed, the tool shop. Has seen it all and sells you everything.</p>
+        <button class="say" data-voice="bark_tilly_1" aria-pressed="false"><span class="dot" aria-hidden="true"></span>“Sixty-one years and nobody's ever returned anything. That's because I don't do returns.”</button></li>
+      <li style="--c:#b6f27a"><img src="img/cast/prof.webp" width="320" height="320" alt="" loading="lazy">
+        <h3>Professor Kohlrabi</h3><p class="role">Tiny scientist with goggles and wild leaves. Builds the robots and the Beet Rail. Talks too much about science.</p>
+        <button class="say" data-voice="bark_prof_0" aria-pressed="false"><span class="dot" aria-hidden="true"></span>“I once built a robot that could peel a potato in two seconds. It peeled the potato. Then the table.”</button></li>
+      <li style="--c:#9ccf6a"><img src="img/cast/mother.webp" width="320" height="320" alt="" loading="lazy">
+        <h3>Mother Mandrake</h3><p class="role">The oldest mandrake. Huge, mossy and ancient. Whispers, then screams.</p>
+        <button class="say" data-voice="bark_mother_3" aria-pressed="false"><span class="dot" aria-hidden="true"></span>“…AAAAAH!… no, it's fine, I saw a frog.”</button></li>
+      <li style="--c:#ff6b6b"><img src="img/cast/captain.webp" width="320" height="320" alt="" loading="lazy">
+        <h3>Captain Radish Redbeard</h3><p class="role">A small round radish with a huge beard. A pirate. Very bad at being a pirate.</p>
+        <button class="say" data-voice="bark_captain_1" aria-pressed="false"><span class="dot" aria-hidden="true"></span>“Me parrot flew off in the Big Zap. Well. It was a seagull. Well. It was a bag on a stick. I miss it.”</button></li>
+      <li style="--c:#c9e6ff"><img src="img/cast/sven.webp" width="320" height="320" alt="" loading="lazy">
+        <h3>Sven Swede</h3><p class="role">A rutabaga mountaineer. Calm, wise and extremely Scandinavian about the cold.</p>
+        <button class="say" data-voice="bark_sven_0" aria-pressed="false"><span class="dot" aria-hidden="true"></span>“In Swedeland we have a saying: a cold beet is a happy beet. It does not rhyme in Swedish either.”</button></li>
+      <li style="--c:#ff9f6b"><img src="img/cast/dusty.webp" width="320" height="320" alt="" loading="lazy">
+        <h3>Dusty Rhubarb</h3><p class="role">A prospector in Borscht Canyon who thinks the beets are gold. He isn't entirely wrong.</p>
+        <button class="say" data-voice="bark_dusty_3" aria-pressed="false"><span class="dot" aria-hidden="true"></span>“I once found a gold nugget. Turned out to be a beet. Sold it anyway. Hee hee!”</button></li>
+      <li style="--c:#ff7fd8"><img src="img/cast/dj.webp" width="320" height="320" alt="" loading="lazy">
+        <h3>DJ Shallot</h3><p class="role">Only turns up at the very end, to play the Electric Beetaloo.</p>
+        <button class="say" data-voice="bark_dj_1" aria-pressed="false"><span class="dot" aria-hidden="true"></span>“Put your leaves in the air!”</button></li>
+    </ul>
+  </div>
+</section>
+
+<section class="tools" id="tools" aria-labelledby="tools-h">
+  <div class="wrap">
+    <p class="eyebrow">2.5 times the first game's arsenal</p>
+    <h2 id="tools-h">Twenty ways to pull a beet</h2>
+    <p class="sub">The first game's eight tools come back unchanged, so anything you mastered still works. The twelve new ones each do something the old ones can't. Upgrade one all the way and a Beet Soul unlocks its special ability.</p>
+    <figure class="reel">
+      <video data-src="media/tools.mp4" data-poster="media/tools.webp" muted loop playsinline preload="none" aria-label="The Zap Hoe, Scythe, Lasso, Boom Box and Thunder Rod in action"></video>
+    </figure>
+    <div class="filter" role="group" aria-label="Show tools">
+      <button aria-pressed="true" data-show="all">All 20</button><button aria-pressed="false" data-show="new">12 new</button><button aria-pressed="false" data-show="old">8 returning</button>
+    </div>
+    <ul class="arsenal" id="arsenal">
+      <li data-kind="old"><img src="img/tools/Hand.webp" width="160" height="160" alt="" loading="lazy"><h3>Bare Hands</h3><p>Tug beets one at a time, or grab a handful.</p><p class="how">You start with them · Soul: Ground Pound</p></li>
+      <li data-kind="old"><img src="img/tools/Pitchfork.webp" width="160" height="160" alt="" loading="lazy"><h3>Pitchfork</h3><p>Stab a patch in front of you.</p><p class="how">The Shed, 90 · Soul: Faultline</p></li>
+      <li data-kind="old"><img src="img/tools/Rake.webp" width="160" height="160" alt="" loading="lazy"><h3>Rake</h3><p>Drag a strip of beets loose and towards you. Mind your face.</p><p class="how">The Shed, 240 · Soul: Magnet Tines</p></li>
+      <li data-kind="old"><img src="img/tools/Vacuum.webp" width="160" height="160" alt="" loading="lazy"><h3>Beet Vacuum</h3><p>Suck up loose beets in a cone.</p><p class="how">The Shed, 600 · Soul: Turbo Motor</p></li>
+      <li data-kind="old"><img src="img/tools/Launcher.webp" width="160" height="160" alt="" loading="lazy"><h3>Beet Launcher</h3><p>Fire exploding beets.</p><p class="how">The Shed, 1,600 · Soul: Cluster Beets</p></li>
+      <li data-kind="old"><img src="img/tools/Boomerang.webp" width="160" height="160" alt="" loading="lazy"><h3>Boomerang</h3><p>Cuts a path out and back.</p><p class="how">Buried under something enormous · Soul: Triplets</p></li>
+      <li data-kind="old"><img src="img/tools/Radio.webp" width="160" height="160" alt="" loading="lazy"><h3>Airstrike</h3><p>Radio a plane to bomb a strip of field.</p><p class="how">Hidden somewhere high up · Soul: Cleanup Crew</p></li>
+      <li data-kind="old"><img src="img/tools/Beacon.webp" width="160" height="160" alt="" loading="lazy"><h3>Robo-Beacon</h3><p>Calls your robots to you.</p><p class="how">The Shed, 600 · Soul: Overclock</p></li>
+      <li data-kind="new"><img src="img/tools/ZapHoe.webp" width="160" height="160" alt="" loading="lazy"><h3>Zap Hoe</h3><p>Lightning jumps from beet to beet along the row.</p><p class="how">Trix has one going spare · Soul: Storm Chain</p></li>
+      <li data-kind="new"><img src="img/tools/GustFan.webp" width="160" height="160" alt="" loading="lazy"><h3>Gust Fan</h3><p>Blows loose beets into a pile, or straight into a chute.</p><p class="how">The Shed, 900 · Soul: Gale</p></li>
+      <li data-kind="new"><img src="img/tools/Scythe.webp" width="160" height="160" alt="" loading="lazy"><h3>Scythe</h3><p>Spin a full circle and loosen everything around you.</p><p class="how">The Shed, 2,400 · Soul: Reaper Spin</p></li>
+      <li data-kind="new"><img src="img/tools/Lasso.webp" width="160" height="160" alt="" loading="lazy"><h3>Lasso</h3><p>Rope a whole row and yank it out. Catches Mandrakes too.</p><p class="how">Dusty Rhubarb · Soul: Stampede</p></li>
+      <li data-kind="new"><img src="img/tools/Magnet.webp" width="160" height="160" alt="" loading="lazy"><h3>Magnet</h3><p>Pulls every loose beet and coin around you into your bag.</p><p class="how">Professor Kohlrabi · Soul: Lodestone</p></li>
+      <li data-kind="new"><img src="img/tools/WaterCannon.webp" width="160" height="160" alt="" loading="lazy"><h3>Water Cannon</h3><p>Soak the soil and the beets float up out of it.</p><p class="how">Captain Redbeard · Soul: Flood</p></li>
+      <li data-kind="new"><img src="img/tools/MoleBot.webp" width="160" height="160" alt="" loading="lazy"><h3>Mole Bot</h3><p>A robot mole burrows ahead, popping up everything it passes.</p><p class="how">The Shed, 4,000 · Soul: Mole Family</p></li>
+      <li data-kind="new"><img src="img/tools/BoomBox.webp" width="160" height="160" alt="" loading="lazy"><h3>Boom Box</h3><p>Drops the bass. A shockwave ring bursts out across the field.</p><p class="how">Bolt, once a Thunder Stone wakes · Soul: Encore</p></li>
+      <li data-kind="new"><img src="img/tools/TornadoJar.webp" width="160" height="160" alt="" loading="lazy"><h3>Tornado Jar</h3><p>Uncork a little tornado. It eats loose beets and spits them into the nearest chute.</p><p class="how">Sven Swede · Soul: Twister Twins</p></li>
+      <li data-kind="new"><img src="img/tools/Pogo.webp" width="160" height="160" alt="" loading="lazy"><h3>Pogo Stick</h3><p>Bounce higher than any jump. Every landing is a ground pound.</p><p class="how">Somewhere very high up · Soul: Moon Bounce</p></li>
+      <li data-kind="new"><img src="img/tools/Tractor.webp" width="160" height="160" alt="" loading="lazy"><h3>Tractor</h3><p>Ride it. It rips up a wide strip of beets as you drive.</p><p class="how">The Shed, 12,000 · Soul: Combine</p></li>
+      <li data-kind="new"><img src="img/tools/ThunderRod.webp" width="160" height="160" alt="" loading="lazy"><h3>Thunder Rod</h3><p>Hold it up and lightning carves a long line through a field.</p><p class="how">The far end of the Storm Bridge · Soul: Supercell</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="more-h">
+  <div class="wrap">
+    <h2 id="more-h" class="sr">More to do</h2>
+    <div class="tiles">
+      <figure class="tile wide">
+        <video data-src="media/robots.mp4" data-poster="media/robots.webp" muted loop playsinline preload="none" aria-label="Robots trundle across a field while drones fly overhead"></video>
+        <figcaption><h3>Put robots to work</h3><p>Mend Pluckers, Collectors and Haulers and they farm while you explore. Bring the Professor ten Volt Cells and he will make you Drones, which fly over walls and water.</p></figcaption>
+      </figure>
+      <figure class="tile">
+        <video data-src="media/rail.mp4" data-poster="media/rail.webp" muted loop playsinline preload="none" aria-label="The little Beet Rail train pulls into Beetsburg"></video>
+        <figcaption><h3>Ride the Beet Rail</h3><p>Nine stations. Walk somewhere once and the train will take you back.</p></figcaption>
+      </figure>
+      <figure class="tile">
+        <video data-src="media/daynight.mp4" data-poster="media/daynight.webp" muted loop playsinline preload="none" aria-label="Beetsburg as the afternoon turns to night"></video>
+        <figcaption><h3>Day, night and storms</h3><p>A 24-minute day. Beets glow after dark, and lightning knocks them loose.</p></figcaption>
+      </figure>
+      <figure class="tile">
+        <video data-src="media/mandrakes.mp4" data-poster="media/mandrakes.webp" muted loop playsinline preload="none" aria-label="Mandrakes burst out of a beet field and run"></video>
+        <figcaption><h3>Chase Mandrakes</h3><p>They pop out of the big fields and run. Tire one out, catch it, feed it to a stone.</p></figcaption>
+      </figure>
+    </div>
+
+    <div class="loot">
+      <div>
+        <h3>89 upgrades and 21 Beet Souls</h3>
+        <p>Every tool, every robot and you yourself have upgrade tracks. Max one out and spend a Beet Soul on its ability: forking lightning, a combine harvester, a bigger drop.</p>
+        <h3>14 kinds of pickup</h3>
+        <ul class="juice" aria-label="Juice box power-ups">
+          <li><img src="img/icons/juice_giant.webp" width="128" height="128" alt="" loading="lazy">Giant</li>
+          <li><img src="img/icons/juice_doublebag.webp" width="128" height="128" alt="" loading="lazy">Double Bag</li>
+          <li><img src="img/icons/juice_zaphands.webp" width="128" height="128" alt="" loading="lazy">Lightning Hands</li>
+          <li><img src="img/icons/juice_overclock.webp" width="128" height="128" alt="" loading="lazy">Overclock</li>
+          <li><img src="img/icons/juice_coinrain.webp" width="128" height="128" alt="" loading="lazy">Coin Rain</li>
+        </ul>
+        <p>Juice-box power-ups, golden beets worth a hundred times more, Volt Cells for the Professor's robot parts, picnic snacks, lightning beets in storms and buried treasure.</p>
+      </div>
+      <div>
+        <h3>Things to find</h3>
+        <ul class="sets">
+          <li><img src="img/icons/bobble.webp" width="128" height="128" alt="" loading="lazy"><p><b>30</b> bobbleheads <span>The Mayor's lost collection. Find them all for a golden statue.</span></p></li>
+          <li><img src="img/icons/postcard.webp" width="128" height="128" alt="" loading="lazy"><p><b>24</b> postcards <span>Written during the Big Zap. Each is a joke, and some are clues.</span></p></li>
+          <li><img src="img/icons/tape.webp" width="128" height="128" alt="" loading="lazy"><p><b>14</b> cassette tapes <span>One for every music track. Play them on the jukebox in the Shed.</span></p></li>
+          <li><img src="img/icons/seed.webp" width="128" height="128" alt="" loading="lazy"><p><b>20</b> golden seeds <span>Plant them in the Allotments. Each grows a golden beet that pays every sunrise.</span></p></li>
+          <li><i class="bull" aria-hidden="true"></i><p><b>40</b> bullseyes <span>25 coins each, and a Beet Soul for every fifth.</span></p></li>
+          <li><img src="img/icons/treasure.webp" width="128" height="128" alt="" loading="lazy"><p><b>12</b> buried treasures <span>A glint in the ground. Dig it up.</span></p></li>
+          <li><img src="img/icons/goat.webp" width="128" height="128" alt="" loading="lazy"><p><b>3</b> lost goats <span>Sven's, stuck on ledges in the Peaks. Push them home.</span></p></li>
+        </ul>
+        <p>And 78 achievements to earn.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="compare" id="new" aria-labelledby="compare-h">
+  <div class="wrap">
+    <p class="eyebrow">Played the first one?</p>
+    <h2 id="compare-h">What's new</h2>
+    <div class="table">
+      <table>
+        <caption class="sr">The first game compared with the sequel</caption>
+        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Quadrillion Beets</th><th scope="col">Quadrillion Beets 2</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">World</th><td>8 areas, 26 fields, 86,396 beets</td><td>12 areas, 48 fields, 256,088 beets, on 2.6× the land</td></tr>
+          <tr><th scope="row">Tools</th><td>8</td><td>20, including a tractor, a pogo stick, a boom box and a tornado in a jar</td></tr>
+          <tr><th scope="row">Robots</th><td>Pluckers, Collectors, Haulers</td><td>All three, plus flying Drones</td></tr>
+          <tr><th scope="row">Pickups</th><td>5 kinds</td><td>14 kinds, including juice boxes, golden beets, Volt Cells and buried treasure</td></tr>
+          <tr><th scope="row">Collectables</th><td>26: figurines and bullseyes</td><td>Bobbleheads, bullseyes, postcards, cassette tapes, golden seeds, treasure and errands</td></tr>
+          <tr><th scope="row">People</th><td>Robots</td><td>10 voiced characters, radio calls and errands</td></tr>
+          <tr><th scope="row">Getting around</th><td>On foot</td><td>On foot, by Beet Rail and by tractor</td></tr>
+          <tr><th scope="row">Look</th><td>One sun, flat light</td><td>Day and night, storms, fog, clouds, better water and plants</td></tr>
+          <tr><th scope="row">Achievements</th><td>32</td><td>78</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="guide" id="guide" aria-labelledby="guide-h">
+  <div class="wrap">
+    <a class="pages" href="strategy-guide.pdf" aria-hidden="true" tabindex="-1"><img src="img/guide3.webp" width="560" height="725" alt="" loading="lazy"><img src="img/guide2.webp" width="560" height="725" alt="" loading="lazy"><img src="img/guide.webp" width="760" height="984" alt="" loading="lazy"></a>
+    <div>
+      <h2 id="guide-h">Get the strategy guide</h2>
+      <p>Maps, photos and a walkthrough of every land to get you to 100%: where every bobblehead, target, postcard, tape and golden seed is hidden, every tool and robot, every errand, and the Big Lever.</p>
+      <a class="btn big" href="strategy-guide.pdf" download="Quadrillion Beets 2 Strategy Guide.pdf">Download the guide</a> <a class="btn big quiet" href="strategy-guide.pdf">Read it here</a>
+      <p class="fine">A free 63-page PDF (23 MB). It gives away every secret, including the ending.</p>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="download" aria-labelledby="get-h">
+  <div class="wrap">
+    <h2 id="get-h">Play it free</h2>
+    <p class="sub">No adverts, no account and nothing to buy. The desktop version looks sharper and runs faster.</p>
+    <div class="screen" id="screen">
+      <img src="media/shots/a_allotments.webp" width="1280" height="720" alt="The Allotments, where the game begins" loading="lazy">
+      <button class="btn big" id="start"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play in this page</button>
+    </div>
+    <p class="note">The web version is a download of about 64 MB, and your farm is saved in this browser. Mouse and keyboard, a controller or touch. <a href="play/">Open it in its own tab</a></p>
+    <ul class="platforms">
+      <li data-os="windows"><h3>Windows</h3>
+        <a class="btn" href="https://github.com/nearbycoder/quadrillion-beets-2/releases/latest/download/QuadrillionBeets2-Windows.zip">Download for Windows</a>
+        <p>Unzip it and open Quadrillion Beets 2. If Windows warns you, choose <b>More info</b>, then <b>Run anyway</b>.</p></li>
+      <li data-os="mac"><h3>Mac</h3>
+        <a class="btn" href="https://github.com/nearbycoder/quadrillion-beets-2/releases/latest/download/QuadrillionBeets2-Mac.dmg">Download for Mac</a>
+        <p>Open the disk image and drag <b>Quadrillion Beets 2</b> into <b>Applications</b>.</p></li>
+      <li data-os="linux"><h3>Linux</h3>
+        <a class="btn" href="https://github.com/nearbycoder/quadrillion-beets-2/releases/latest/download/QuadrillionBeets2-Linux.tar.gz">Download for Linux</a>
+        <p>Unpack it and run <code>QuadrillionBeets2.x86_64</code>.</p></li>
+      <li data-os="ios"><h3>iPhone and iPad</h3>
+        <span class="btn off" aria-disabled="true">Coming soon</span>
+        <p>Play sideways, or upright with the map under your thumbs. Touch or a controller.</p></li>
+    </ul>
+    <p class="note">Every version is on the <a href="https://github.com/nearbycoder/quadrillion-beets-2/releases">releases page</a>, with the source code.</p>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Questions</h2>
+    <details><summary>Is it really free?</summary><p>Yes. No adverts, no purchases, no account and no tracking. It's open source, too: the code is under the MIT licence and the models, textures and pictures under CC BY 4.0.</p></details>
+    <details><summary>Do I need to play the first game first?</summary><p>No. Bolt fills you in within the first minute. If you have played <a href="https://nearbycoder.github.io/quadrillion-beets/">Quadrillion Beets</a>, its eight tools and three robots all come back and work the same way.</p></details>
+    <details><summary>Can I use a controller or a touch screen?</summary><p>Yes. The game shows the right buttons for a keyboard and mouse, an Xbox-style controller or a touch screen, and you can switch at any time.</p></details>
+    <details><summary>Where is my farm saved?</summary><p>On your own device, in one of three farm slots. In the web version it is kept by your browser, so clearing your browser's site data clears your farm. Nothing is sent anywhere.</p></details>
+    <details><summary>Can I make it more comfortable to play?</summary><p>The settings let you turn down head bob, change the field of view and the size of the interface, set the mouse sensitivity and invert the look, set music, voice and sound volumes separately and keep it daytime all the time.</p></details>
+    <details><summary>When is the iPhone and iPad version coming?</summary><p>It's on its way. Like the first game, it will play sideways or upright, with touch controls or a connected controller.</p></details>
+    <details><summary>How was it made?</summary><p>With Unity and Blender. Nothing in the world is placed by hand: the island, its fields, the town, the characters and all twenty tools are built by Python scripts in Blender, and every line of dialogue is in one file. It's all <a href="https://github.com/nearbycoder/quadrillion-beets-2">on GitHub</a>.</p></details>
+    <details><summary>I found a bug, or I'm stuck.</summary><p>See <a href="support/">player support</a>. If you're wedged against a cliff, open the pause menu and choose <b>I'm stuck</b>.</p></details>
+  </div>
+</section>
+
+<section class="press" id="press" aria-labelledby="press-h">
+  <div class="wrap">
+    <h2 id="press-h">Press kit</h2>
+    <div class="kit">
+      <dl class="facts">
+        <dt>Title</dt><dd>Quadrillion Beets 2: Electric Beetaloo</dd>
+        <dt>Developer</dt><dd>Josh Hamilton (nearbycoder)</dd>
+        <dt>Platforms</dt><dd>Windows, Mac, Linux, web browsers; iPhone and iPad coming soon</dd>
+        <dt>Price</dt><dd>Free, with no purchases or adverts</dd>
+        <dt>Genre</dt><dd>First-person farming, incremental, exploration</dd>
+        <dt>Licence</dt><dd>Code: MIT. Art: CC BY 4.0</dd>
+        <dt>Made with</dt><dd>Unity 6 and Blender</dd>
+        <dt>Contact</dt><dd><a href="mailto:nearbycoder@gmail.com">nearbycoder@gmail.com</a></dd>
+      </dl>
+      <div class="about">
+        <h3>About the game</h3>
+        <p>At the end of <i>Quadrillion Beets</i> the robots pulled up one last beet, and it was wearing boots. In the sequel that beet is on the mainland, where a lightning storm called the Big Zap has knocked out the Beetaloo, the beet-shaped power station that runs the town of Beetsburg, and grown 256,088 supercharged beets. Players pull them up, sell them, buy 20 increasingly silly tools, put robots to work, meet ten voiced characters, wake eight Thunder Stones and raise the Storm Bridge to switch the Beetaloo back on.</p>
+        <ul class="kit-links">
+          <li><a href="press/logo.png" download>Logo, PNG with transparency</a></li>
+          <li><a href="trailer.mp4">Trailer, 1080p MP4</a></li>
+          <li><a href="img/card.jpg">Key art, 1200 × 630</a></li>
+          <li><a href="https://github.com/nearbycoder/quadrillion-beets-2">Source code</a></li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="shots-h">Screenshots</h3>
+    <ul class="shots">
+      <li><a href="press/shots/a_volt.jpg"><img src="media/shots/a_volt-s.webp" width="480" height="270" alt="Volt Island and the Beetaloo" loading="lazy"></a></li>
+      <li><a href="press/shots/a_town.jpg"><img src="media/shots/a_town-s.webp" width="480" height="270" alt="Beetsburg" loading="lazy"></a></li>
+      <li><a href="press/shots/z_stones.jpg"><img src="media/shots/z_stones-s.webp" width="480" height="270" alt="The Thunder Stones waking" loading="lazy"></a></li>
+      <li><a href="press/shots/a_underroot.jpg"><img src="media/shots/a_underroot-s.webp" width="480" height="270" alt="The Underroot" loading="lazy"></a></li>
+      <li><a href="press/shots/a_orchard.jpg"><img src="media/shots/a_orchard-s.webp" width="480" height="270" alt="Wobbly Orchard" loading="lazy"></a></li>
+      <li><a href="press/shots/a_canyon.jpg"><img src="media/shots/a_canyon-s.webp" width="480" height="270" alt="Borscht Canyon" loading="lazy"></a></li>
+      <li><a href="press/shots/a_beach.jpg"><img src="media/shots/a_beach-s.webp" width="480" height="270" alt="Brine Beach at dusk" loading="lazy"></a></li>
+      <li><a href="press/shots/z_beetaloo.jpg"><img src="media/shots/z_beetaloo-s.webp" width="480" height="270" alt="The dead Beetaloo at night" loading="lazy"></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="img/logo-640.webp" width="640" height="328" alt="" loading="lazy">
+    <div>
+      <p><b>Quadrillion Beets 2: Electric Beetaloo</b> by Josh Hamilton, made with Unity and Blender. The sequel to <a href="https://nearbycoder.github.io/quadrillion-beets/">Quadrillion Beets</a>, which began as a tribute to <i>Quadrillion Carrots</i>; not connected to the makers of that game.</p>
+      <p>Music, sound effects and voices made with ElevenLabs. Fonts: Lilita One, Fredoka and Nunito, under the Open Font License.</p>
+      <p class="links"><a href="https://github.com/nearbycoder/quadrillion-beets-2">GitHub</a> · <a href="support/">Player support</a> · <a href="privacy/">Privacy policy</a> · <a href="#press">Press kit</a> · <a href="https://buymeacoffee.com/nearbycoder">Buy me a coffee</a></p>
+    </div>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

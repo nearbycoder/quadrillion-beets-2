@@ -1,0 +1,91 @@
+/* The Scrapbook, the postcard reader, the jukebox and the Beet Rail picker. Loaded by Scripts/UI/Scrapbook.cs. */
+#scrap .tabb .num { font-size: 17px; margin-left: 8px; padding: 1px 8px; border-radius: 10px; background-color: rgba(255, 255, 255, 0.16); }
+#scrap .tabb.on .num { background-color: rgba(74, 34, 46, 0.12); }
+#scrap .tabb .num.done { background-color: rgb(116, 190, 58); color: white; }
+#scrap .snote { font-size: 20px; color: var(--soft); margin: -4px 0 12px 6px; white-space: normal; }
+#scrap .tabb { padding-right: 16px; }
+
+/* bobbleheads */
+#scrap .tile.bob { height: 200px; padding-top: 8px; }
+#scrap .tile.bob .pic { width: 132px; height: 132px; -unity-background-scale-mode: scale-to-fit; align-items: center; justify-content: center; }
+#scrap .tile.bob .n { font-size: 18px; margin-top: 2px; white-space: normal; height: 46px; }
+#scrap .tile.bob.got { -unity-background-image-tint-color: rgb(255, 244, 222); }
+#scrap .tile.bob:hover, #scrap .tile.bob.on { scale: 1.05; -unity-background-image-tint-color: rgb(255, 226, 150); }
+#scrap .tile.bob:hover .pic, #scrap .tile.bob.on .pic { rotate: -5deg; }
+#scrap .tile.bob .pic { transition: rotate 0.18s ease-out-back; }
+#scrap .tile.bob { opacity: 0.6; }
+#scrap .tile.bob.got { opacity: 1; }
+#scrap .q { font-size: 72px; color: rgba(146, 104, 100, 0.45); }
+#scrap .bigpic { width: 300px; height: 300px; -unity-background-scale-mode: scale-to-fit; align-items: center; justify-content: center; margin-top: -10px; }
+#scrap .bigpic .q { font-size: 150px; }
+#scrap .scrapd .d { white-space: normal; }
+
+/* postcards in the grid */
+#scrap .pcard { width: 236px; height: 150px; margin: 0 12px 14px 2px; padding: 14px 16px; background-image: url("project://database/Assets/UI/Art/card.png"); -unity-slice-left: 44; -unity-slice-right: 44; -unity-slice-top: 44; -unity-slice-bottom: 44; -unity-slice-scale: 0.5px; -unity-background-image-tint-color: rgb(236, 222, 200); opacity: 0.6; transition: scale 0.14s ease-out-back, rotate 0.14s ease-out-back; }
+#scrap .pcard.got { opacity: 1; -unity-background-image-tint-color: rgb(255, 248, 232); }
+#scrap .pcard .n { font-size: 20px; white-space: normal; color: var(--ink); width: 150px; }
+#scrap .pcard .stamp { position: absolute; right: 16px; top: 14px; width: 44px; height: 54px; border-radius: 4px; background-color: rgb(200, 180, 168); border-width: 3px; border-color: white; }
+#scrap .pcard.got .stamp { background-color: rgb(214, 46, 110); }
+#scrap .pcard:hover, #scrap .pcard.on { scale: 1.05; rotate: -1.5deg; }
+#scrap .scrapd { width: 520px; }
+#scrap .pread { align-self: stretch; flex-grow: 1; padding: 26px 26px 20px 26px; margin-bottom: 10px; background-color: rgb(255, 250, 238); border-radius: 8px; border-left-width: 10px; border-color: rgb(214, 46, 110); rotate: -1deg; }
+#scrap .pread .t { font-size: 32px; color: var(--beet); white-space: normal; width: 340px; margin-bottom: 12px; }
+#scrap .pread .s { font-size: 25px; color: var(--ink); white-space: normal; -unity-font-style: italic; }
+#scrap .pread .stamp { position: absolute; right: 20px; top: 18px; width: 62px; height: 76px; border-radius: 4px; background-color: rgb(240, 166, 30); border-width: 4px; border-color: white; rotate: 6deg; }
+
+/* tapes */
+#scrap .tapes { padding-right: 8px; }
+#scrap .tape { padding: 8px 18px 8px 10px; margin-bottom: 6px; border-radius: 34px; background-color: rgba(120, 70, 60, 0.07); transition: translate 0.12s ease-out, background-color 0.12s; }
+#scrap .tape .plate { width: 46px; height: 46px; margin-right: 14px; }
+#scrap .tape .n { font-size: 24px; color: var(--ink); }
+#scrap .tape .s { font-size: 17px; color: var(--soft); margin-top: -3px; }
+#scrap .tape.off { opacity: 0.5; }
+#scrap .tape.off .plate { -unity-background-image-tint-color: rgb(206, 178, 160); }
+#scrap .tape.got:hover, #scrap .tape.got.focus, #scrap .tape.first:hover { translate: 10px 0; background-color: rgba(255, 206, 92, 0.5); }
+#scrap .tape.on { background-color: rgb(255, 206, 92); }
+#scrap .tape.on .plate { -unity-background-image-tint-color: rgb(116, 190, 58); }
+
+/* seeds, targets, stats */
+#scrap .seedslot { width: 84px; height: 84px; margin: 0 10px 10px 0; align-items: center; justify-content: center; border-radius: 42px; background-color: rgba(120, 70, 60, 0.08); }
+#scrap .seedslot .plate { -unity-background-image-tint-color: rgb(206, 178, 160); }
+#scrap .seedslot.got { background-color: rgba(255, 206, 92, 0.45); }
+#scrap .seedslot.got .plate { -unity-background-image-tint-color: rgb(240, 166, 30); }
+#scrap .zrow { padding: 10px 18px 10px 10px; margin-bottom: 8px; border-radius: 16px; background-color: rgba(120, 70, 60, 0.07); }
+#scrap .zrow .plate { margin-right: 14px; -unity-background-image-tint-color: rgb(206, 178, 160); }
+#scrap .zrow.done .plate { -unity-background-image-tint-color: rgb(116, 190, 58); }
+#scrap .zrow .n { font-size: 23px; color: var(--ink); }
+#scrap .zrow .bar, #scrap .zrow .bar > VisualElement { background-image: none; }
+#scrap .zrow .bar { height: 10px; border-radius: 5px; margin: 6px 24px 0 0; background-color: rgba(120, 70, 60, 0.15); }
+#scrap .zrow .bar > VisualElement { height: 100%; border-radius: 5px; background-color: rgb(226, 44, 112); }
+#scrap .zrow.done .bar > VisualElement { background-color: rgb(116, 190, 58); }
+#scrap .zrow .cnt { font-size: 24px; color: var(--soft); }
+#scrap .fact2 { width: 23.5%; margin: 0 1% 12px 0; padding: 14px 10px 14px 10px; align-items: center; background-image: url("project://database/Assets/UI/Art/card.png"); -unity-slice-left: 44; -unity-slice-right: 44; -unity-slice-top: 44; -unity-slice-bottom: 44; -unity-slice-scale: 0.5px; -unity-background-image-tint-color: rgb(252, 238, 212); }
+#scrap .fact2 .v { font-size: 30px; color: var(--ink); margin-top: 6px; }
+#scrap .fact2 .s { font-size: 17px; color: var(--soft); -unity-text-align: middle-center; white-space: normal; }
+
+/* the postcard you just picked up */
+#scrap .postcard { width: 1040px; max-width: 94%; height: 600px; max-height: 80%; flex-direction: row; padding: 52px 56px; background-color: rgb(255, 250, 238); border-radius: 14px; border-width: 14px; border-color: white; rotate: -1.5deg; transition: scale 0.3s ease-out-back, rotate 0.3s ease-out-back; }
+#scrap.pre .postcard { scale: 0.7; rotate: -9deg; }
+#scrap .postcard .left { flex-grow: 1; flex-basis: 0; padding-right: 40px; border-right-width: 3px; border-color: rgb(226, 200, 160); }
+#scrap .postcard .right { width: 330px; padding-left: 40px; align-items: stretch; }
+#scrap .postcard .t { font-size: 50px; color: var(--beet); white-space: normal; margin-bottom: 18px; }
+#scrap .postcard .s { font-size: 32px; color: var(--ink); white-space: normal; -unity-font-style: italic; }
+#scrap .postcard .stamp { align-self: flex-end; width: 110px; height: 134px; border-radius: 6px; background-color: rgb(214, 46, 110); border-width: 6px; border-color: rgb(255, 250, 238); rotate: 5deg; margin-bottom: 60px; }
+#scrap .postcard .line { height: 3px; background-color: rgb(226, 200, 160); margin-bottom: 52px; }
+#scrap .postcard .no { font-size: 20px; color: var(--soft); -unity-text-align: middle-right; }
+#scrap .pair { margin-top: 26px; }
+#scrap .pair .btn { margin: 0 10px; min-width: 220px; }
+
+/* jukebox and rail */
+#scrap #jukebox, #scrap #rail { width: 860px; }
+#scrap .jlist { max-height: 560px; }
+#scrap .stations { flex-direction: row; flex-wrap: wrap; justify-content: space-between; }
+#scrap .stop { width: 49%; padding: 10px 18px 10px 10px; margin-bottom: 10px; border-radius: 34px; background-color: rgba(120, 70, 60, 0.07); transition: translate 0.12s ease-out, background-color 0.12s; }
+#scrap .stop .plate { margin-right: 14px; }
+#scrap .stop .n { font-size: 25px; color: var(--ink); }
+#scrap .stop .s { font-size: 17px; color: var(--soft); margin-top: -3px; }
+#scrap .stop.here { background-color: rgba(255, 206, 92, 0.6); }
+#scrap .stop.here .plate { -unity-background-image-tint-color: rgb(116, 190, 58); }
+#scrap .stop.off { opacity: 0.5; }
+#scrap .stop.off .plate { -unity-background-image-tint-color: rgb(206, 178, 160); }
+#scrap .stop.open:hover, #scrap .stop.open.focus { translate: 6px 0; background-color: rgb(255, 206, 92); }

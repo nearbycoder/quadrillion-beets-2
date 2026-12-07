@@ -1,0 +1,815 @@
+# Written by guide/shotlist.py: do not edit by hand.
+new
+hud 0
+as size 1920 1080
+hour 11
+storm 0
+wait 2
+plan 40 0 420 318
+wait 2.5
+shot map_world
+plan -73 -36 300 30
+wait 2.5
+shot map_allot
+plan 0 0 300 56
+wait 2.5
+shot map_town
+plan 165 20 300 128
+wait 2.5
+shot map_prairie
+plan 66 110 300 80
+wait 2.5
+shot map_orchard
+plan -92 85 300 104
+wait 2.5
+shot map_bog
+plan -122 -90 300 88
+wait 2.5
+shot map_woods
+plan -15 220 300 112
+wait 2.5
+shot map_ridge
+plan -5 -148 300 118
+wait 2.5
+shot map_beach
+plan -236 33 300 224
+wait 2.5
+shot map_peaks
+plan 182 -168 300 136
+wait 2.5
+shot map_canyon
+plan -320 -320 -22 86
+wait 2.5
+shot map_underroot
+plan 365 10 300 72
+wait 2.5
+shot map_volt
+plan -85 -210 300 18
+wait 2.5
+shot map_cove
+plan -298 26 300 16
+wait 2.5
+shot map_summit
+new
+hud 0
+as size 1280 720
+hour 11
+storm 0
+wait 2
+spot -67.95 4.05 -18.16 2.00 0.80 40.00
+wait 1.1
+shot bobble1
+spot 10.73 4.05 34.06 2.00 0.80 40.00
+wait 1.1
+shot bobble2
+spot 207.10 3.24 118.12 2.00 0.80 40.00
+wait 1.1
+shot bobble3
+spot 123.27 4.33 29.77 2.00 0.80 40.00
+wait 1.1
+shot bobble4
+spot 149.86 5.06 -85.87 2.00 0.80 40.00
+wait 1.1
+shot bobble5
+spot 93.19 8.30 120.76 2.00 0.80 40.00
+wait 1.1
+shot bobble6
+spot 72.15 6.19 107.01 2.00 0.80 40.00
+wait 1.1
+shot bobble7
+spot 76.72 7.92 71.26 2.00 0.80 40.00
+wait 1.1
+shot bobble8
+spot -35.07 2.09 171.79 2.00 0.80 40.00
+wait 1.1
+shot bobble9
+spot -55.21 2.15 68.19 2.00 0.80 40.00
+wait 1.1
+shot bobble10
+spot -75.21 2.47 3.95 2.00 0.80 40.00
+wait 1.1
+shot bobble11
+spot -121.22 3.61 -12.13 2.00 0.80 40.00
+wait 1.1
+shot bobble12
+spot -156.19 4.27 -71.21 2.00 0.80 40.00
+wait 1.1
+shot bobble13
+spot 147.11 18.00 240.19 2.00 0.80 40.00
+wait 1.1
+shot bobble14
+spot 122.07 18.19 233.80 2.00 0.80 40.00
+wait 1.1
+shot bobble15
+spot -137.15 17.94 175.86 2.00 0.80 40.00
+wait 1.1
+shot bobble16
+spot 35.86 4.05 -60.21 2.00 0.80 40.00
+wait 1.1
+shot bobble17
+spot -56.15 2.88 -211.28 2.00 0.80 40.00
+wait 1.1
+shot bobble18
+spot -212.90 20.28 127.91 2.00 0.80 40.00
+wait 1.1
+shot bobble19
+spot -285.75 35.99 -74.10 2.00 0.80 40.00
+wait 1.1
+shot bobble20
+spot -238.75 28.19 -131.05 2.00 0.80 40.00
+wait 1.1
+shot bobble21
+spot 172.11 2.35 -132.22 2.00 0.80 40.00
+wait 1.1
+shot bobble22
+spot 238.71 1.98 -168.25 2.00 0.80 40.00
+wait 1.1
+shot bobble23
+spot 221.07 2.13 -196.26 2.00 0.80 40.00
+wait 1.1
+shot bobble24
+spot -349.87 -44.79 -368.95 2.00 0.80 40.00
+wait 1.1
+shot bobble25
+spot -325.77 -45.03 -383.11 2.00 0.80 40.00
+wait 1.1
+shot bobble26
+spot 352.95 5.08 -38.77 2.00 0.80 40.00
+wait 1.1
+shot bobble27
+spot 349.25 0.90 -46.71 2.00 0.80 40.00
+wait 1.1
+shot bobble28
+spot -79.76 2.20 -221.18 2.00 0.80 40.00 336.00
+wait 1.1
+shot bobble29
+spot -294.16 55.05 18.01 2.00 0.80 40.00
+wait 1.1
+shot bobble30
+spot -62.72 7.60 -35.87 10.00 0.00 50.00
+wait 1.1
+shot target1
+spot 37.11 9.50 24.10 10.00 0.00 50.00 90.00
+wait 1.1
+shot target2
+spot 128.02 6.56 54.21 7.00 1.00 50.00
+wait 1.1
+shot target3
+spot 176.94 11.50 16.16 10.00 0.00 50.00
+wait 1.1
+shot target4
+spot 208.74 8.44 7.86 10.00 0.00 50.00
+wait 1.1
+shot target5
+spot 75.77 5.36 -39.25 7.00 1.00 50.00
+wait 1.1
+shot target6
+spot 16.09 11.97 182.77 10.00 0.00 50.00
+wait 1.1
+shot target7
+spot 6.84 12.27 161.97 10.00 0.00 50.00
+wait 1.1
+shot target8
+spot 53.26 12.87 124.99 10.00 0.00 50.00
+wait 1.1
+shot target9
+spot 33.84 12.79 98.29 10.00 0.00 50.00
+wait 1.1
+shot target10
+spot -52.09 3.17 123.89 7.00 1.00 50.00
+wait 1.1
+shot target11
+spot -37.93 7.99 116.81 10.00 0.00 50.00
+wait 1.1
+shot target12
+spot -90.24 5.88 51.80 10.00 0.00 50.00
+wait 1.1
+shot target13
+spot -165.10 8.29 18.80 16.00 3.00 50.00
+wait 1.1
+shot target14
+spot -114.71 10.29 -30.04 10.00 0.00 50.00
+wait 1.1
+shot target15
+spot -148.04 10.98 -33.76 13.00 7.00 50.00
+wait 1.1
+shot target16
+spot -103.89 7.89 -86.05 13.00 7.00 50.00
+wait 1.1
+shot target17
+spot 34.73 19.44 284.20 7.00 1.00 50.00
+wait 1.1
+shot target18
+spot 52.27 24.14 238.75 10.00 0.00 50.00
+wait 1.1
+shot target19
+spot 69.89 24.01 237.89 10.00 0.00 50.00
+wait 1.1
+shot target20
+spot 129.06 19.09 149.95 7.00 1.00 50.00
+wait 1.1
+shot target21
+spot -50.92 10.91 -62.86 10.00 0.00 50.00
+wait 1.1
+shot target22
+spot -119.72 7.20 -153.01 10.00 0.00 50.00
+wait 1.1
+shot target23
+spot -47.72 7.47 -177.89 10.00 0.00 50.00
+wait 1.1
+shot target24
+spot 26.25 4.34 -198.93 7.00 1.00 50.00
+wait 1.1
+shot target25
+spot -155.01 25.98 151.06 10.00 0.00 50.00
+wait 1.1
+shot target26
+spot -287.13 37.19 135.11 7.00 1.00 50.00
+wait 1.1
+shot target27
+spot -311.98 37.10 78.86 7.00 1.00 50.00
+wait 1.1
+shot target28
+spot -262.99 29.18 -86.25 7.00 1.00 50.00
+wait 1.1
+shot target29
+spot 219.28 9.98 -107.76 10.00 0.00 50.00
+wait 1.1
+shot target30
+spot 151.23 3.26 -184.03 7.00 1.00 50.00
+wait 1.1
+shot target31
+spot 121.98 3.09 -210.27 7.00 1.00 50.00
+wait 1.1
+shot target32
+spot 140.26 8.04 -268.92 10.00 0.00 50.00
+wait 1.1
+shot target33
+spot -304.95 -42.01 -260.13 10.00 0.00 50.00
+wait 1.1
+shot target34
+spot -353.04 -41.82 -345.97 10.00 0.00 50.00
+wait 1.1
+shot target35
+spot -305.74 -42.36 -378.72 10.00 0.00 50.00
+wait 1.1
+shot target36
+spot 332.13 13.11 40.05 10.00 0.00 50.00
+wait 1.1
+shot target37
+spot 401.75 10.99 38.10 10.00 0.00 50.00
+wait 1.1
+shot target38
+spot -74.79 6.38 -207.53 10.00 0.00 50.00
+wait 1.1
+shot target39
+spot -300.49 56.14 16.89 7.00 1.00 50.00
+wait 1.1
+shot target40
+spot -98.23 4.10 -40.77 2.10 1.00 40.00
+wait 1.1
+shot postcard1
+spot -41.03 4.10 17.94 2.10 1.00 40.00
+wait 1.1
+shot postcard2
+spot 37.81 4.10 2.23 2.10 1.00 40.00
+wait 1.1
+shot postcard3
+spot 6.79 4.10 -2.91 2.10 1.00 40.00
+wait 1.1
+shot postcard4
+spot 226.05 1.43 115.21 2.10 1.00 40.00
+wait 1.1
+shot postcard5
+spot 261.73 2.87 16.06 2.10 1.00 40.00
+wait 1.1
+shot postcard6
+spot 273.88 3.39 -46.87 2.10 1.00 40.00
+wait 1.1
+shot postcard7
+spot 68.10 9.27 156.93 2.10 1.00 40.00
+wait 1.1
+shot postcard8
+spot 52.89 6.91 82.78 2.10 1.00 40.00
+wait 1.1
+shot postcard9
+spot -12.81 3.56 61.23 2.10 1.00 40.00
+wait 1.1
+shot postcard10
+spot -154.14 2.55 6.87 2.10 1.00 40.00
+wait 1.1
+shot postcard11
+spot -134.98 4.79 -51.28 2.10 1.00 40.00
+wait 1.1
+shot postcard12
+spot -134.29 4.28 -95.80 2.10 1.00 40.00
+wait 1.1
+shot postcard13
+spot -114.74 17.86 258.20 2.10 1.00 40.00
+wait 1.1
+shot postcard14
+spot -4.21 3.17 -94.83 2.10 1.00 40.00
+wait 1.1
+shot postcard15
+spot 107.77 3.23 -100.94 2.10 1.00 40.00
+wait 1.1
+shot postcard16
+spot 34.00 3.74 -117.20 2.10 1.00 40.00
+wait 1.1
+shot postcard17
+spot -127.90 2.03 -177.19 2.10 1.00 40.00
+wait 1.1
+shot postcard18
+spot -331.28 35.96 62.75 2.10 1.00 40.00
+wait 1.1
+shot postcard19
+spot -193.03 20.10 -105.75 2.10 1.00 40.00
+wait 1.1
+shot postcard20
+spot 149.10 2.00 -173.04 2.10 1.00 40.00
+wait 1.1
+shot postcard21
+spot 127.80 2.26 -263.30 2.10 1.00 40.00
+wait 1.1
+shot postcard22
+spot -287.10 -44.95 -353.07 2.10 1.00 40.00
+wait 1.1
+shot postcard23
+spot 371.00 5.08 -35.84 2.10 1.00 40.00
+wait 1.1
+shot postcard24
+spot -79.71 4.10 -25.84 2.10 1.00 40.00
+wait 1.1
+shot tape1
+spot 5.93 4.10 45.28 2.10 1.00 40.00
+wait 1.1
+shot tape2
+spot 158.09 5.08 3.12 2.10 1.00 40.00
+wait 1.1
+shot tape3
+spot 261.94 3.15 2.23 2.10 1.00 40.00
+wait 1.1
+shot tape4
+spot 56.99 6.12 103.98 2.10 1.00 40.00
+wait 1.1
+shot tape5
+spot -133.97 2.13 123.76 2.10 1.00 40.00
+wait 1.1
+shot tape6
+spot -169.20 1.08 -159.25 2.10 1.00 40.00
+wait 1.1
+shot tape7
+spot -108.17 17.91 210.21 2.10 1.00 40.00
+wait 1.1
+shot tape8
+spot -32.25 3.40 -101.27 2.10 1.00 40.00
+wait 1.1
+shot tape9
+spot -336.16 35.91 39.77 2.10 1.00 40.00
+wait 1.1
+shot tape10
+spot 69.20 1.97 -193.95 2.10 1.00 40.00
+wait 1.1
+shot tape11
+spot -319.80 -44.50 -259.16 2.10 1.00 40.00
+wait 1.1
+shot tape12
+spot 344.92 5.16 24.77 2.10 1.00 40.00
+wait 1.1
+shot tape13
+spot -290.02 55.14 22.93 2.10 1.00 40.00
+wait 1.1
+shot tape14
+spot 167.14 4.64 47.10 2.10 1.00 40.00
+wait 1.1
+shot seed1
+spot 220.14 5.24 30.93 2.10 1.00 40.00
+wait 1.1
+shot seed2
+spot 46.79 10.58 147.95 2.10 1.00 40.00
+wait 1.1
+shot seed3
+spot 30.79 8.34 127.15 2.10 1.00 40.00
+wait 1.1
+shot seed4
+spot -127.70 2.05 97.97 2.10 1.00 40.00
+wait 1.1
+shot seed5
+spot -163.79 2.14 82.73 2.10 1.00 40.00
+wait 1.1
+shot seed6
+spot -87.06 4.34 -78.73 2.10 1.00 40.00
+wait 1.1
+shot seed7
+spot -124.22 4.19 -84.09 2.10 1.00 40.00
+wait 1.1
+shot seed8
+spot 40.88 18.60 263.09 2.10 1.00 40.00
+wait 1.1
+shot seed9
+spot -102.79 18.22 194.03 2.10 1.00 40.00
+wait 1.1
+shot seed10
+spot 76.27 4.03 -75.28 2.10 1.00 40.00
+wait 1.1
+shot seed11
+spot 127.09 3.50 -116.74 2.10 1.00 40.00
+wait 1.1
+shot seed12
+spot -166.19 20.12 165.77 2.10 1.00 40.00
+wait 1.1
+shot seed13
+spot -288.86 36.13 88.23 2.10 1.00 40.00
+wait 1.1
+shot seed14
+spot 232.13 2.04 -206.87 2.10 1.00 40.00
+wait 1.1
+shot seed15
+spot 166.29 2.09 -218.29 2.10 1.00 40.00
+wait 1.1
+shot seed16
+spot -259.23 -44.86 -320.02 2.10 1.00 40.00
+wait 1.1
+shot seed17
+spot -345.04 -44.86 -330.98 2.10 1.00 40.00
+wait 1.1
+shot seed18
+spot 393.29 5.14 48.11 2.10 1.00 40.00
+wait 1.1
+shot seed19
+spot -94.99 2.17 -217.39 2.10 1.00 40.00
+wait 1.1
+shot seed20
+spot 88.17 4.89 -58.19 5.00 3.50 50.00
+wait 1.1
+shot buried1
+spot 134.29 6.20 123.17 5.00 3.50 50.00
+wait 1.1
+shot buried2
+spot -82.75 2.02 116.00 5.00 3.50 50.00
+wait 1.1
+shot buried3
+spot -164.70 4.66 -89.93 7.00 5.00 50.00
+wait 1.1
+shot buried4
+spot -122.95 17.79 278.00 5.00 3.50 50.00
+wait 1.1
+shot buried5
+spot -68.90 3.72 -84.78 5.00 3.50 50.00
+wait 1.1
+shot buried6
+spot -109.94 2.85 -196.27 5.00 3.50 50.00
+wait 1.1
+shot buried7
+spot -241.12 36.07 218.86 5.00 3.50 50.00
+wait 1.1
+shot buried8
+spot 137.10 1.99 -166.92 5.00 3.50 50.00
+wait 1.1
+shot buried9
+spot 223.89 2.14 -180.09 5.00 3.50 50.00
+wait 1.1
+shot buried10
+spot -371.00 -45.16 -286.04 5.00 3.50 50.00
+wait 1.1
+shot buried11
+spot -75.62 2.17 -217.05 5.00 3.50 50.00
+wait 1.1
+shot buried12
+spot -188.47 28.34 182.00 5.50 1.50 50.00
+wait 1.1
+shot goat1
+spot -319.50 36.64 116.29 5.50 1.50 50.00
+wait 1.1
+shot goat2
+spot -258.39 36.65 -131.66 5.50 1.50 50.00
+wait 1.1
+shot goat3
+new
+hud 0
+as size 1920 1080
+hour 11
+storm 0
+wait 2
+spot -77 4 -36 30 13 55
+wait 2
+shot ch_allot
+spot -77 4 -36 21.0 20.8 55
+wait 2
+shot ch_allot_b
+spot 0 5 0 46 22 55
+wait 2
+shot ch_town
+spot 0 5 0 32.199999999999996 35.2 55
+wait 2
+shot ch_town_b
+spot 130 5 -9 50 18 55
+wait 2
+shot ch_prairie
+spot 130 5 -9 35.0 28.8 55
+wait 2
+shot ch_prairie_b
+spot 60 7 110 45 16 55
+wait 2
+shot ch_orchard
+spot 60 7 110 31.499999999999996 25.6 55
+wait 2
+shot ch_orchard_b
+spot -126 3 73 36 12 55
+wait 2
+shot ch_bog
+spot -126 3 73 25.2 19.200000000000003 55
+wait 2
+shot ch_bog_b
+spot -124 4 -43 22 17 60
+wait 2
+shot ch_woods
+spot -124 4 -43 15.399999999999999 27.200000000000003 60
+wait 2
+shot ch_woods_b
+spot 60 20 250 70 22 55
+wait 2
+shot ch_ridge
+spot 60 20 250 49.0 35.2 55
+wait 2
+shot ch_ridge_b
+spot 38 4 -216 60 30 55
+wait 2
+shot ch_beach
+spot 38 4 -216 42.0 48.0 55
+wait 2
+shot ch_beach_b
+spot -201 5 50 55 26 55
+wait 2
+shot ch_peaks
+spot -201 5 50 38.5 41.6 55
+wait 2
+shot ch_peaks_b
+spot 152 26 -225 62 20 55
+wait 2
+shot ch_canyon
+spot 152 26 -225 43.4 32.0 55
+wait 2
+shot ch_canyon_b
+spot -320 -43 -320 40 12 60
+wait 2
+shot ch_underroot
+spot -320 -43 -320 28.0 19.200000000000003 60
+wait 2
+shot ch_underroot_b
+spot 372 10 10 65 16 55
+wait 2
+shot ch_volt
+spot 372 10 10 45.5 25.6 55
+wait 2
+shot ch_volt_b
+spot -85 3 -210 16 8 60
+wait 2
+shot ch_cove
+spot -85 3 -210 11.2 12.8 60
+wait 2
+shot ch_cove_b
+spot -298 56 26 22 9 60
+wait 2
+shot ch_summit
+spot -298 56 26 15.399999999999999 14.4 60
+wait 2
+shot ch_summit_b
+new
+hud 0
+as size 1280 720
+hour 11
+storm 0
+wait 2
+spot 29 5 16 14 4 50
+wait 1.4
+shot s_shed
+spot -10 6 36 18 6 50
+wait 1.4
+shot s_hall
+spot 21 5 21 4 1.5 50
+wait 1.4
+shot s_jukebox
+spot -88 4.5 -22 11 5 50
+wait 1.4
+shot s_seeds
+spot 6 5 6 5 1.5 45
+wait 1.4
+shot s_dock
+spot -18 5 -29 11 4 50
+wait 1.4
+shot s_station
+spot -119.5 19 225.5 10 4 50
+wait 1.4
+shot s_lift
+spot 152 26 -225 9 3 50
+wait 1.4
+shot s_giant
+spot 167 3 -150 9 3 50
+wait 1.4
+shot s_geyser
+spot 388 8 26 15 4 50
+wait 1.4
+shot s_pylon
+spot 359 8 7 8 2.5 50
+wait 1.4
+shot s_lever
+spot -75 6 -187 22 6 50
+wait 1.4
+shot s_waterfall
+spot -18 4 -261 40 12 50
+wait 1.4
+shot s_ship
+spot -92 5 -42 12 5 50
+wait 1.4
+shot s_train
+spot 21 20 241 22 7 50
+wait 1.4
+shot s_lab
+spot -201 5 50 18 6 50
+wait 1.4
+shot s_camp
+spot 84 4 -212 14 5 50
+wait 1.4
+shot s_mine
+spot 38 8 -216 26 6 50
+wait 1.4
+shot s_lighthouse
+spot 101 25 278 34 10 55
+wait 1.4
+shot s_turbines
+spot 37 7 114 10 3 50
+wait 1.4
+shot s_cider
+spot -126 4 73 14 4 50
+wait 1.4
+shot s_willow
+spot -198 5 53 7 2 50
+wait 1.4
+shot s_sven
+spot 0 5 0 26 12 55
+wait 1.4
+shot s_square
+spot 18 5 8 6 2 50
+wait 1.4
+shot s_stoneone
+spot 33.97 5 22.06 4 1.5 50
+wait 1.4
+shot s_key
+spot -126 4 73 6 1.8 50
+wait 1.4
+shot s_mother
+spot -26 4 -183 6 1.8 50
+wait 1.4
+shot s_captain
+spot 141 4 -141 6 1.8 50
+wait 1.4
+shot s_dusty
+spot 20 20 231 6 1.8 50
+wait 1.4
+shot s_prof
+spot 19 5 -18 6 1.8 50
+wait 1.4
+shot s_trix
+spot -8 5 28 6 1.8 50
+wait 1.4
+shot s_mayor
+spot 25 5 23 6 1.8 50
+wait 1.4
+shot s_tilly
+spot 6 5 6 6 1.8 50
+wait 1.4
+shot s_bolt
+spot 372 7 34 6 1.8 50
+wait 1.4
+shot s_dj
+spot 372 10 10 50 12 55
+wait 1.4
+shot s_beetaloo_dark
+spot -85 3 -210 12 6 60
+wait 1.4
+shot s_cove
+mandrake 128 -2
+spot 128 5 -2 7 2 50
+wait 2.2
+shot s_mandrake
+hud 1
+go -70 -30 225 14
+fire 1
+wait 1.6
+shot s_hud
+fire 0
+hud 0
+hud 1
+menu Player
+wait 1.2
+shot s_book
+close
+hud 0
+load /Users/nearby/.t3/projects/beets-2/game/Assets/Scripts/Dev/LateSaves/story_bridge.json
+hud 0
+as size 1600 900
+hour 11
+storm 0
+wait 24
+hud 0
+tr bridge 1
+spot 289 4 10 50 16 55
+wait 2
+shot s_bridge
+spot 289 4 10 34 8 55
+wait 2
+shot s_bridge_b
+spot 0 5 0 30 14 55
+wait 2
+shot s_stones
+hour 21
+spot 0 5 0 30 14 55
+wait 2
+shot s_stones_n
+hour 11
+load /Users/nearby/.t3/projects/beets-2/game/Assets/Scripts/Dev/LateSaves/busy_late.json
+hud 0
+as size 1600 900
+hour 11
+storm 0
+wait 3
+go 0 -30 0 4
+as robots 36 6
+spot 0 1.6 -23.5 7 .4 60 180
+wait 0.2
+shot s_robots
+storm 1
+spot 130 5 -9 40 12 55
+wait 14
+shot s_storm
+storm 0
+load /Users/nearby/.t3/projects/beets-2/game/Assets/Scripts/Dev/LateSaves/full_end.json
+hud 0
+as size 1600 900
+hour 11
+storm 0
+wait 3
+flag bobble_0
+flag bobble_1
+flag bobble_2
+flag bobble_3
+flag bobble_4
+flag bobble_5
+flag bobble_6
+flag bobble_7
+flag bobble_8
+flag bobble_9
+flag bobble_10
+flag bobble_11
+flag bobble_12
+flag bobble_13
+flag bobble_14
+flag bobble_15
+flag bobble_16
+flag bobble_17
+flag bobble_18
+flag bobble_19
+flag bobble_20
+flag bobble_21
+flag bobble_22
+flag bobble_23
+flag bobble_24
+flag bobble_25
+flag bobble_26
+flag bobble_27
+flag bobble_28
+flag bobble_29
+wait 1
+fly -6.95 6.25 24.4 -16 6.5
+wait 1.5
+shot s_porch
+tr lit 1
+spot 372 10 10 55 12 55
+wait 2
+shot s_beetaloo
+hour 20
+tr lit 1
+tr party 366 10 90
+tr fireworks 372 10 6
+spot 372 9 10 42 9 55
+wait 3
+shot s_party
+as size 1530 1980
+hour 19.5
+tr lit 1.3
+tr fireworks 372 10 6
+spot 372 22 10 72 6 50
+wait 3
+shot cover_a
+hour 11
+tr lit 0
+spot 0 7 0 42 18 55
+wait 2
+shot cover_b
+spot 130 5 -9 46 14 55
+wait 2
+shot back
+spot 60 22 250 60 14 55
+wait 2
+shot cover_c

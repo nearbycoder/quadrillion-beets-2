@@ -1,0 +1,17 @@
+# The hero loop: Volt Island at dusk, the Beetaloo lit, from a locked-off camera so that only the sea, the clouds and
+# the lights move. encode.sh cross-fades the last 2 s into the start; with the camera still, the seam can't be seen.
+# The Beetaloo sits right of centre: the page puts the logo over the sky on the left.
+new
+wait 1
+load @REPO@/game/Assets/Scripts/Dev/LateSaves/busy_late.json
+wait 3
+hud 0
+quality 3
+hour 10
+wait 2
+film hero 13
+ sky dusk
+ at -.3 tr lit .3 1.6
+ key 0 265 33 -67.5 357.5 18 29.5 49.5
+ key 13 265 33 -67.5 357.5 18 29.5 49.5
+end

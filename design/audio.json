@@ -1,0 +1,670 @@
+{
+ "music": {
+  "style": [
+   "instrumental video game background music",
+   "cozy whimsical adventure",
+   "memorable singable melody",
+   "warm natural recording",
+   "steady tempo throughout",
+   "leaves space for sound effects and dialogue"
+  ],
+  "avoid": [
+   "vocals",
+   "lyrics",
+   "singing",
+   "spoken word",
+   "fade out",
+   "tempo changes",
+   "harsh",
+   "distorted",
+   "sad"
+  ],
+  "party_vocal": "Only the party mix may have vocals: a short group chant of the word \"Beetaloo\" on the motif, no other lyrics.",
+  "cues": {
+   "title": {
+    "title": "Electric Beetaloo (Title Theme)",
+    "where": "Title screen and the start of the arrival cutscene",
+    "styles": [
+     "C major",
+     "112 bpm",
+     "heroic, cheeky and hopeful",
+     "brass section",
+     "banjo",
+     "analog synth bass",
+     "full drum kit",
+     "string swells",
+     "a light sprinkle of retro analog synth arpeggios and electric sparkle",
+     "the sequel's signature: a bright four-note \"Bee-ta-loo\" motif"
+    ],
+    "parts": [
+     "a bold brass fanfare states the four-note \"Bee-ta-loo\" motif over a driving banjo and synth bass",
+     "strings lift the motif, banjo and fiddle trade licks, a bright retro synth arpeggio sparkles on top",
+     "a playful breakdown: plucked strings, kalimba and a little electric crackle, building back up",
+     "the brass fanfare and the \"Bee-ta-loo\" motif return exactly as at the start, same driving groove"
+    ],
+    "loop": true
+   },
+   "town_day": {
+    "title": "Beetsburg by Day",
+    "where": "The town and the Allotments, day",
+    "styles": [
+     "G major",
+     "96 bpm",
+     "bustling friendly market town",
+     "accordion",
+     "pizzicato strings",
+     "acoustic guitar",
+     "glockenspiel",
+     "brushed drums",
+     "tuba"
+    ],
+    "parts": [
+     "a cheerful accordion tune over oom-pah tuba and strummed guitar, the \"Bee-ta-loo\" motif hidden in the melody",
+     "glockenspiel and pizzicato strings take the tune, brushed drums and handclaps",
+     "a gentle clarinet interlude, as if strolling past market stalls",
+     "the cheerful accordion tune returns exactly as at the start"
+    ],
+    "loop": true
+   },
+   "town_night": {
+    "title": "Beetsburg by Night",
+    "where": "The town and the Allotments, night",
+    "styles": [
+     "G major",
+     "72 bpm",
+     "sleepy lamplit evening",
+     "music box",
+     "soft upright piano",
+     "muted trumpet",
+     "upright bass",
+     "soft brushes"
+    ],
+    "parts": [
+     "the town theme slowed down on a music box and soft piano",
+     "a muted trumpet sings the tune over walking upright bass",
+     "dreamy pause, piano and celesta, crickets implied by soft shaker",
+     "the music box theme returns exactly as at the start"
+    ],
+    "loop": true
+   },
+   "prairie": {
+    "title": "Sugarbeet Prairie",
+    "where": "Sugarbeet Prairie",
+    "styles": [
+     "D major",
+     "108 bpm",
+     "wide open golden fields, carefree",
+     "fingerpicked acoustic guitar",
+     "harmonica",
+     "fiddle",
+     "upright bass",
+     "light snare"
+    ],
+    "parts": [
+     "a rolling fingerpicked guitar with a carefree harmonica melody, big open sky",
+     "the fiddle takes the melody, a little banjo joins, snare on the backbeat",
+     "a relaxed breakdown with lap steel guitar sighing over the fields",
+     "the harmonica melody returns exactly as at the start"
+    ],
+    "loop": true
+   },
+   "orchard": {
+    "title": "Wobbly Orchard",
+    "where": "Wobbly Orchard",
+    "styles": [
+     "F major",
+     "100 bpm",
+     "buzzy, bouncy, a little tipsy",
+     "bassoon",
+     "clarinet",
+     "pizzicato strings",
+     "marimba",
+     "woodblock",
+     "tuba"
+    ],
+    "parts": [
+     "a waddling bassoon melody over pizzicato and marimba, slightly off-kilter and charming",
+     "clarinet and bassoon chase each other like bees, woodblock and handclaps",
+     "a sweet lazy section, harp and flute, apples falling",
+     "the waddling bassoon melody returns exactly as at the start"
+    ],
+    "loop": true
+   },
+   "bog": {
+    "title": "Soggy Bottom Bog",
+    "where": "Soggy Bottom Bog",
+    "styles": [
+     "A minor",
+     "84 bpm",
+     "murky, mysterious but friendly swamp",
+     "jaw harp",
+     "slide guitar",
+     "bass clarinet",
+     "washboard",
+     "frog-like guiro",
+     "low marimba"
+    ],
+    "parts": [
+     "a slinky slide guitar riff over jaw harp twangs and a squelchy washboard groove",
+     "bass clarinet takes a sneaky melody, guiro croaks like frogs",
+     "a misty quiet section, airy flute and low marimba, fireflies in the dark",
+     "the slinky slide guitar riff returns exactly as at the start"
+    ],
+    "loop": true
+   },
+   "ridge": {
+    "title": "Turbine Ridge",
+    "where": "Turbine Ridge",
+    "styles": [
+     "E major",
+     "120 bpm",
+     "windy, high-up, inventive and energetic",
+     "driving strings ostinato",
+     "french horns",
+     "analog synth pulses",
+     "taiko",
+     "whistling"
+    ],
+    "parts": [
+     "a driving string ostinato like spinning turbines, horns call out a bold melody",
+     "analog synth pulses join the strings, whistled melody over the wind",
+     "a soaring quieter section, solo horn over sustained strings, wind in the grass",
+     "the driving ostinato and horn melody return exactly as at the start"
+    ],
+    "loop": true
+   },
+   "beach": {
+    "title": "Brine Beach",
+    "where": "Brine Beach and Smuggler's Cove",
+    "styles": [
+     "G major",
+     "104 bpm",
+     "sunny seaside shanty",
+     "concertina",
+     "steel drum",
+     "ukulele",
+     "upright bass",
+     "bodhran",
+     "tin whistle"
+    ],
+    "parts": [
+     "a rollicking sea-shanty melody on concertina over ukulele and bodhran",
+     "steel drum takes the shanty, tin whistle answers, stomps and claps",
+     "a lazy sunset section, ukulele and gentle steel drum, waves implied by shaker",
+     "the rollicking shanty returns exactly as at the start"
+    ],
+    "loop": true
+   },
+   "peaks": {
+    "title": "Frostbeet Peaks",
+    "where": "Frostbeet Peaks and the Summit",
+    "styles": [
+     "D minor to F major",
+     "90 bpm",
+     "crisp alpine wonder",
+     "celesta",
+     "nyckelharpa",
+     "sleigh bells",
+     "soft choir pad without words",
+     "pizzicato cellos",
+     "orchestral bells"
+    ],
+    "parts": [
+     "a crystalline celesta melody over pizzicato cellos and soft sleigh bells",
+     "nyckelharpa takes a folk tune, wordless choir pad underneath like distant snow",
+     "a still, frozen moment, glass harmonics and bells",
+     "the crystalline celesta melody returns exactly as at the start"
+    ],
+    "loop": true
+   },
+   "canyon": {
+    "title": "Borscht Canyon",
+    "where": "Borscht Canyon",
+    "styles": [
+     "E minor",
+     "98 bpm",
+     "dusty spaghetti-western adventure, comic",
+     "twangy baritone guitar",
+     "whistling",
+     "trumpet",
+     "castanets",
+     "jaw harp",
+     "timpani"
+    ],
+    "parts": [
+     "a twangy baritone guitar riff and lonesome whistle, cowboy swagger",
+     "mariachi-style trumpet takes the tune, castanets and galloping percussion",
+     "a sizzling tense section, jaw harp and timpani rumbles like geysers",
+     "the twangy riff and whistle return exactly as at the start"
+    ],
+    "loop": true
+   },
+   "underroot": {
+    "title": "The Underroot",
+    "where": "The Underroot",
+    "styles": [
+     "C minor",
+     "70 bpm",
+     "glowing underground wonder",
+     "kalimba",
+     "celesta",
+     "soft analog pads",
+     "bass clarinet",
+     "water drop percussion",
+     "glass harmonica"
+    ],
+    "parts": [
+     "sparse kalimba pattern echoing in a huge glowing cavern, soft pad underneath",
+     "celesta and glass harmonica play a curious slow melody, bass clarinet answers",
+     "wonder opens up, warm strings swell, a slow heartbeat drum",
+     "the sparse kalimba pattern returns exactly as at the start"
+    ],
+    "loop": true
+   },
+   "volt": {
+    "title": "Volt Island",
+    "where": "Volt Island",
+    "styles": [
+     "D major",
+     "124 bpm",
+     "triumphant final-area adventure, electric",
+     "full orchestra",
+     "french horns",
+     "driving banjo and fiddle",
+     "taiko",
+     "analog synth arpeggios",
+     "a light sprinkle of retro analog synth arpeggios and electric sparkle",
+     "the sequel's signature: a bright four-note \"Bee-ta-loo\" motif"
+    ],
+    "parts": [
+     "a noble horn statement of the \"Bee-ta-loo\" motif over driving banjo, taiko and synth arpeggios",
+     "full strings lift the theme higher, fiddle dancing around it",
+     "a tense crackling build, low strings tremolo, distant thunder drums",
+     "the noble horn theme returns exactly as at the start, same driving pulse"
+    ],
+    "loop": true
+   },
+   "bridge": {
+    "title": "The Storm Bridge",
+    "where": "The Storm Bridge cutscene (30 s, not looped)",
+    "styles": [
+     "D minor to D major",
+     "120 bpm",
+     "epic storm building to triumph",
+     "thunderous timpani",
+     "full orchestra",
+     "choir without words",
+     "analog synth"
+    ],
+    "parts": [
+     "low rumbling strings and timpani, a storm gathering",
+     "the choir rises, brass stabs like lightning, eight huge hits",
+     "everything resolves into a triumphant major statement of the \"Bee-ta-loo\" motif",
+     "a held triumphant chord with sparkling synths"
+    ],
+    "loop": false
+   },
+   "party": {
+    "title": "Electric Beetaloo (Party Mix)",
+    "where": "The ending dance party and credits",
+    "styles": [
+     "C major",
+     "128 bpm",
+     "joyful euphoric dance party",
+     "four-on-the-floor kick",
+     "funky slap bass",
+     "disco strings",
+     "brass stabs",
+     "analog synth lead",
+     "banjo",
+     "a light sprinkle of retro analog synth arpeggios and electric sparkle",
+     "the sequel's signature: a bright four-note \"Bee-ta-loo\" motif"
+    ],
+    "parts": [
+     "a disco-funk groove with slap bass and brass stabs, the \"Bee-ta-loo\" motif on a big synth lead",
+     "a crowd chant of \"Bee-ta-loo!\" on the motif, banjo and disco strings join the party",
+     "a breakdown with just bass and handclaps, then a huge build-up",
+     "the full drop returns with everything, chant, brass, synth, banjo, same groove"
+    ],
+    "loop": true
+   }
+  }
+ },
+ "sfx": {
+  "zap": {
+   "prompt": "electric zap arcing between objects, crackling chain lightning, stylised cartoon video game",
+   "seconds": 1.2,
+   "variants": 3
+  },
+  "zaphoe_swing": {
+   "prompt": "swish of a metal garden hoe with a sizzling electric hum",
+   "seconds": 0.8,
+   "variants": 2
+  },
+  "fan": {
+   "prompt": "handheld leaf blower whirring loop, airy and cartoonish",
+   "seconds": 2.0,
+   "variants": 1
+  },
+  "scythe": {
+   "prompt": "big sweeping blade whoosh in a full circle, grass being cut, video game",
+   "seconds": 1.0,
+   "variants": 2
+  },
+  "lasso_throw": {
+   "prompt": "lasso rope whirling overhead then thrown, cartoon western",
+   "seconds": 1.2,
+   "variants": 1
+  },
+  "lasso_yank": {
+   "prompt": "rope snapping tight and yanking, a row of vegetables popping out of soil",
+   "seconds": 1.0,
+   "variants": 2
+  },
+  "magnet": {
+   "prompt": "magnetic hum with metallic tinkle, items flying toward a magnet, cartoon",
+   "seconds": 2.0,
+   "variants": 1
+  },
+  "water_cannon": {
+   "prompt": "high pressure water jet blasting soil, splashy and fun",
+   "seconds": 2.0,
+   "variants": 1
+  },
+  "mole": {
+   "prompt": "small robot mole burrowing through dirt, mechanical chittering and digging",
+   "seconds": 2.0,
+   "variants": 2
+  },
+  "bassdrop": {
+   "prompt": "massive cartoon bass drop shockwave from a boom box, wub and thump, no music",
+   "seconds": 1.8,
+   "variants": 2
+  },
+  "tornado": {
+   "prompt": "small whirlwind tornado swirling loop, wind and debris, cartoonish",
+   "seconds": 3.0,
+   "variants": 1
+  },
+  "uncork": {
+   "prompt": "cork popping out of a glass jar with a gust of wind",
+   "seconds": 0.8,
+   "variants": 1
+  },
+  "pogo": {
+   "prompt": "springy pogo stick boing bounce, cartoon",
+   "seconds": 0.6,
+   "variants": 3
+  },
+  "tractor_start": {
+   "prompt": "small farm tractor engine starting, chug chug putter, cartoonish",
+   "seconds": 1.8,
+   "variants": 1
+  },
+  "tractor_loop": {
+   "prompt": "small farm tractor engine idling loop, chugging putter",
+   "seconds": 3.0,
+   "variants": 1
+  },
+  "thunder_rod": {
+   "prompt": "lightning strike from the sky hitting the ground, sharp crack and rumble",
+   "seconds": 2.0,
+   "variants": 2
+  },
+  "juicebox": {
+   "prompt": "slurping juice through a straw then a sparkly power up chime",
+   "seconds": 1.2,
+   "variants": 1
+  },
+  "powerup_end": {
+   "prompt": "power-up wearing off, descending deflating chime",
+   "seconds": 1.0,
+   "variants": 1
+  },
+  "bobble": {
+   "prompt": "collectible pickup jingle with a springy wobble boing",
+   "seconds": 1.4,
+   "variants": 1
+  },
+  "postcard": {
+   "prompt": "paper postcard picked up, soft rustle and a happy little chime",
+   "seconds": 1.0,
+   "variants": 1
+  },
+  "tape": {
+   "prompt": "cassette tape clicking into a case, retro, with a short musical sting",
+   "seconds": 1.2,
+   "variants": 1
+  },
+  "seed": {
+   "prompt": "magical golden seed sparkle pickup, twinkling",
+   "seconds": 1.0,
+   "variants": 1
+  },
+  "plant": {
+   "prompt": "planting a seed in soft soil, pat pat, magical shimmer",
+   "seconds": 1.2,
+   "variants": 1
+  },
+  "golden": {
+   "prompt": "rare golden item found, triumphant sparkly fanfare, short",
+   "seconds": 1.6,
+   "variants": 1
+  },
+  "voltcell": {
+   "prompt": "battery cell pickup, electric blip and charge up",
+   "seconds": 0.8,
+   "variants": 1
+  },
+  "dig": {
+   "prompt": "shovel digging into earth and hitting a wooden chest, thunk",
+   "seconds": 1.0,
+   "variants": 2
+  },
+  "snack": {
+   "prompt": "crunchy happy snack munch, cartoon",
+   "seconds": 0.8,
+   "variants": 1
+  },
+  "goat": {
+   "prompt": "silly goat bleat",
+   "seconds": 1.0,
+   "variants": 3
+  },
+  "train_arrive": {
+   "prompt": "small steam train arriving at a station, chuff, whistle and brakes squeal",
+   "seconds": 4.0,
+   "variants": 1
+  },
+  "train_whistle": {
+   "prompt": "cheerful steam train whistle",
+   "seconds": 1.6,
+   "variants": 1
+  },
+  "thunder_far": {
+   "prompt": "distant rolling thunder",
+   "seconds": 4.0,
+   "variants": 3
+  },
+  "thunder_near": {
+   "prompt": "close lightning strike crack and boom",
+   "seconds": 3.0,
+   "variants": 2
+  },
+  "rain_loop": {
+   "prompt": "steady rain on grass and leaves loop",
+   "seconds": 6.0,
+   "variants": 1
+  },
+  "geyser": {
+   "prompt": "geyser erupting, rumbling then a huge whoosh of steam and water",
+   "seconds": 3.0,
+   "variants": 2
+  },
+  "bridge_rise": {
+   "prompt": "massive stone and metal bridge rising out of the sea, grinding, splashing, rumbling",
+   "seconds": 6.0,
+   "variants": 1
+  },
+  "beetaloo_on": {
+   "prompt": "giant power station powering up, rising electric whine, big thunk, crowd cheer",
+   "seconds": 5.0,
+   "variants": 1
+  },
+  "firework": {
+   "prompt": "firework launch and colourful burst crackle",
+   "seconds": 2.0,
+   "variants": 3
+  },
+  "stone_wake": {
+   "prompt": "ancient stone waking with a lightning crack and a deep magical hum",
+   "seconds": 3.0,
+   "variants": 1
+  },
+  "talk_blip": {
+   "prompt": "soft friendly UI blip for dialogue text, very short",
+   "seconds": 0.15,
+   "variants": 3
+  },
+  "radio_on": {
+   "prompt": "walkie talkie radio click on with short static",
+   "seconds": 0.5,
+   "variants": 1
+  },
+  "radio_off": {
+   "prompt": "walkie talkie radio click off",
+   "seconds": 0.3,
+   "variants": 1
+  },
+  "door_shed": {
+   "prompt": "wooden barn door creaking open",
+   "seconds": 1.2,
+   "variants": 1
+  },
+  "jukebox": {
+   "prompt": "old jukebox mechanism selecting a record, clunk and whirr",
+   "seconds": 2.0,
+   "variants": 1
+  },
+  "amb_town": {
+   "prompt": "small town square ambience, distant chatter, birds, fountain, loop",
+   "seconds": 10.0,
+   "variants": 1
+  },
+  "amb_night": {
+   "prompt": "night ambience, crickets and soft wind, loop",
+   "seconds": 10.0,
+   "variants": 1
+  },
+  "amb_bog": {
+   "prompt": "swamp ambience, frogs croaking, insects, water drips, loop",
+   "seconds": 10.0,
+   "variants": 1
+  },
+  "amb_beach": {
+   "prompt": "beach ambience, gentle waves and seagulls, loop",
+   "seconds": 10.0,
+   "variants": 1
+  },
+  "amb_wind": {
+   "prompt": "high mountain wind ambience, whistling, loop",
+   "seconds": 10.0,
+   "variants": 1
+  },
+  "amb_canyon": {
+   "prompt": "desert canyon ambience, dry wind and distant hawk, loop",
+   "seconds": 10.0,
+   "variants": 1
+  },
+  "amb_turbines": {
+   "prompt": "wind turbines whooshing slowly in strong wind, loop",
+   "seconds": 10.0,
+   "variants": 1
+  }
+ },
+ "voices": {
+  "bolt": {
+   "design": "A friendly small robot with a flat, slightly synthesized, upbeat monotone voice. Deadpan comic timing. Clear diction. Gender-neutral, mid pitch.",
+   "settings": {
+    "stability": 0.75,
+    "similarity_boost": 0.8,
+    "style": 0.15
+   },
+   "post": "light bitcrush and ring modulation for a robotic edge"
+  },
+  "trix": {
+   "design": "A young woman electrician, bright, fast-talking and excitable, slightly scratchy voice, enthusiastic, American accent.",
+   "settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  "mayor": {
+   "design": "A pompous middle-aged man with a plummy upper-class British accent, theatrical and self-important, booming.",
+   "settings": {
+    "stability": 0.45,
+    "similarity_boost": 0.75,
+    "style": 0.65
+   }
+  },
+  "tilly": {
+   "design": "A warm elderly woman shopkeeper with a dry deadpan sense of humour, northern English accent, unhurried.",
+   "settings": {
+    "stability": 0.6,
+    "similarity_boost": 0.75,
+    "style": 0.35
+   }
+  },
+  "prof": {
+   "design": "An excitable elderly male scientist, nasal and fast, slightly squeaky, rambling, eccentric British accent.",
+   "settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  },
+  "mother": {
+   "design": "An ancient mystical creature, very old woman, breathy whisper with a deep gravelly undertone, slow and eerie but kind.",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.7,
+    "style": 0.5
+   },
+   "post": "screams are delivered as written; add a little cave reverb"
+  },
+  "captain": {
+   "design": "A gruff over-the-top pirate captain, gravelly West Country English accent, loud and jolly.",
+   "settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.7
+   }
+  },
+  "sven": {
+   "design": "A calm, slow, gentle Swedish man with a soft Scandinavian accent, wise and deadpan.",
+   "settings": {
+    "stability": 0.7,
+    "similarity_boost": 0.75,
+    "style": 0.3
+   }
+  },
+  "dusty": {
+   "design": "An old cackling western prospector, raspy and wheezy, American southern drawl, excitable.",
+   "settings": {
+    "stability": 0.35,
+    "similarity_boost": 0.75,
+    "style": 0.7
+   }
+  },
+  "dj": {
+   "design": "A smooth charismatic radio DJ, deep warm voice, hype-man energy.",
+   "settings": {
+    "stability": 0.4,
+    "similarity_boost": 0.75,
+    "style": 0.6
+   }
+  }
+ },
+ "tts_model": "eleven_v3"
+}

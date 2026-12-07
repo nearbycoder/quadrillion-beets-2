@@ -1,0 +1,112 @@
+# The short looping clips: tools in use, robots and drones, Mandrakes, the Beet Rail, a day turning to night and the
+# Storm Bridge. Tool clips come first, while it is still day.
+new
+wait 1
+load @REPO@/game/Assets/Scripts/Dev/LateSaves/busy_late.json
+wait 3
+hud 0
+quality 3
+hour 10
+wait 2
+tool ZapHoe
+tool Scythe
+tool Lasso
+tool BoomBox
+maxall
+ability
+go 200 -52 180 18
+equip ZapHoe
+film c_zaphoe 3
+ at .2 fire 1
+end
+fire 0
+go 90 -104 180 25
+equip Scythe
+film c_scythe 3
+ at .2 fire 1
+end
+fire 0
+go 81 -2 180 12
+equip Lasso
+film c_lasso 3
+ at .2 fire 1
+end
+fire 0
+go 140 10 180 14
+equip BoomBox
+film c_boombox 3
+ at .2 fire 1
+ at .5 fire 0
+end
+fire 0
+go 259 -64 180 10
+equip ThunderRod
+film c_thunder 3
+ at .2 fire 1
+ at .5 fire 0
+end
+fire 0
+load @REPO@/game/Assets/Scripts/Dev/LateSaves/busy_late.json
+wait 3
+hud 0
+hour 10
+wait 1
+film c_rail 7
+ sky morning
+ at .5 tr train 0 5
+ key 0 -80 46 -70 0 g2 0 50
+ key 7 -46 22 -50 -8 g2 -14 50
+end
+film c_robots 5
+ sky morning
+ at -.3 bare 100 2 34
+ at -.3 march 100 2 1 0 7 6 2.3 5
+ at -.3 march 92 2 1 0 4 2 4 6 air
+ key 0 111.5 g.55 4.4 100 g1.1 2 44
+ key 5 115 g.7 4.9 104 g1.4 2 42
+end
+clear
+film c_drones 4
+ at -.5 march 100 -20 0 1 5 3 4 7 air
+ key 0 100 g.8 8 100 g9 -6 60
+ key 4 100 g1 9 100 g12 0 62
+end
+clear
+# lane P5: busy_late's robots work this field and drove through the shot, and the polished beets' leaves reach the old
+# .55 m eye line (the camera began inside a beet): robots off round it, the eye at 1.1 m, just over the leaves
+tr nobots 130 -8 30
+film c_mandrakes 4
+ pre .6
+ from -15 0
+ hand .9
+ at -.5 mandrake 128 -8
+ at -.5 mandrake 129 -10
+ at -.5 mandrake 128 -5.5
+ at -.48 mandrake 126 -12
+ at -.48 mandrake 127 -7
+ at -.48 mandrake 125 -9
+ at -.46 mandrake 130 -6.5
+ at -.46 mandrake 130 -9.5
+ key 0 133.4 g1.1 -8 126 g.75 -8 52
+ key 4 140 g1.1 -8 133 g.75 -8 52
+end
+clear
+film c_daynight 6.4
+ speed 2
+ at -.4 hour 15.5
+ at 0 tr hours 15.5 22.2 6.4
+ key 0 40 g14 -40 0 g3 5 52
+ key 6.4 30 g10 -30 -4 g3 6 50
+end
+hour 17
+storm 1
+wait 2
+film c_bridge 10
+ sky dusk
+ hand .2
+ at -.3 tr bridge 0
+ at .8 tr rise 7.5
+ at 0 tr sky 289 0 10 9 9
+ key 0 280 g4 -10 288 g2 10 50
+ key 10 293 g5 -8 290 g3 10 50
+end

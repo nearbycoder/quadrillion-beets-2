@@ -1,0 +1,29 @@
+new
+wait 1
+load SAVES/full_end.json
+wait 3
+spot 137 4 -5 26 10 60
+wait 4
+stats full_end_allotments 4
+shot full_end_allotments
+spot 380 5 35 30 12 60
+wait 4
+stats full_end_volt 4
+shot full_end_volt
+spot -208 5 40 30 14 60
+wait 4
+stats full_end_peaks 4
+shot full_end_peaks
+spot 191 2 -202 26 10 60
+wait 4
+stats full_end_canyon 4
+shot full_end_canyon
+spot -8 18 281 26 10 60
+wait 4
+stats full_end_north 4
+shot full_end_north
+spot 0.9 4.5 25 15 4 55 200
+wait 4
+stats full_end_town 4
+shot full_end_town
+robotsnear

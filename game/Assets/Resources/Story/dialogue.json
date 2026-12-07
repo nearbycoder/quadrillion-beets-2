@@ -1,0 +1,2458 @@
+{
+ "speakers": {
+  "bolt": {
+   "name": "Bolt",
+   "color": "#7fe3ff"
+  },
+  "trix": {
+   "name": "Trix Volt",
+   "color": "#ffd23f"
+  },
+  "mayor": {
+   "name": "Mayor Puddleworth",
+   "color": "#f4e9c8"
+  },
+  "tilly": {
+   "name": "Tilly Turnip",
+   "color": "#e7b3ff"
+  },
+  "prof": {
+   "name": "Professor Kohlrabi",
+   "color": "#b6f27a"
+  },
+  "mother": {
+   "name": "Mother Mandrake",
+   "color": "#9ccf6a"
+  },
+  "captain": {
+   "name": "Captain Redbeard",
+   "color": "#ff6b6b"
+  },
+  "sven": {
+   "name": "Sven Swede",
+   "color": "#c9e6ff"
+  },
+  "dusty": {
+   "name": "Dusty Rhubarb",
+   "color": "#ff9f6b"
+  },
+  "dj": {
+   "name": "DJ Shallot",
+   "color": "#ff7fd8"
+  },
+  "you": {
+   "name": "You",
+   "color": "#ffffff"
+  },
+  "town": {
+   "name": "Townsfolk",
+   "color": "#dddddd"
+  }
+ },
+ "talks": [
+  {
+   "id": "bolt_hub",
+   "npc": "bolt",
+   "when": [
+    "gate:0"
+   ],
+   "once": true,
+   "set": [
+    "met_bolt"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "bolt",
+     "WELCOME TO BEETSBURG. POPULATION: SEVERAL. ELECTRICITY: NONE.",
+     "bolt_hub_0"
+    ],
+    [
+     "bolt",
+     "THE BIG ZAP HIT THE BEETALOO THREE NIGHTS AGO. EVERY VOLT IN THE GRID WENT INTO THE GROUND.",
+     "bolt_hub_1"
+    ],
+    [
+     "bolt",
+     "THE GROUND DID NOT KNOW WHAT TO DO WITH IT. SO IT GREW BEETS. TWO HUNDRED AND FIFTY-SIX THOUSAND OF THEM.",
+     "bolt_hub_2"
+    ],
+    [
+     "bolt",
+     "I HAVE ALREADY COUNTED THEM. TWICE. THE SECOND TIME WAS FOR FUN.",
+     "bolt_hub_3"
+    ],
+    [
+     "bolt",
+     "TALK TO THE MAYOR. HE IS THE TALL PALE ONE SHOUTING AT A LAMP POST.",
+     "bolt_hub_4"
+    ]
+   ]
+  },
+  {
+   "id": "bolt_stones",
+   "npc": "bolt",
+   "when": [
+    "flag:met_mother",
+    "stones>=1"
+   ],
+   "once": true,
+   "set": [],
+   "give": "BoomBox",
+   "lines": [
+    [
+     "bolt",
+     "THE THUNDER STONES ARE HUMMING. I CAN FEEL IT IN MY BOLTS. ALL OF THEM.",
+     "bolt_stones_0"
+    ],
+    [
+     "bolt",
+     "HERE. TAKE THIS. IT IS A BOOM BOX. IT WAS FOR MY BIRTHDAY. I DO NOT HAVE A BIRTHDAY.",
+     "bolt_stones_1"
+    ],
+    [
+     "bolt",
+     "PRESS THE BIG BUTTON IN A FIELD. THE BASS WILL DO THE REST.",
+     "bolt_stones_2"
+    ]
+   ]
+  },
+  {
+   "id": "bolt_end",
+   "npc": "bolt",
+   "when": [
+    "flag:finished"
+   ],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "bolt",
+     "THE LIGHTS ARE ON. THE BEETS ARE SOLD. THE MAYOR IS TAKING CREDIT.",
+     "bolt_end_0"
+    ],
+    [
+     "bolt",
+     "EVERYTHING IS EXACTLY AS IT SHOULD BE. THANK YOU, BEET IN BOOTS.",
+     "bolt_end_1"
+    ]
+   ]
+  },
+  {
+   "id": "bolt_idle",
+   "npc": "bolt",
+   "when": [],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "bolt",
+     "I AM CHARGING. PLEASE DO NOT LICK THE DOCK.",
+     "bolt_idle_0"
+    ]
+   ]
+  },
+  {
+   "id": "mayor_intro",
+   "npc": "mayor",
+   "when": [],
+   "once": true,
+   "set": [
+    "met_mayor"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "mayor",
+     "Ah! A visitor! Welcome, welcome, to Beetsburg, jewel of the coast, pride of the... it is very dark, isn't it.",
+     "mayor_intro_0"
+    ],
+    [
+     "mayor",
+     "Mayor Parsnip Puddleworth. Third term. Unopposed. Mostly because the other candidate was a cabbage.",
+     "mayor_intro_1"
+    ],
+    [
+     "mayor",
+     "You'll have heard about the Big Zap. Lightning! On the Beetaloo! On my watch! Well. On my nap.",
+     "mayor_intro_2"
+    ],
+    [
+     "mayor",
+     "No power, no money, and beets coming up through the cobbles. The council is furious. I am the council.",
+     "mayor_intro_3"
+    ],
+    [
+     "you",
+     "...",
+     null
+    ],
+    [
+     "mayor",
+     "Exactly my thoughts. You! Strong boots. Honest face. Mostly root. You'll pull them up, sell them, and save the town.",
+     "mayor_intro_5"
+    ],
+    [
+     "mayor",
+     "Tilly at the Shed will sort you out with tools. Tell her I sent you. Actually, don't. She'll charge you double.",
+     "mayor_intro_6"
+    ]
+   ]
+  },
+  {
+   "id": "mayor_bobbles",
+   "npc": "mayor",
+   "when": [
+    "flag:met_mayor",
+    "!flag:mayor_bobble_ask"
+   ],
+   "once": true,
+   "set": [
+    "mayor_bobble_ask"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "mayor",
+     "Oh, and one small civic matter. My bobbleheads. Thirty of them. Hand-painted. Irreplaceable.",
+     "mayor_bobbles_0"
+    ],
+    [
+     "mayor",
+     "The Big Zap blew them clean off the shelves and all over the island. If you find any, bring them here.",
+     "mayor_bobbles_1"
+    ],
+    [
+     "mayor",
+     "They're of great cultural importance. Also one of them is me, and it's my best side.",
+     "mayor_bobbles_2"
+    ]
+   ]
+  },
+  {
+   "id": "mayor_bobbles_10",
+   "npc": "mayor",
+   "when": [
+    "bobbles>=10",
+    "!flag:mayor_b10"
+   ],
+   "once": true,
+   "set": [
+    "mayor_b10"
+   ],
+   "give": "coins:500",
+   "lines": [
+    [
+     "mayor",
+     "Ten bobbleheads! The shelf is nodding again! Do you hear that? That is the sound of civic pride.",
+     "mayor_bobbles_10_0"
+    ],
+    [
+     "mayor",
+     "Here. From the town treasury. It's mostly buttons, but some of them are coins.",
+     "mayor_bobbles_10_1"
+    ]
+   ]
+  },
+  {
+   "id": "mayor_bobbles_20",
+   "npc": "mayor",
+   "when": [
+    "bobbles>=20",
+    "!flag:mayor_b20"
+   ],
+   "once": true,
+   "set": [
+    "mayor_b20"
+   ],
+   "give": "coins:5000",
+   "lines": [
+    [
+     "mayor",
+     "Twenty! I have organised them by importance. Mine is at the top. Then a gap. Then everyone else.",
+     "mayor_bobbles_20_0"
+    ]
+   ]
+  },
+  {
+   "id": "mayor_bobbles_30",
+   "npc": "mayor",
+   "when": [
+    "bobbles>=30",
+    "!flag:mayor_b30"
+   ],
+   "once": true,
+   "set": [
+    "mayor_b30",
+    "statue"
+   ],
+   "give": "coins:50000",
+   "lines": [
+    [
+     "mayor",
+     "All thirty. The complete collection. I... I may need a moment. Could you hold my sash.",
+     "mayor_bobbles_30_0"
+    ],
+    [
+     "mayor",
+     "The council has voted to erect a golden statue in the square, in honour of... well. Me, obviously.",
+     "mayor_bobbles_30_1"
+    ],
+    [
+     "mayor",
+     "...The council has been informed that this would be wrong. The statue will be of you. The council is sulking.",
+     "mayor_bobbles_30_2"
+    ]
+   ]
+  },
+  {
+   "id": "mayor_lands",
+   "npc": "mayor",
+   "when": [
+    "flag:met_mother",
+    "stones>=1",
+    "stones<4",
+    "!flag:mayor_lands"
+   ],
+   "once": true,
+   "set": [
+    "mayor_lands"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "mayor",
+     "The Thunder Stones! Town legend says each one stands for a land. Eight stones, eight lands. Everyone represented.",
+     "mayor_lands_0"
+    ],
+    [
+     "mayor",
+     "A fine civic principle. I invented it. Well. The stones did. But I have always agreed with them.",
+     "mayor_lands_1"
+    ]
+   ]
+  },
+  {
+   "id": "mayor_stones",
+   "npc": "mayor",
+   "when": [
+    "stones>=4",
+    "!flag:mayor_stones"
+   ],
+   "once": true,
+   "set": [
+    "mayor_stones"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "mayor",
+     "Those old stones in the square have started glowing. Is that... is that safe? Should we... ban it?",
+     "mayor_stones_0"
+    ],
+    [
+     "mayor",
+     "No. No, I shall allow it. Make a note. The Mayor allowed it.",
+     "mayor_stones_1"
+    ]
+   ]
+  },
+  {
+   "id": "mayor_bridge",
+   "npc": "mayor",
+   "when": [
+    "flag:bridge",
+    "!flag:finished"
+   ],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "mayor",
+     "A bridge! Out of the sea! I've declared it the Puddleworth Memorial Crossing. I'm not dead. It's a pre-memorial.",
+     "mayor_bridge_0"
+    ],
+    [
+     "mayor",
+     "Off you go to Volt Island. Turn the Beetaloo back on. And if there's a ribbon to cut, wait for me.",
+     "mayor_bridge_1"
+    ]
+   ]
+  },
+  {
+   "id": "mayor_end",
+   "npc": "mayor",
+   "when": [
+    "flag:finished"
+   ],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "mayor",
+     "Did you see me dancing? The newspapers are calling it \"a performance\". I'm choosing to take that well.",
+     "mayor_end_0"
+    ]
+   ]
+  },
+  {
+   "id": "mayor_idle",
+   "npc": "mayor",
+   "when": [],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "mayor",
+     "Keep up the good work! Whatever it is you're doing. I'll be here. Supervising.",
+     "mayor_idle_0"
+    ]
+   ]
+  },
+  {
+   "id": "tilly_intro",
+   "npc": "tilly",
+   "when": [],
+   "once": true,
+   "set": [
+    "met_tilly"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "tilly",
+     "Shop's open. Wipe your boots. Actually, you're mostly boots. Wipe yourself.",
+     "tilly_intro_0"
+    ],
+    [
+     "tilly",
+     "Tilly Turnip. I've run the Shed for sixty-one years. I've seen droughts, floods, the Great Slug Summer of '79.",
+     "tilly_intro_1"
+    ],
+    [
+     "tilly",
+     "Never seen beets come up like this, mind. Lightning in the soil. Unnatural. Good for business.",
+     "tilly_intro_2"
+    ],
+    [
+     "tilly",
+     "Tools are on the wall. Prices are on the tools. No haggling, no credit, no robots on the counter.",
+     "tilly_intro_3"
+    ],
+    [
+     "tilly",
+     "And the Prairie key's on the pedestal by the door. Opens the east gate. Don't lose it, I've only got the one. Well. Nine.",
+     "tilly_intro_4"
+    ]
+   ]
+  },
+  {
+   "id": "tilly_tractor",
+   "npc": "tilly",
+   "when": [
+    "has:Tractor",
+    "!flag:tilly_tractor"
+   ],
+   "once": true,
+   "set": [
+    "tilly_tractor"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "tilly",
+     "You bought the tractor. Course you did. Mind the fence posts. And the Mayor. Mostly the fence posts.",
+     "tilly_tractor_0"
+    ]
+   ]
+  },
+  {
+   "id": "tilly_seeds",
+   "npc": "tilly",
+   "when": [
+    "flag:seed1",
+    "!flag:tilly_seeds"
+   ],
+   "once": true,
+   "set": [
+    "tilly_seeds"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "tilly",
+     "Golden seed, is it? Plant it in the Allotments. Water it with patience. Comes up gold every sunrise.",
+     "tilly_seeds_0"
+    ],
+    [
+     "tilly",
+     "My grandmother had one. Bought the Shed with it. Then the roof. Then a second roof, for the first roof.",
+     "tilly_seeds_1"
+    ]
+   ]
+  },
+  {
+   "id": "tilly_jukebox",
+   "npc": "tilly",
+   "when": [
+    "flag:tape1",
+    "!flag:tilly_tapes"
+   ],
+   "once": true,
+   "set": [
+    "tilly_tapes"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "tilly",
+     "Found a tape? Pop it in the jukebox. It's been playing the same polka since nineteen sixty-two.",
+     "tilly_jukebox_0"
+    ],
+    [
+     "tilly",
+     "I like the polka. But I'd like it a lot more if it stopped.",
+     "tilly_jukebox_1"
+    ]
+   ]
+  },
+  {
+   "id": "tilly_idle",
+   "npc": "tilly",
+   "when": [],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "tilly",
+     "Buying or browsing? Browsing's free. For now.",
+     "tilly_idle_0"
+    ]
+   ]
+  },
+  {
+   "id": "trix_intro",
+   "npc": "trix",
+   "when": [],
+   "once": true,
+   "set": [
+    "met_trix"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "trix",
+     "Oh! Hi! Sorry! Don't touch that! Or that! That one's fine. Actually no, don't touch that either.",
+     "trix_intro_0"
+    ],
+    [
+     "trix",
+     "Trix Volt, Beetsburg Electric. Well, I am Beetsburg Electric. The rest of the team quit when the Beetaloo exploded.",
+     "trix_intro_1"
+    ],
+    [
+     "trix",
+     "It didn't explode! It... over-sparkled. Every volt went into the ground and now the ground's full of beets.",
+     "trix_intro_2"
+    ],
+    [
+     "trix",
+     "Here's the plan. The eight Thunder Stones in the square used to hold the storm. If we wake them, they'll pull a bridge up to Volt Island.",
+     "trix_intro_3"
+    ],
+    [
+     "trix",
+     "Then we light the pylons, flip the switch and boom! Electric Beetaloo! Nobody's seen one in a hundred years. It's gonna be amazing.",
+     "trix_intro_4"
+    ],
+    [
+     "trix",
+     "How do we wake them? No idea! Somebody in the Bog might know. Somebody old. Somebody... screamy.",
+     "trix_intro_5"
+    ]
+   ]
+  },
+  {
+   "id": "trix_zaphoe",
+   "npc": "trix",
+   "when": [
+    "gate:2",
+    "!flag:trix_hoe"
+   ],
+   "once": true,
+   "set": [
+    "trix_hoe"
+   ],
+   "give": "ZapHoe",
+   "lines": [
+    [
+     "trix",
+     "You made it through the Prairie! I made you something. It's a hoe. It's also a lightning rod. It's a Zap Hoe!",
+     "trix_zaphoe_0"
+    ],
+    [
+     "trix",
+     "Swing it at one beet and the spark jumps to the next one. And the next one. I haven't found the end yet.",
+     "trix_zaphoe_1"
+    ],
+    [
+     "trix",
+     "It's perfectly safe. Mostly. Don't use it in the bath.",
+     "trix_zaphoe_2"
+    ]
+   ]
+  },
+  {
+   "id": "trix_ridge",
+   "npc": "trix",
+   "when": [
+    "zone:4"
+   ],
+   "once": true,
+   "set": [
+    "trix_ridge"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "trix",
+     "Look at them go! Twelve turbines, and none of them are connected to anything! Isn't that beautiful? And useless?",
+     "trix_ridge_0"
+    ],
+    [
+     "trix",
+     "The Professor's lab is just up the hill. He built the Beet Rail. And the robots. And a toaster that only does crumpets.",
+     "trix_ridge_1"
+    ]
+   ]
+  },
+  {
+   "id": "trix_volt",
+   "npc": "trix",
+   "when": [
+    "zone:9",
+    "!flag:finished"
+   ],
+   "once": true,
+   "set": [
+    "trix_volt"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "trix",
+     "This is it. The Beetaloo. Biggest power station on the coast. Shaped like a beet, because the town voted.",
+     "trix_volt_0"
+    ],
+    [
+     "trix",
+     "Four pylons. Four Mandrakes, and the island wakes them for you while you clear it. Every field cleared, so the roots stop draining the grid. Then the big lever.",
+     "trix_volt_1"
+    ],
+    [
+     "trix",
+     "I've got goosebumps. I didn't know beets could get goosebumps. That might be the static.",
+     "trix_volt_2"
+    ]
+   ]
+  },
+  {
+   "id": "trix_lever",
+   "npc": "trix",
+   "when": [
+    "pylons>=4",
+    "done:9",
+    "!flag:finished"
+   ],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "trix",
+     "Everything's green. Everything's humming. Everything's... ready. You do it. You earned it.",
+     "trix_lever_0"
+    ],
+    [
+     "trix",
+     "Pull the lever!",
+     "trix_lever_1"
+    ]
+   ]
+  },
+  {
+   "id": "trix_idle",
+   "npc": "trix",
+   "when": [],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "trix",
+     "If you see any loose wires, don't lick them. I learned that the hard way. Twice.",
+     "trix_idle_0"
+    ]
+   ]
+  },
+  {
+   "id": "prof_intro",
+   "npc": "prof",
+   "when": [],
+   "once": true,
+   "set": [
+    "met_prof"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "prof",
+     "Visitor! Visitor! Come in, mind the coils, mind the other coils, mind the coil that looks like a cat. It is a cat.",
+     "prof_intro_0"
+    ],
+    [
+     "prof",
+     "Professor Augustus Kohlrabi. Inventor of the Beet Rail, the robot Plucker, and the self-buttering crumpet.",
+     "prof_intro_1"
+    ],
+    [
+     "prof",
+     "You! You're the beet from the island! The one in the boots! Fascinating. May I scan you? No? Later. I'll ask later.",
+     "prof_intro_2"
+    ],
+    [
+     "prof",
+     "Bring me Volt Cells. Little batteries, the Big Zap scattered them everywhere. I'll turn them into robot parts.",
+     "prof_intro_3"
+    ]
+   ]
+  },
+  {
+   "id": "prof_magnet",
+   "npc": "prof",
+   "when": [
+    "flag:met_prof",
+    "flag:fixed_all_types",
+    "!has:Magnet"
+   ],
+   "once": true,
+   "set": [],
+   "give": "Magnet",
+   "lines": [
+    [
+     "prof",
+     "You've fixed a Plucker, a Collector and a Hauler! The full set! For science, a reward. A magnet. A very big magnet.",
+     "prof_magnet_0"
+    ],
+    [
+     "prof",
+     "Hold it up and every loose beet and coin comes running. Do not hold it near the toaster.",
+     "prof_magnet_1"
+    ]
+   ]
+  },
+  {
+   "id": "prof_drone",
+   "npc": "prof",
+   "when": [
+    "voltcells>=10",
+    "!flag:prof_drone"
+   ],
+   "once": true,
+   "set": [
+    "prof_drone",
+    "drones"
+   ],
+   "give": "volt:10",
+   "lines": [
+    [
+     "prof",
+     "Ten Volt Cells! Enough for a Drone! A robot that flies! Over walls! Over water! Over regulations!",
+     "prof_drone_0"
+    ],
+    [
+     "prof",
+     "Fix one anywhere on the Ridge or beyond, and it'll collect beets from places wheels can't reach.",
+     "prof_drone_1"
+    ]
+   ]
+  },
+  {
+   "id": "prof_idle",
+   "npc": "prof",
+   "when": [],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "prof",
+     "Have you ever wondered why beets are red? I have. For forty years. It's beetroot. Next question.",
+     "prof_idle_0"
+    ]
+   ]
+  },
+  {
+   "id": "mother_intro",
+   "npc": "mother",
+   "when": [],
+   "once": true,
+   "set": [
+    "met_mother"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "mother",
+     "...closer, little root... closer... closer...",
+     "mother_intro_0"
+    ],
+    [
+     "mother",
+     "AAAAAAAAAAAAAAAAAAH!",
+     "mother_intro_1"
+    ],
+    [
+     "mother",
+     "...sorry. Force of habit. We mandrakes scream when we're pulled. Also when we're greeted. Also on Tuesdays.",
+     "mother_intro_2"
+    ],
+    [
+     "mother",
+     "You seek the Thunder Stones. Eight stones, older than the town, older than the Bog, older than Tilly.",
+     "mother_intro_3"
+    ],
+    [
+     "mother",
+     "They sleep. Each one watches over a land of its own, and wants a mandrake from that soil. Dig deep enough in a land and my child there will wake. They won't mind.",
+     "mother_intro_4"
+    ],
+    [
+     "mother",
+     "Well. They'll scream. But they won't mind.",
+     "mother_intro_5"
+    ]
+   ]
+  },
+  {
+   "id": "mother_lands",
+   "npc": "mother",
+   "when": [
+    "flag:met_mother",
+    "stones>=1",
+    "stones<4"
+   ],
+   "once": true,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "mother",
+     "...one stone hums... the other lands still sleep... the wind, the sand, the snow, the soup, the deep dark...",
+     "mother_lands_0"
+    ],
+    [
+     "mother",
+     "...my children are waiting in every one of them... go on, little root... dig...",
+     "mother_lands_1"
+    ]
+   ]
+  },
+  {
+   "id": "mother_progress",
+   "npc": "mother",
+   "when": [
+    "flag:met_mother",
+    "stones>=4",
+    "stones<8"
+   ],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "mother",
+     "...half the stones are humming... I can hear them in my roots... and in my teeth... I don't have teeth...",
+     "mother_progress_0"
+    ]
+   ]
+  },
+  {
+   "id": "mother_bridge",
+   "npc": "mother",
+   "when": [
+    "flag:bridge"
+   ],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "mother",
+     "The bridge has risen. The storm remembers. Go, little root. And when the lights come on...",
+     "mother_bridge_0"
+    ],
+    [
+     "mother",
+     "...DANCE.",
+     "mother_bridge_1"
+    ]
+   ]
+  },
+  {
+   "id": "mother_idle",
+   "npc": "mother",
+   "when": [],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "mother",
+     "...bring me a mandrake... or a biscuit... I am not fussy...",
+     "mother_idle_0"
+    ]
+   ]
+  },
+  {
+   "id": "captain_intro",
+   "npc": "captain",
+   "when": [],
+   "once": true,
+   "set": [
+    "met_captain"
+   ],
+   "give": "WaterCannon",
+   "lines": [
+    [
+     "captain",
+     "AVAST! Who goes there? Speak, landlubber! Or... root-lubber! Ha! Ha! I've been saving that one.",
+     "captain_intro_0"
+    ],
+    [
+     "captain",
+     "Captain Radish Redbeard, terror of the seven seas! Well. Terror of this beach. Well. Mild concern of this beach.",
+     "captain_intro_1"
+    ],
+    [
+     "captain",
+     "The Big Zap blew my ship onto the docks. She's fine. She's just... on the docks now. Lives here.",
+     "captain_intro_2"
+    ],
+    [
+     "captain",
+     "I've a treasure map, matey! Three X's! Can't read it. Never learned. Not much call for reading on the high seas.",
+     "captain_intro_3"
+    ],
+    [
+     "captain",
+     "You find those X's, dig 'em up, and you can keep what's in 'em. I'll keep the satisfaction. And half.",
+     "captain_intro_4"
+    ],
+    [
+     "captain",
+     "Take this water cannon. It was for repelling boarders. Nobody's ever boarded. Use it on the beets.",
+     "captain_intro_5"
+    ]
+   ]
+  },
+  {
+   "id": "captain_done",
+   "npc": "captain",
+   "when": [
+    "flag:treasure3",
+    "!flag:captain_done"
+   ],
+   "once": true,
+   "set": [
+    "captain_done"
+   ],
+   "give": "coins:20000",
+   "lines": [
+    [
+     "captain",
+     "All three! Ye found all three! I'd weep, but pirates don't weep. We leak. Briefly. From the eyes.",
+     "captain_done_0"
+    ],
+    [
+     "captain",
+     "Here's a secret for ye: there's a cove behind the waterfall. Smugglers used it. I was a smuggler. Of pickles.",
+     "captain_done_1"
+    ]
+   ]
+  },
+  {
+   "id": "captain_idle",
+   "npc": "captain",
+   "when": [],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "captain",
+     "Yo ho ho and a bottle of... beet juice. It's non-alcoholic. I'm driving. The ship. Eventually.",
+     "captain_idle_0"
+    ]
+   ]
+  },
+  {
+   "id": "sven_intro",
+   "npc": "sven",
+   "when": [],
+   "once": true,
+   "set": [
+    "met_sven"
+   ],
+   "give": null,
+   "lines": [
+    [
+     "sven",
+     "Hej. You are cold? No. This is not cold. In Swedeland, this is the beach.",
+     "sven_intro_0"
+    ],
+    [
+     "sven",
+     "I am Sven. A swede. Some people say rutabaga. Those people, I do not invite to dinner.",
+     "sven_intro_1"
+    ],
+    [
+     "sven",
+     "The Big Zap made my goats run up the mountain. Three goats. Very stubborn. Like me. Push them home and I will give you my jar.",
+     "sven_intro_2"
+    ],
+    [
+     "sven",
+     "It is a jar with a tornado in it. Do not ask how. I caught it with my hands. It was a long winter.",
+     "sven_intro_3"
+    ]
+   ]
+  },
+  {
+   "id": "sven_goats",
+   "npc": "sven",
+   "when": [
+    "flag:goat3",
+    "!has:TornadoJar"
+   ],
+   "once": true,
+   "set": [],
+   "give": "TornadoJar",
+   "lines": [
+    [
+     "sven",
+     "All three goats. You are a good herder. The goats say thank you. They do not. Goats say nothing. But I can tell.",
+     "sven_goats_0"
+    ],
+    [
+     "sven",
+     "Take the jar. Uncork it in a field. Stand back. Do not uncork it indoors.",
+     "sven_goats_1"
+    ]
+   ]
+  },
+  {
+   "id": "sven_idle",
+   "npc": "sven",
+   "when": [],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "sven",
+     "The snow is quiet today. Quiet is good. Quiet is a kind of music. The goats disagree.",
+     "sven_idle_0"
+    ]
+   ]
+  },
+  {
+   "id": "dusty_intro",
+   "npc": "dusty",
+   "when": [],
+   "once": true,
+   "set": [
+    "met_dusty"
+   ],
+   "give": "Lasso",
+   "lines": [
+    [
+     "dusty",
+     "Hee hee! Gold! Gold in them thar hills! Red gold! Juicy gold! Gold you can pickle!",
+     "dusty_intro_0"
+    ],
+    [
+     "dusty",
+     "Dusty Rhubarb, prospector. Forty years I been diggin' this canyon. Found nothin'. Then the Big Zap, and now? Beets! Everywhere!",
+     "dusty_intro_1"
+    ],
+    [
+     "dusty",
+     "They ain't gold. I know they ain't gold. But they sell like gold, and that's the same thing, ain't it?",
+     "dusty_intro_2"
+    ],
+    [
+     "dusty",
+     "Here, take my lasso. Rope a row of 'em and yank! Works on Mandrakes too, if they ain't lookin'.",
+     "dusty_intro_3"
+    ],
+    [
+     "dusty",
+     "Now, there's a GIANT one up on the big mesa. Size of a wagon. You pull that up for me, I'll die happy. Not today. Eventually.",
+     "dusty_intro_4"
+    ]
+   ]
+  },
+  {
+   "id": "dusty_giant",
+   "npc": "dusty",
+   "when": [
+    "flag:giant",
+    "!flag:dusty_giant"
+   ],
+   "once": true,
+   "set": [
+    "dusty_giant"
+   ],
+   "give": "coins:40000",
+   "lines": [
+    [
+     "dusty",
+     "Is that... is that IT? The big 'un? Lemme see... it's a beet. It's a very big beet.",
+     "dusty_giant_0"
+    ],
+    [
+     "dusty",
+     "Forty years. Forty years for a beet. ...Best forty years of my life! Hee hee! Take this, partner!",
+     "dusty_giant_1"
+    ]
+   ]
+  },
+  {
+   "id": "dusty_idle",
+   "npc": "dusty",
+   "when": [],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "dusty",
+     "Watch them geysers, partner. They'll launch ya clean into next Tuesday. Then you gotta walk back.",
+     "dusty_idle_0"
+    ]
+   ]
+  },
+  {
+   "id": "dj_idle",
+   "npc": "dj",
+   "when": [],
+   "once": false,
+   "set": [],
+   "give": null,
+   "lines": [
+    [
+     "dj",
+     "This one goes out to the beet in boots. Make some noooise!",
+     "dj_idle_0"
+    ]
+   ]
+  }
+ ],
+ "radio": [
+  {
+   "on": "first_sale",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "COINS DETECTED. YOU ARE NOW THE RICHEST BEET IN THE ALLOTMENTS. YOU ARE ALSO THE ONLY BEET IN THE ALLOTMENTS.",
+     "radio_first_sale_0"
+    ],
+    [
+     "bolt",
+     "PRESS TAB TO SPEND THEM. SPENDING IS LIKE SAVING, BUT FASTER.",
+     "radio_first_sale_1"
+    ]
+   ]
+  },
+  {
+   "on": "first_upgrade",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "UPGRADE INSTALLED. YOUR HANDS ARE NOW TWELVE PERCENT MORE HANDS.",
+     "radio_first_upgrade_0"
+    ]
+   ]
+  },
+  {
+   "on": "bag_full",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "YOUR BAG IS FULL. THIS IS A GOOD PROBLEM. TAKE IT TO A CHUTE.",
+     "radio_bag_full_0"
+    ]
+   ]
+  },
+  {
+   "on": "allotments_done",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "THE ALLOTMENTS ARE CLEAR. THE GARDEN KEY IS GLOWING. I AM ALSO GLOWING, BUT THAT IS A FAULT.",
+     "radio_allotments_done_0"
+    ]
+   ]
+  },
+  {
+   "on": "zone1",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "THIS IS THE SUGARBEET PRAIRIE. IT IS VERY FLAT. I LIKE FLAT. MY WHEELS LIKE FLAT.",
+     "radio_zone1_0"
+    ],
+    [
+     "bolt",
+     "THERE ARE BROKEN ROBOTS HERE. FIX THEM. THEY ARE MY COUSINS. SOME OF THEM OWE ME MONEY.",
+     "radio_zone1_1"
+    ]
+   ]
+  },
+  {
+   "on": "zone2",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "WOBBLY ORCHARD. THE TREES ARE CROOKED BECAUSE THE BEES ARE HEAVY. THAT IS A JOKE. I HAVE BEEN PRACTISING.",
+     "radio_zone2_0"
+    ]
+   ]
+  },
+  {
+   "on": "zone3",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "SOGGY BOTTOM BOG. PLEASE DO NOT GET MY CHASSIS WET. YOU DO NOT HAVE A CHASSIS. CARRY ON.",
+     "radio_zone3_0"
+    ],
+    [
+     "bolt",
+     "MOTHER MANDRAKE LIVES UNDER THE BIG WILLOW. SHE IS VERY OLD. AND VERY LOUD.",
+     "radio_zone3_1"
+    ]
+   ]
+  },
+  {
+   "on": "zone4",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "TURBINE RIDGE. TWELVE TURBINES, ZERO WIRES. TRIX SAYS IT IS \"A WORK IN PROGRESS\". IT HAS BEEN IN PROGRESS SINCE BEFORE I WAS BOLTED.",
+     "radio_zone4_0"
+    ]
+   ]
+  },
+  {
+   "on": "zone5",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "BRINE BEACH. SAND IN ALL DIRECTIONS. ALSO PICKLES. I DO NOT KNOW WHY THERE ARE PICKLES.",
+     "radio_zone5_0"
+    ],
+    [
+     "captain",
+     "BECAUSE OF ME, THAT'S WHY! HAR!",
+     "radio_zone5_1"
+    ]
+   ]
+  },
+  {
+   "on": "zone6",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "FROSTBEET PEAKS. THE BEETS HERE ARE COLD AND CRUNCHY. LIKE ME, IN WINTER.",
+     "radio_zone6_0"
+    ]
+   ]
+  },
+  {
+   "on": "zone7",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "BORSCHT CANYON. IT IS VERY RED. IT IS VERY HOT. IT SMELLS LIKE SOUP.",
+     "radio_zone7_0"
+    ]
+   ]
+  },
+  {
+   "on": "zone8",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "THE UNDERROOT. RADIO SIGNAL IS WEAK. IF I STOP TALKING IT IS NOT BECAUSE I AM SULKING.",
+     "radio_zone8_0"
+    ],
+    [
+     "bolt",
+     "I AM A LITTLE BIT SULKING.",
+     "radio_zone8_1"
+    ]
+   ]
+  },
+  {
+   "on": "zone9",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "VOLT ISLAND. THE BEETALOO. I HAVE NEVER BEEN THIS CLOSE. MY ANTENNA IS STANDING UP. IT IS ALWAYS STANDING UP. BUT MORE.",
+     "radio_zone9_0"
+    ]
+   ]
+  },
+  {
+   "on": "zone10",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "A SECRET COVE. NOBODY TOLD ME. I AM HURT. I AM ALSO TAKING NOTES.",
+     "radio_zone10_0"
+    ]
+   ]
+  },
+  {
+   "on": "zone11",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "YOU ARE AT THE TOP OF THE ISLAND. THE VIEW IS EXCELLENT. I CAN SEE MY DOCK FROM HERE. IT LOOKS LIKE A DOCK.",
+     "radio_zone11_0"
+    ]
+   ]
+  },
+  {
+   "on": "gate_open",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "GATE OPEN. NEW BEETS DETECTED. MANY NEW BEETS. MY COUNTER HAS RUN OUT OF ZEROS.",
+     "radio_gate_open_0"
+    ]
+   ]
+  },
+  {
+   "on": "robot_fixed",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "YOU FIXED A ROBOT. IT SAYS THANK YOU IN BINARY. IT IS VERY LONG. I WILL SUMMARISE: THANK YOU.",
+     "radio_robot_fixed_0"
+    ]
+   ]
+  },
+  {
+   "on": "robot_angry",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "THAT ROBOT IS ANGRY. YOU STOOD ON ITS FIELD. ROBOTS ARE VERY PROTECTIVE OF THEIR FIELDS. AND THEIR FEELINGS.",
+     "radio_robot_angry_0"
+    ]
+   ]
+  },
+  {
+   "on": "crate",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "A CRATE. PICK IT UP AND THROW IT IN A CHUTE. OR THROW IT AT A TARGET. OR AT THE MAYOR. I DID NOT SAY THAT.",
+     "radio_crate_0"
+    ]
+   ]
+  },
+  {
+   "on": "boom",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "BOOM BEET. PULL THE FUSE OR RUN. I RECOMMEND THE OPPOSITE OF WHAT YOU ARE DOING.",
+     "radio_boom_0"
+    ]
+   ]
+  },
+  {
+   "on": "mandrake_spawn",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "SOMETHING SCREAMED IN THAT FIELD. IT IS A MANDRAKE. CHASE IT UNTIL IT IS TIRED, THEN GRAB IT.",
+     "radio_mandrake_spawn_0"
+    ]
+   ]
+  },
+  {
+   "on": "mandrake_caught",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "YOU CAUGHT A MANDRAKE. IT IS SCREAMING. THIS IS NORMAL. TAKE IT TO THE THUNDER STONE FOR ITS LAND. THE STONE WILL KNOW. STONES KNOW THINGS.",
+     "radio_mandrake_caught_0"
+    ]
+   ]
+  },
+  {
+   "on": "stone1",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "THE FIRST THUNDER STONE IS AWAKE. I HAVE NEVER SEEN A STONE WAKE UP BEFORE. IT SEEMED GRUMPY.",
+     "radio_stone1_0"
+    ],
+    [
+     "bolt",
+     "COME TO THE DOCK. I HAVE A PRESENT FOR YOU.",
+     "radio_stone1_1"
+    ]
+   ]
+  },
+  {
+   "on": "stone2",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "TWO STONES AWAKE. EACH ONE FACES A DIFFERENT LAND. I HAVE CHECKED. I HAVE A MAP. THE MAP ALSO HAS A MAP.",
+     "radio_stone2_0"
+    ]
+   ]
+  },
+  {
+   "on": "stone4",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "FOUR STONES AWAKE. HALFWAY. THE SKY OVER THE SQUARE KEEPS RUMBLING. THE MAYOR KEEPS HIDING UNDER A BENCH.",
+     "radio_stone4_0"
+    ]
+   ]
+  },
+  {
+   "on": "stone7",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "SEVEN STONES. ONE MORE. EVERY HAIR ON MY BODY IS STANDING UP. I DO NOT HAVE HAIR. IT IS VERY STRANGE.",
+     "radio_stone7_0"
+    ]
+   ]
+  },
+  {
+   "on": "bridge",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "trix",
+     "IT'S UP! THE STORM BRIDGE IS UP! Volt Island, here we come! Well. Here YOU come. I'll meet you there. I know a shortcut. It's a boat.",
+     "radio_bridge_0"
+    ]
+   ]
+  },
+  {
+   "on": "pylon1",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "trix",
+     "One pylon down! Three to go! Can you hear that hum? That's the sound of history! Or a fridge.",
+     "radio_pylon1_0"
+    ]
+   ]
+  },
+  {
+   "on": "pylon3",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "trix",
+     "Three! One more! I've already started the countdown! It's at a thousand! Sorry. Nine hundred and ninety-nine.",
+     "radio_pylon3_0"
+    ]
+   ]
+  },
+  {
+   "on": "pylon4",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "trix",
+     "All four! Now clear the island's fields and meet me at the big lever!",
+     "radio_pylon4_0"
+    ]
+   ]
+  },
+  {
+   "on": "night",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "THE SUN HAS GONE DOWN. THE BEETS GLOW A LITTLE AT NIGHT. THAT IS THE ELECTRICITY. PLEASE DO NOT EAT THEM RAW.",
+     "radio_night_0"
+    ]
+   ]
+  },
+  {
+   "on": "storm",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "A STORM IS COMING. LIGHTNING SHAKES BEETS LOOSE. STAY AWAY FROM TALL THINGS. YOU ARE NOT TALL. YOU ARE FINE.",
+     "radio_storm_0"
+    ]
+   ]
+  },
+  {
+   "on": "golden",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "GOLDEN BEET. WORTH ONE HUNDRED NORMAL BEETS. DO NOT TELL DUSTY. HE WILL CRY.",
+     "radio_golden_0"
+    ]
+   ]
+  },
+  {
+   "on": "juicebox",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "JUICE BOX. IT HAS A STRAW. THE STRAW IS THE IMPORTANT PART. DRINK IT.",
+     "radio_juicebox_0"
+    ]
+   ]
+  },
+  {
+   "on": "bobble1",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "A BOBBLEHEAD. THE MAYOR WILL WANT IT. IT IS NODDING. I THINK IT AGREES WITH ME.",
+     "radio_bobble1_0"
+    ]
+   ]
+  },
+  {
+   "on": "postcard1",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "A POSTCARD. WRITTEN DURING THE BIG ZAP. CHECK YOUR SCRAPBOOK. SOME OF THEM ARE CLUES. SOME ARE JUST RUDE.",
+     "radio_postcard1_0"
+    ]
+   ]
+  },
+  {
+   "on": "tape1",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "A CASSETTE TAPE. ANCIENT TECHNOLOGY. LIKE ME. TAKE IT TO THE JUKEBOX IN THE SHED.",
+     "radio_tape1_0"
+    ]
+   ]
+  },
+  {
+   "on": "seed1",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "A GOLDEN SEED. PLANT IT IN THE ALLOTMENTS. TILLY KNOWS ABOUT SEEDS. TILLY KNOWS ABOUT EVERYTHING. TILLY FRIGHTENS ME.",
+     "radio_seed1_0"
+    ]
+   ]
+  },
+  {
+   "on": "voltcell1",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "A VOLT CELL. THE PROFESSOR COLLECTS THESE. HE ALSO COLLECTS CATS. ONE OF THEM IS A COIL.",
+     "radio_voltcell1_0"
+    ]
+   ]
+  },
+  {
+   "on": "lift_fixed",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "THE MINE LIFT IS FIXED. IT GOES DOWN TO THE UNDERROOT. DOWN IS THE ONLY DIRECTION IT KNOWS. THEN UP. TWO DIRECTIONS.",
+     "radio_lift_fixed_0"
+    ]
+   ]
+  },
+  {
+   "on": "tractor",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "YOU BOUGHT A TRACTOR. IT GOES VROOM. I HAVE ALWAYS WANTED TO GO VROOM.",
+     "radio_tractor_0"
+    ]
+   ]
+  },
+  {
+   "on": "new_tool",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "NEW TOOL. PRESS THE NUMBER KEYS OR SCROLL TO SWAP. EACH TOOL IS GOOD AT SOMETHING. LIKE ROBOTS. LIKE ME. I AM GOOD AT TALKING.",
+     "radio_new_tool_0"
+    ]
+   ]
+  },
+  {
+   "on": "coins_1k",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "ONE THOUSAND COINS. YOU ARE OFFICIALLY A BUSINESS. I HAVE REGISTERED YOU. YOUR NAME IS \"BEET IN BOOTS LIMITED\".",
+     "radio_coins_1k_0"
+    ]
+   ]
+  },
+  {
+   "on": "coins_100k",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "ONE HUNDRED THOUSAND COINS. THE MAYOR HAS ASKED IF YOU WOULD LIKE TO \"INVEST IN A STATUE\". I SAID NO ON YOUR BEHALF.",
+     "radio_coins_100k_0"
+    ]
+   ]
+  },
+  {
+   "on": "coins_1m",
+   "when": [],
+   "repeat": false,
+   "lines": [
+    [
+     "bolt",
+     "ONE MILLION COINS. MY DISPLAY CANNOT SHOW THIS MANY DIGITS. IT IS SHOWING A SMILEY FACE INSTEAD.",
+     "radio_coins_1m_0"
+    ]
+   ]
+  },
+  {
+   "on": "idle",
+   "when": [],
+   "repeat": true,
+   "lines": [
+    [
+     "bolt",
+     "ARE YOU STILL THERE? I AM STILL HERE. I AM ALWAYS HERE. THAT IS NOT A THREAT. IT IS A FEATURE.",
+     "radio_idle_0"
+    ]
+   ]
+  },
+  {
+   "on": "field_done",
+   "when": [],
+   "repeat": true,
+   "lines": [
+    [
+     "bolt",
+     "FIELD CLEARED. EXCELLENT PULLING.",
+     "radio_field_done_0"
+    ]
+   ]
+  },
+  {
+   "on": "field_done",
+   "when": [],
+   "repeat": true,
+   "lines": [
+    [
+     "bolt",
+     "ANOTHER FIELD. THE SOIL IS GRATEFUL. THE SOIL IS ALWAYS GRATEFUL. IT IS SOIL.",
+     "radio_field_done_1"
+    ]
+   ]
+  },
+  {
+   "on": "field_done",
+   "when": [],
+   "repeat": true,
+   "lines": [
+    [
+     "bolt",
+     "CLEARED. I HAVE ADDED A TALLY MARK TO MY CHASSIS. I AM RUNNING OUT OF CHASSIS.",
+     "radio_field_done_2"
+    ]
+   ]
+  },
+  {
+   "on": "field_done",
+   "when": [],
+   "repeat": true,
+   "lines": [
+    [
+     "bolt",
+     "FIELD DONE. IF BEETS COULD CLAP THEY WOULD CLAP. THEY CANNOT. THEY ARE BEETS.",
+     "radio_field_done_3"
+    ]
+   ]
+  }
+ ],
+ "cutscenes": {
+  "arrival": [
+   [
+    "bolt",
+    "ATTENTION. THE BEET EXPRESS IS NOW ARRIVING AT: THE ALLOTMENTS.",
+    "cut_arrival_0"
+   ],
+   [
+    "bolt",
+    "THE BEET EXPRESS IS NOW ARRIVING... FASTER THAN EXPECTED.",
+    "cut_arrival_1"
+   ],
+   [
+    "bolt",
+    "THE BEET EXPRESS HAS ARRIVED.",
+    "cut_arrival_2"
+   ],
+   [
+    "bolt",
+    "HELLO AGAIN, BEET IN BOOTS. IT IS ME. BOLT. I PULLED YOU UP. YOU ARE WELCOME.",
+    "cut_arrival_3"
+   ],
+   [
+    "bolt",
+    "THERE IS A SMALL PROBLEM ON THE MAINLAND. THERE ARE TWO HUNDRED AND FIFTY-SIX THOUSAND SMALL PROBLEMS.",
+    "cut_arrival_4"
+   ],
+   [
+    "bolt",
+    "THEY ARE BEETS. START WITH THESE ONES.",
+    "cut_arrival_5"
+   ]
+  ],
+  "town_reveal": [
+   [
+    "bolt",
+    "THAT IS BEETSBURG. IT IS USUALLY BRIGHTER.",
+    "cut_town_reveal_0"
+   ],
+   [
+    "bolt",
+    "AND THAT, ON THE HORIZON, IS THE BEETALOO. IT IS USUALLY ON.",
+    "cut_town_reveal_1"
+   ]
+  ],
+  "stone_wake": [
+   [
+    "mother",
+    "...one more voice... joins the choir...",
+    "cut_stone_wake_0"
+   ]
+  ],
+  "storm_bridge": [
+   [
+    "trix",
+    "Here it comes... here it comes...",
+    "cut_storm_bridge_0"
+   ],
+   [
+    "mayor",
+    "Is it supposed to be this loud?!",
+    "cut_storm_bridge_1"
+   ],
+   [
+    "trix",
+    "YES!",
+    "cut_storm_bridge_2"
+   ],
+   [
+    "bolt",
+    "LIGHTNING DETECTED. EIGHT TIMES. SIMULTANEOUSLY. I AM RECORDING THIS FOR MY SCRAPBOOK.",
+    "cut_storm_bridge_3"
+   ],
+   [
+    "trix",
+    "THE STORM BRIDGE! It's real! It's really real! Grandpa, you were right! Sort of! You said it was made of cheese!",
+    "cut_storm_bridge_4"
+   ]
+  ],
+  "ending": [
+   [
+    "trix",
+    "Three... two... one...",
+    "cut_ending_0"
+   ],
+   [
+    "bolt",
+    "POWER LEVEL: ONE HUNDRED PERCENT. ONE HUNDRED AND TEN PERCENT. ONE HUNDRED AND... PLEASE STAND BACK.",
+    "cut_ending_1"
+   ],
+   [
+    "mayor",
+    "Ladies and gentlemen and vegetables of Beetsburg! I give you... the Beetaloo!",
+    "cut_ending_2"
+   ],
+   [
+    "dj",
+    "Beetsburg! Are you ready? I said, are you READY? This is... the Electric Beetaloo!",
+    "cut_ending_3"
+   ],
+   [
+    "mother",
+    "AAAAAAAAAAAH! ...that was a happy one.",
+    "cut_ending_4"
+   ],
+   [
+    "captain",
+    "I haven't danced since the Pickle Riots of '88! Har!",
+    "cut_ending_5"
+   ],
+   [
+    "sven",
+    "This is very loud. I am enjoying it quietly.",
+    "cut_ending_6"
+   ],
+   [
+    "dusty",
+    "Hee hee! Look at me go! I got the moves! I got the GOLD moves!",
+    "cut_ending_7"
+   ],
+   [
+    "tilly",
+    "Sixty-one years. Never seen anything like it. Still not giving you a discount.",
+    "cut_ending_8"
+   ],
+   [
+    "prof",
+    "Fascinating! The beat is exactly one hundred and twenty-eight beets per minute!",
+    "cut_ending_9"
+   ],
+   [
+    "bolt",
+    "BEET IN BOOTS. YOU DID IT. I AM PROUD OF YOU. I HAVE NEVER SAID THAT BEFORE. I WILL SAY IT AGAIN. I AM PROUD OF YOU.",
+    "cut_ending_10"
+   ]
+  ],
+  "post_credits": [
+   [
+    "bolt",
+    "FINAL COUNT: TWO HUNDRED AND FIFTY-SIX THOUSAND BEETS. ALL SOLD.",
+    "cut_post_credits_0"
+   ],
+   [
+    "bolt",
+    "...",
+    "cut_post_credits_1"
+   ],
+   [
+    "bolt",
+    "TWO HUNDRED AND FIFTY-SIX THOUSAND AND ONE.",
+    "cut_post_credits_2"
+   ],
+   [
+    "mother",
+    "...there are always more...",
+    "cut_post_credits_3"
+   ]
+  ]
+ },
+ "gates": {
+  "0": [
+   [
+    "bolt",
+    "THE GARDEN GATE IS OPEN. BEETSBURG IS THROUGH HERE. MIND THE COBBLES. THEY ARE VERY OLD AND VERY ROUND.",
+    "gate_0_0"
+   ]
+  ],
+  "1": [
+   [
+    "tilly",
+    "That's my key. Mind the gate on the way through, it sticks. Like the Mayor.",
+    "gate_1_0"
+   ]
+  ],
+  "2": [
+   [
+    "bolt",
+    "ORCHARD GATE OPEN. THE BEES HAVE BEEN INFORMED. THE BEES DO NOT CARE.",
+    "gate_2_0"
+   ]
+  ],
+  "3": [
+   [
+    "bolt",
+    "BOG GATE OPEN. IT SMELLS. I CANNOT SMELL. BUT I CAN TELL.",
+    "gate_3_0"
+   ]
+  ],
+  "4": [
+   [
+    "trix",
+    "The Ridge! Turbines! Wind! Science! Okay I need to calm down. I'm calm. I'm CALM.",
+    "gate_4_0"
+   ]
+  ],
+  "5": [
+   [
+    "captain",
+    "Ahoy! The beach is open! Wipe yer feet! Actually don't, it's a beach.",
+    "gate_5_0"
+   ]
+  ],
+  "6": [
+   [
+    "sven",
+    "You have opened the pass. Bring a jumper. You do not have arms. Bring a jumper anyway.",
+    "gate_6_0"
+   ]
+  ],
+  "7": [
+   [
+    "dusty",
+    "Hee hee! Come on in, partner! The canyon don't bite! The cacti do, mind.",
+    "gate_7_0"
+   ]
+  ]
+ },
+ "barks": {
+  "bolt": [
+   [
+    "bolt",
+    "MY BATTERY IS AT NINETY-NINE PERCENT. I AM WORRIED ABOUT THE OTHER ONE PERCENT.",
+    "bark_bolt_0"
+   ],
+   [
+    "bolt",
+    "I HAVE BEEN COUNTING THE COBBLES. THERE ARE FOUR THOUSAND AND TWELVE. ONE IS LOOSE. I WILL NOT SAY WHICH.",
+    "bark_bolt_1"
+   ],
+   [
+    "bolt",
+    "THE MAYOR ASKED ME TO CALL HIM \"YOUR WORSHIP\". I CALL HIM \"MAYOR\". HE CALLS ME \"THE TOASTER\". IT IS A STALEMATE.",
+    "bark_bolt_2"
+   ],
+   [
+    "bolt",
+    "DID YOU KNOW BEETS ARE EIGHTY-SEVEN PERCENT WATER? YOU ARE EIGHTY-SEVEN PERCENT WATER. AND THIRTEEN PERCENT BOOTS.",
+    "bark_bolt_3"
+   ],
+   [
+    "bolt",
+    "I ONCE PULLED UP A BEET THAT WAS WEARING BOOTS. IT WAS YOU. I THINK ABOUT IT A LOT.",
+    "bark_bolt_4"
+   ]
+  ],
+  "mayor": [
+   [
+    "mayor",
+    "Have you met my moustache? It's new. Grew it for the re-election. There's no election. Just in case.",
+    "bark_mayor_0"
+   ],
+   [
+    "mayor",
+    "The council meets at noon. And at one. And whenever I fancy a biscuit.",
+    "bark_mayor_1"
+   ],
+   [
+    "mayor",
+    "I've written a speech for when the lights come back on. It's forty pages. The first ten are about me.",
+    "bark_mayor_2"
+   ],
+   [
+    "mayor",
+    "If anyone asks, I was very brave during the Big Zap. Very brave. Under a table. Bravely.",
+    "bark_mayor_3"
+   ]
+  ],
+  "tilly": [
+   [
+    "tilly",
+    "The pitchfork's a classic. Never goes out of style. Unlike the Mayor's hat.",
+    "bark_tilly_0"
+   ],
+   [
+    "tilly",
+    "Sixty-one years and nobody's ever returned anything. That's because I don't do returns.",
+    "bark_tilly_1"
+   ],
+   [
+    "tilly",
+    "You've got good hands for a beet. Well. Leaves. Whatever those are.",
+    "bark_tilly_2"
+   ],
+   [
+    "tilly",
+    "The rake hit you, didn't it? It always does the first time. Builds character.",
+    "bark_tilly_3"
+   ]
+  ],
+  "trix": [
+   [
+    "trix",
+    "Fun fact: a lightning bolt is five times hotter than the sun! Not-fun fact: I've been hit by four.",
+    "bark_trix_0"
+   ],
+   [
+    "trix",
+    "I can wire a house in ten minutes. Rewire it in twenty. Unwire it in two. That last one's by accident.",
+    "bark_trix_1"
+   ],
+   [
+    "trix",
+    "One day I'm going to build a beet that glows in the dark. Oh wait. The Big Zap did that. Rude.",
+    "bark_trix_2"
+   ],
+   [
+    "trix",
+    "When the Beetaloo comes on, the whole island lights up in a wave! Like a stadium! Of beets!",
+    "bark_trix_3"
+   ]
+  ],
+  "prof": [
+   [
+    "prof",
+    "I once built a robot that could peel a potato in two seconds. It peeled the potato. Then the table.",
+    "bark_prof_0"
+   ],
+   [
+    "prof",
+    "The Beet Rail runs on beet juice! Well, it would, if anyone would stop drinking the fuel.",
+    "bark_prof_1"
+   ],
+   [
+    "prof",
+    "Volt Cells, Volt Cells! Do bring me more. I promise to only use them for science. And crumpets.",
+    "bark_prof_2"
+   ],
+   [
+    "prof",
+    "My cat is a coil. My coil is a cat. I have stopped trying to tell them apart.",
+    "bark_prof_3"
+   ]
+  ],
+  "mother": [
+   [
+    "mother",
+    "...the soil remembers everything... especially where you dropped your crisps...",
+    "bark_mother_0"
+   ],
+   [
+    "mother",
+    "...I was pulled once... long ago... I screamed for nine days... it was very cathartic...",
+    "bark_mother_1"
+   ],
+   [
+    "mother",
+    "...the willow and I have been friends for three hundred years... she never talks back... perfect...",
+    "bark_mother_2"
+   ],
+   [
+    "mother",
+    "...AAAAAH!... no, it's fine, I saw a frog.",
+    "bark_mother_3"
+   ]
+  ],
+  "captain": [
+   [
+    "captain",
+    "A pirate's life for me! Mostly sitting. On a beach. With pickles.",
+    "bark_captain_0"
+   ],
+   [
+    "captain",
+    "Me parrot flew off in the Big Zap. Well. It was a seagull. Well. It was a bag on a stick. I miss it.",
+    "bark_captain_1"
+   ],
+   [
+    "captain",
+    "Never trust a turnip with an eyepatch! Unless it's me cousin Terry. Never trust him either.",
+    "bark_captain_2"
+   ],
+   [
+    "captain",
+    "The sea is calling me! It's saying... \"please get your ship off the docks.\"",
+    "bark_captain_3"
+   ]
+  ],
+  "sven": [
+   [
+    "sven",
+    "In Swedeland we have a saying: a cold beet is a happy beet. It does not rhyme in Swedish either.",
+    "bark_sven_0"
+   ],
+   [
+    "sven",
+    "The goats send their regards. They sent them by headbutt.",
+    "bark_sven_1"
+   ],
+   [
+    "sven",
+    "I climbed this mountain eleven times. Twelve, if you count the time I fell down it.",
+    "bark_sven_2"
+   ],
+   [
+    "sven",
+    "The northern lights are lovely here at night. Also the southern lights. Also the Beetaloo, soon.",
+    "bark_sven_3"
+   ]
+  ],
+  "dusty": [
+   [
+    "dusty",
+    "Forty years in this canyon. Forty years! Feels like forty-one. Might be forty-one.",
+    "bark_dusty_0"
+   ],
+   [
+    "dusty",
+    "Don't eat the purple cactus. Or the green one. Just don't eat the cacti, partner.",
+    "bark_dusty_1"
+   ],
+   [
+    "dusty",
+    "Them geysers go off every couple minutes. Like clockwork. Like hot, wet, angry clockwork.",
+    "bark_dusty_2"
+   ],
+   [
+    "dusty",
+    "I once found a gold nugget. Turned out to be a beet. Sold it anyway. Hee hee!",
+    "bark_dusty_3"
+   ]
+  ],
+  "dj": [
+   [
+    "dj",
+    "Keep it locked to Radio Beetaloo! All beets, all night!",
+    "bark_dj_0"
+   ],
+   [
+    "dj",
+    "Put your leaves in the air!",
+    "bark_dj_1"
+   ]
+  ]
+ },
+ "bobbleheads": [
+  "Bolt",
+  "Trix",
+  "Mayor",
+  "Tilly",
+  "Professor",
+  "Mother Mandrake",
+  "Captain",
+  "Sven",
+  "Dusty",
+  "DJ Shallot",
+  "Plucker",
+  "Collector",
+  "Hauler",
+  "Drone",
+  "Mandrake",
+  "Boom Beet",
+  "Scarecrow",
+  "Goat",
+  "Bee",
+  "Snowbeet",
+  "Chef",
+  "Cactus",
+  "Pirate",
+  "Viking",
+  "Ninja",
+  "Wizard",
+  "Astronaut",
+  "King",
+  "Beet in Boots",
+  "Golden Beet"
+ ],
+ "postcards": [
+  {
+   "title": "Greetings from Beetsburg!",
+   "text": "Weather here is lovely. Apart from the lightning. And the beets. Wish you were here. - Aunt Chard"
+  },
+  {
+   "title": "Dear Mum",
+   "text": "The Beetaloo went BANG and now my garden has 400 beets in it. I only planted one. Is that normal. - Kevin"
+  },
+  {
+   "title": "To the Council",
+   "text": "I wish to complain about the lightning. Yours, the Mayor. P.S. I am the council. P.P.S. Noted."
+  },
+  {
+   "title": "Wish you were here",
+   "text": "Bog is lovely this time of year. Smells of eggs. Mother Mandrake screamed at me. 10/10. - Gourd"
+  },
+  {
+   "title": "Sorry about the fence",
+   "text": "The goats did it. Then the lightning did it again. Then the goats. - Sven"
+  },
+  {
+   "title": "Lost: one ship",
+   "text": "Last seen: the sea. Now seen: the docks. Answers to \"Pickle Queen\". - Capt. R."
+  },
+  {
+   "title": "Postcard from the Orchard",
+   "text": "The bees have unionised. They want better flowers. I've offered them beets. Talks are ongoing."
+  },
+  {
+   "title": "Do not open",
+   "text": "Contains: a postcard. - The Post Office"
+  },
+  {
+   "title": "Greetings from the Ridge",
+   "text": "Turbine number 7 is spinning backwards. Trix says this is \"technically fine\". - Prof. K"
+  },
+  {
+   "title": "Dear Diary",
+   "text": "Today I found a beet shaped like the Mayor. I sold it. Felt good. - Dusty"
+  },
+  {
+   "title": "Holiday Snaps",
+   "text": "Took a photo of the Beetaloo for you. Then it exploded. Photo attached. (It is just a cloud.)"
+  },
+  {
+   "title": "Peaks report",
+   "text": "Snowed. Snowed again. A beet froze into a perfect cube. Sold it as modern art. - Sven"
+  },
+  {
+   "title": "Notice",
+   "text": "The Beet Rail will resume service when the beets are off the tracks. The beets are not off the tracks."
+  },
+  {
+   "title": "Hi from the Underroot",
+   "text": "It is dark down here. Very dark. I am writing this by the glow of a mushroom. He says hi."
+  },
+  {
+   "title": "Ahoy",
+   "text": "Buried my best treasure. Forgot where. Drew a map. Forgot how to read. - Redbeard"
+  },
+  {
+   "title": "Canyon Weekly",
+   "text": "A geyser launched Old Pete into the clouds on Tuesday. He landed on Thursday. In good spirits."
+  },
+  {
+   "title": "Thank-you card",
+   "text": "Thank you for the lovely robot. It pulled up my whole lawn. I did not have beets in my lawn. - Gran"
+  },
+  {
+   "title": "Wanted",
+   "text": "A brave beet to turn the lights back on. Must have boots. - Trix (Beetsburg Electric, est. by me)"
+  },
+  {
+   "title": "From the Shed",
+   "text": "The jukebox has played the polka 4,112 times since the storm. Send help. Send tapes. - Tilly"
+  },
+  {
+   "title": "Moon report",
+   "text": "The moon looked very close last night. Bolt says it is \"just the moon\". Bolt has never seen the moon."
+  },
+  {
+   "title": "Seaside rock",
+   "text": "Bought a stick of rock from the Beach. It says BEETSBURG all the way through. Ate the B. Now it says EETSBURG."
+  },
+  {
+   "title": "Storm warning",
+   "text": "If the stones start glowing, stand well back. If they start singing, stand further back. - Mother M."
+  },
+  {
+   "title": "PS",
+   "text": "There is a cove behind the waterfall on the Beach. Nobody knows about it. Except you now. And whoever reads this."
+  },
+  {
+   "title": "The Beetaloo",
+   "text": "They say when it switches on, the whole island dances. They say that about a lot of things. This time it's true."
+  }
+ ],
+ "tapes": [
+  "Electric Beetaloo (Title Theme)",
+  "Beetsburg by Day",
+  "Beetsburg by Night",
+  "Sugarbeet Prairie",
+  "Wobbly Orchard",
+  "Soggy Bottom Bog",
+  "Turbine Ridge",
+  "Brine Beach",
+  "Frostbeet Peaks",
+  "Borscht Canyon",
+  "The Underroot",
+  "Volt Island",
+  "The Storm Bridge",
+  "Electric Beetaloo (Party Mix)"
+ ],
+ "tips": [
+  {
+   "id": "talk",
+   "title": "People",
+   "text": "Walk up to someone and press [E] to talk. Some of them have errands for you."
+  },
+  {
+   "id": "rail",
+   "title": "Beet Rail",
+   "text": "Every area you have walked to gets a station. Press [E] on a platform to ride the train to any of them."
+  },
+  {
+   "id": "night",
+   "title": "Night",
+   "text": "Beets glow faintly after dark. The robots keep working; the fountains do not."
+  },
+  {
+   "id": "storm",
+   "title": "Storms",
+   "text": "Lightning knocks beets loose and leaves crackling pickups that refill the Zap Hoe and the Thunder Rod."
+  },
+  {
+   "id": "juicebox",
+   "title": "Juice Boxes",
+   "text": "A floating power-up. Grab it for a short burst: giant, double bag, zap hands, overclock or coin rain."
+  },
+  {
+   "id": "bobble",
+   "title": "Bobbleheads",
+   "text": "The Mayor lost 30. Each one you find goes on his shelves at town hall."
+  },
+  {
+   "id": "postcard",
+   "title": "Postcards",
+   "text": "Read them in the Scrapbook from the pause menu. A few of them are clues."
+  },
+  {
+   "id": "tape",
+   "title": "Cassettes",
+   "text": "Each tape is a song. Play them on the jukebox in the Shed."
+  },
+  {
+   "id": "seed",
+   "title": "Golden seeds",
+   "text": "Plant them in the seed beds in the Allotments. Each grows a golden beet that pays every sunrise."
+  },
+  {
+   "id": "voltcell",
+   "title": "Volt Cells",
+   "text": "The Professor on Turbine Ridge turns them into robot parts."
+  },
+  {
+   "id": "buried",
+   "title": "Buried treasure",
+   "text": "A glinting X in the ground. Dig it up with the pitchfork, the scythe or the mole."
+  },
+  {
+   "id": "stone",
+   "title": "Thunder Stones",
+   "text": "Eight stones ring the town square, one for each land. Each wakes for a Mandrake from its own land."
+  },
+  {
+   "id": "pylon",
+   "title": "Volt Pylons",
+   "text": "Four pylons stand round the Beetaloo. Each one wants a Mandrake; the island wakes four as you clear it."
+  },
+  {
+   "id": "geyser",
+   "title": "Geysers",
+   "text": "Stand on one when it rumbles and it will launch you into the air."
+  },
+  {
+   "id": "tractor",
+   "title": "Tractor",
+   "text": "Press [E] to get in and out. It harvests a wide strip as you drive."
+  }
+ ],
+ "voice": "Resources/Voice/<key>; keys made by blender/voice.py, see its docstring"
+}

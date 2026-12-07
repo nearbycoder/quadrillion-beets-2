@@ -1,0 +1,88 @@
+# Stills of the twelve areas, Beetsburg and the story beats. Each "film" is a short take; encode.sh keeps one frame.
+new
+wait 1
+load @REPO@/game/Assets/Scripts/Dev/LateSaves/busy_late.json
+wait 3
+hud 0
+quality 3
+hour 10
+wait 2
+film a_town 1
+ sky morning
+ key 0 40 g14 -40 0 g3 5 52
+ key 1 39 g14 -39 0 g3 5 52
+end
+film a_allotments 1
+ key 0 -30 g14 -6 -78 g1 -36 52
+ key 1 -31 g14 -7 -78 g1 -36 52
+end
+film a_prairie 1
+ key 0 70 30 -60 150 g2 0 52
+ key 1 71 30 -59 150 g2 0 52
+end
+film a_orchard 1
+ key 0 20 g14 70 60 g3 120 52
+ key 1 21 g14 71 60 g3 120 52
+end
+film a_bog 1
+ key 0 -60 g12 40 -110 g1 90 52
+ key 1 -61 g12 41 -110 g1 90 52
+end
+film a_ridge 1
+ key 0 -40 g20 190 0 g6 250 50
+ key 1 -39 g20 191 0 g6 250 50
+end
+film a_beach 1
+ sky dusk
+ key 0 -30 g16 -90 10 g1 -150 52
+ key 1 -29 g16 -91 10 g1 -150 52
+end
+film a_peaks 1
+ key 0 -150 62 -70 -280 30 20 52
+ key 1 -151 62 -69 -280 30 20 52
+end
+film a_canyon 1
+ key 0 140 g30 -120 190 g2 -171 52
+ key 1 141 g30 -121 190 g2 -171 52
+end
+film a_underroot 1
+ key 0 -285 -36 -290 -330 -44 -330 58
+ key 1 -286 -36 -291 -330 -44 -330 58
+end
+film a_volt 1
+ key 0 240 g30 -20 372 g8 10 50
+ key 1 241 g30 -20 372 g8 10 50
+end
+film a_cove 1
+ key 0 -70 30 -228 -88 1.6 -207 50
+ key 1 -70 30 -227 -88 1.6 -207 50
+end
+film a_summit 1
+ key 0 -325 72 20 -292 52 27 55
+ key 1 -325 72 21 -292 52 27 55
+end
+hour 22
+wait 1
+film z_beetaloo 4
+ sky night
+ at 0 tr flicker 4
+ key 0 296 g6 -52 372 28 10 46
+ key 4 300 g7 -49 372 28 10 45
+end
+hour 17
+storm 1
+wait 2
+film z_stones 8
+ sky dusk
+ at 1.2 tr stones .32
+ at 5.6 tr wake
+ key 0 -34 g8 -14 0 g1.5 0 50
+ key 8 -36 g9 8 0 g1.5 0 50
+end
+film z_storm 8
+ at -.3 tr bridge 0
+ at .3 tr rise 7
+ at 0 tr sky 300 0 10 6 8
+ key 0 240 g26 -36 330 g8 10 48
+ key 8 252 g30 -24 340 g12 10 46
+end

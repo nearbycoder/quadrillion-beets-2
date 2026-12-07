@@ -1,0 +1,92 @@
+--- a/game/Assets/Scripts/Story/Voice.cs	2026-12-06 05:59:06
++++ b/game/Assets/Scripts/Story/Voice.cs	2026-12-06 05:59:06
+@@ -20,6 +20,8 @@
+         /// <summary>Loaded clips (null = no recording); openers are kept, the rest unloaded once said.</summary>
+         static readonly Dictionary<string, AudioClip> ready = new Dictionary<string, AudioClip>();
+         static readonly Dictionary<string, ResourceRequest> loading = new Dictionary<string, ResourceRequest>();
++        /// <summary>Lines on their way over the network (the web build: VoiceWeb).</summary>
++        static readonly Dictionary<string, VoiceWeb.Job> fetching = new Dictionary<string, VoiceWeb.Job>();
+         static readonly HashSet<string> keep = new HashSet<string>();
+         /// <summary>Each line's key -> the next line's key in the same conversation.</summary>
+         static readonly Dictionary<string, string> after = new Dictionary<string, string>();
+@@ -74,7 +76,7 @@
+         static void Want(string k, bool opener = false)
+         {
+             if (opener) keep.Add(k);
+-            if (ready.ContainsKey(k) || loading.ContainsKey(k)) return;
++            if (ready.ContainsKey(k) || loading.ContainsKey(k) || fetching.ContainsKey(k)) return;
+             loading[k] = null; // queued
+             todo.Enqueue(k);
+         }
+@@ -82,6 +84,22 @@
+         static AudioClip Take(string k)
+         {
+             if (ready.TryGetValue(k, out var c)) return c;
++            if (VoiceWeb.On)
++            {
++                // the web can't wait for a line: one still on its way is read out silently (it's kept for next time)
++                if (fetching.TryGetValue(k, out var op) && op.isDone)
++                {
++                    fetching.Remove(k);
++                    return ready[k] = VoiceWeb.Take(op, k);
++                }
++                if (!fetching.ContainsKey(k))
++                {
++                    loading.Remove(k);
++                    fetching[k] = VoiceWeb.Fetch(k);
++                }
++                FrameTrace.Note("voice late " + k);
++                return null;
++            }
+             if (loading.TryGetValue(k, out var rq) && rq != null)
+             {
+                 loading.Remove(k);
+@@ -130,6 +148,14 @@
+                 ready[k] = loading[k].asset as AudioClip;
+                 loading.Remove(k);
+             }
++            done.Clear();
++            foreach (var kv in fetching)
++                if (kv.Value.isDone) done.Add(kv.Key);
++            foreach (var k in done)
++            {
++                ready[k] = VoiceWeb.Take(fetching[k], k);
++                fetching.Remove(k);
++            }
+         }
+         /// <summary>Reading time for a line nobody has recorded yet.</summary>
+         public static float Estimate(string text) => Mathf.Clamp(.8f + (text?.Length ?? 0) * .058f, 1.4f, 9);
+@@ -146,7 +172,7 @@
+             if (clip && !keep.Contains(clip.name) && ready.TryGetValue(clip.name, out var c) && c == clip)
+             {
+                 ready.Remove(clip.name);
+-                Resources.UnloadAsset(clip);
++                if (VoiceWeb.On) VoiceWeb.Drop(clip); else Resources.UnloadAsset(clip);
+             }
+             clip = null;
+             Level = 0;
+@@ -158,14 +184,22 @@
+             int busy = 0;
+             foreach (var kv in loading)
+                 if (kv.Value != null && !kv.Value.isDone) busy++;
++            foreach (var kv in fetching)
++                if (!kv.Value.isDone) busy++;
+             while (busy < 4 && todo.Count > 0)
+             {
+                 var k = todo.Dequeue();
+                 if (!loading.ContainsKey(k)) continue;
+-                loading[k] = Resources.LoadAsync<AudioClip>("Voice/" + k);
++                if (VoiceWeb.On)
++                {
++                    loading.Remove(k);
++                    fetching[k] = VoiceWeb.Fetch(k);
++                }
++                else
++                    loading[k] = Resources.LoadAsync<AudioClip>("Voice/" + k);
+                 busy++;
+             }
+-            if (loading.Count > 0) Settle();
++            if (loading.Count > 0 || fetching.Count > 0) Settle();
+             var G = Game.I;
+             bool hold = G && G.Paused;
+             if (now)

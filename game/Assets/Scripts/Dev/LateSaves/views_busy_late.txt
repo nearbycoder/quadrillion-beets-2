@@ -1,0 +1,29 @@
+new
+wait 1
+load SAVES/busy_late.json
+wait 3
+spot 137 4 -5 26 10 60
+wait 4
+stats busy_late_allotments 4
+shot busy_late_allotments
+spot 380 5 35 30 12 60
+wait 4
+stats busy_late_volt 4
+shot busy_late_volt
+spot -208 5 40 30 14 60
+wait 4
+stats busy_late_peaks 4
+shot busy_late_peaks
+spot 191 2 -202 26 10 60
+wait 4
+stats busy_late_canyon 4
+shot busy_late_canyon
+spot -8 18 281 26 10 60
+wait 4
+stats busy_late_north 4
+shot busy_late_north
+spot 0.9 4.5 25 15 4 55 200
+wait 4
+stats busy_late_town 4
+shot busy_late_town
+robotsnear
