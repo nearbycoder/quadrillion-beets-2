@@ -639,7 +639,7 @@ namespace Beets.EditorTools
             }
             PlayerSettings.companyName = "Beet Farm";
             PlayerSettings.productName = "Quadrillion Beets 2";
-            PlayerSettings.bundleVersion = "1.1";
+            PlayerSettings.bundleVersion = "1.0";
             foreach (var t in new[] { NamedBuildTarget.Standalone, NamedBuildTarget.iOS, NamedBuildTarget.Android })
                 PlayerSettings.SetApplicationIdentifier(t, "com.beetfarm.quadrillionbeets2");
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation; // phones are held sideways
