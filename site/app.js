@@ -149,13 +149,8 @@ const os = /Android/i.test(u) ? 'android' : /iPhone|iPad|iPod/.test(u) || touchM
 const mine = document.querySelector(`[data-os="${os}"]`);
 if (mine) {
   mine.classList.add('mine');
-  if (os === 'android') {
-    $('get').href = '#droiddeck';
-    $('get').querySelector('span').textContent = 'Install on DroidDeck';
-  } else {
-    const a = mine.querySelector('a');
-    if (a) { $('get').href = a.href; $('get').querySelector('span').textContent = a.textContent; }
-  }
+  const a = mine.querySelector('a');
+  if (a) { $('get').href = a.href; $('get').querySelector('span').textContent = a.textContent; }
 }
 
 // ---- one-tap copy for DroidDeck's Add -> GitHub flow -----------------------------------------------------------------

@@ -84,9 +84,12 @@ namespace Beets
                 Pick(Device.Touch);
             else if (pad)
                 Pick(Device.Pad);
-            else if (K != null && K.anyKey.wasPressedThisFrame || click && Device != Device.Touch)
+            else if (K != null && K.anyKey.wasPressedThisFrame && !Back || click && Device != Device.Touch)
                 Pick(Device.Keys);
         }
+        /// <summary>Android's Back button or gesture arrives as Escape. It pauses and closes menus, but it is no sign of a
+        /// keyboard, so the touch buttons stay.</summary>
+        static bool Back => Application.platform == RuntimePlatform.Android && K.escapeKey.wasPressedThisFrame;
         static bool PadButton => G != null && (G.buttonSouth.isPressed || G.buttonWest.isPressed || G.buttonEast.isPressed ||
                                                G.buttonNorth.isPressed || G.startButton.isPressed || G.selectButton.isPressed ||
                                                G.rightTrigger.isPressed || G.leftTrigger.isPressed || G.leftShoulder.isPressed ||

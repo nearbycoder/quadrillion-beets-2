@@ -2,6 +2,7 @@ using System;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEngine;
+using UnityEngine.Rendering;
 #if UNITY_IOS
 using System.IO;
 using UnityEditor.Callbacks;
@@ -10,7 +11,7 @@ using UnityEditor.iOS.Xcode;
 
 namespace Beets.EditorTools
 {
-    /// <summary>What an iPhone and an iPad need to know about the game.</summary>
+    /// <summary>What an iPhone, an iPad and an Android phone or handheld need to know about the game.</summary>
     public static class Phone
     {
         public static void Settings()
@@ -22,13 +23,7 @@ namespace Beets.EditorTools
             PlayerSettings.iOS.hideHomeButton = false;
             PlayerSettings.iOS.deferSystemGesturesMode = UnityEngine.iOS.SystemGestureDeferMode.All; // thumbs are near the edges
             PlayerSettings.allowedAutorotateToPortrait = PlayerSettings.allowedAutorotateToPortraitUpsideDown = true;
-            int level = QualitySettings.GetQualityLevel();
-            for (int i = 0; i < QualitySettings.names.Length; i++)
-            {
-                QualitySettings.SetQualityLevel(i, false);
-                QualitySettings.antiAliasing = 4; // the same as the pipeline, or the first frame fails
-            }
-            QualitySettings.SetQualityLevel(level, false);
+            Msaa();
             var logo = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Resources/Icons/logo.png");
             PlayerSettings.iOS.SetiPhoneLaunchScreenType(iOSLaunchScreenType.ImageAndBackgroundRelative);
             PlayerSettings.iOS.SetiPadLaunchScreenType(iOSLaunchScreenType.ImageAndBackgroundRelative);
@@ -40,6 +35,35 @@ namespace Beets.EditorTools
                 if (so.FindProperty(n + "FillPct") is SerializedProperty f) f.floatValue = 44;
             }
             so.ApplyModifiedPropertiesWithoutUndo();
+        }
+        /// <summary>What an Android phone, tablet or handheld needs to know about the game. Played sideways, like an iPhone.</summary>
+        public static void Android()
+        {
+            PlayerSettings.enableFrameTimingStats = true; // Pace watches these
+            var v = new Version(PlayerSettings.bundleVersion); // 1.0.2 is 10002, so every release installs over the one before
+            PlayerSettings.Android.bundleVersionCode = v.Major * 10000 + v.Minor * 100 + Math.Max(0, v.Build);
+            PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
+            PlayerSettings.SetIl2CppCompilerConfiguration(NamedBuildTarget.Android, Il2CppCompilerConfiguration.Release);
+            PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64; // every 64-bit phone and handheld
+            PlayerSettings.SetUseDefaultGraphicsAPIs(BuildTarget.Android, false);
+            PlayerSettings.SetGraphicsAPIs(BuildTarget.Android, new[] { GraphicsDeviceType.Vulkan, GraphicsDeviceType.OpenGLES3 });
+            PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
+            PlayerSettings.allowedAutorotateToPortrait = PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
+            PlayerSettings.allowedAutorotateToLandscapeLeft = PlayerSettings.allowedAutorotateToLandscapeRight = true;
+            PlayerSettings.Android.startInFullscreen = true;
+            PlayerSettings.Android.renderOutsideSafeArea = true; // the touch buttons keep to Screen.safeArea (Deck.Safe)
+            PlayerSettings.Android.androidIsGame = true;
+            Msaa();
+        }
+        static void Msaa()
+        {
+            int level = QualitySettings.GetQualityLevel();
+            for (int i = 0; i < QualitySettings.names.Length; i++)
+            {
+                QualitySettings.SetQualityLevel(i, false);
+                QualitySettings.antiAliasing = 4; // the same as the pipeline, or the first frame fails
+            }
+            QualitySettings.SetQualityLevel(level, false);
         }
 #if UNITY_IOS
         [PostProcessBuild(50)]

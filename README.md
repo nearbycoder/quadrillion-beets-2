@@ -43,8 +43,8 @@ The game shows the right buttons for a keyboard, an Xbox controller or a touch s
 | Beet vision, once you own it | V | Y |
 | Pause, settings, scrapbook | Esc | Menu |
 
-On an iPhone or iPad you play with the touch buttons or a connected controller, sideways or upright, as in the first
-game.
+On a phone, a tablet or an Android handheld you play with the touch buttons or a connected controller, as in the first
+game. Phones play sideways, and an iPad upright too. On Android, Back pauses.
 
 ## Change the game
 
@@ -90,6 +90,11 @@ As in the first game: push a tag such as `v2.0` and GitHub builds Windows, Linux
 a draft release, with the Unity licence secrets `UNITY_LICENSE`, `UNITY_EMAIL` and `UNITY_PASSWORD`. `macos/release.sh`
 signs and notarizes the Mac version, **Beets > 3. Build > iPhone and iPad** writes the Xcode project, and
 `.github/workflows/xbox.yml` builds the Xbox app on Windows.
+
+**Beets > 3. Build > Android (APK)** builds `QuadrillionBeets2-Android.apk` for installing directly, for 64-bit
+Android 7.1 and later. Set `BEETS_ANDROID_KEYSTORE` to the release keystore (PKCS12, alias `release`) and
+`BEETS_ANDROID_KEY_PASSWORD` to its password. Sign every release with the same key, or the new APK won't install over the
+old one. Attach the APK to each release, because the website links to the latest release's copy.
 
 ## Licence
 

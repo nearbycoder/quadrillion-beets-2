@@ -61,6 +61,52 @@ namespace Beets.EditorTools
         public static void Windows() => Player(BuildTarget.StandaloneWindows64, "Windows/Quadrillion Beets 2.exe");
         [MenuItem("Beets/3. Build/Linux")]
         public static void Linux() => Player(BuildTarget.StandaloneLinux64, "Linux/QuadrillionBeets2.x86_64");
+        /// <summary>
+        /// A signed APK to install directly, outside Google Play. BEETS_ANDROID_KEYSTORE names a PKCS12 keystore with the
+        /// alias "release" and BEETS_ANDROID_KEY_PASSWORD unlocks it. Always sign with the same key, or the next APK will not
+        /// install over this one and players have to remove the game (and its saves) first.
+        /// </summary>
+        [MenuItem("Beets/3. Build/Android (APK)")]
+        public static void Android()
+        {
+            string key = Environment.GetEnvironmentVariable("BEETS_ANDROID_KEYSTORE");
+            string password = Environment.GetEnvironmentVariable("BEETS_ANDROID_KEY_PASSWORD");
+            if (string.IsNullOrEmpty(key) || !File.Exists(key) || string.IsNullOrEmpty(password))
+                throw new InvalidOperationException("Set BEETS_ANDROID_KEYSTORE and BEETS_ANDROID_KEY_PASSWORD to sign the APK.");
+            Phone.Android();
+            var signing = (PlayerSettings.Android.useCustomKeystore, PlayerSettings.Android.keystoreName, PlayerSettings.Android.keyaliasName);
+            bool bundle = EditorUserBuildSettings.buildAppBundle;
+            // The Mac's recorded pipeline states are no use here, and inside an APK they cannot be deleted after the build.
+            const string pso = "Assets/StreamingAssets/pso", away = "Assets/pso~";
+            bool moved = Directory.Exists(pso) && !Directory.Exists(away);
+            if (moved)
+            {
+                Directory.Move(pso, away);
+                File.Move(pso + ".meta", away + ".meta");
+                AssetDatabase.Refresh();
+            }
+            try
+            {
+                PlayerSettings.Android.useCustomKeystore = true;
+                PlayerSettings.Android.keystoreName = key;
+                PlayerSettings.Android.keyaliasName = "release";
+                PlayerSettings.Android.keystorePass = PlayerSettings.Android.keyaliasPass = password;
+                EditorUserBuildSettings.buildAppBundle = false;
+                Player(BuildTarget.Android, "Android/QuadrillionBeets2-Android.apk");
+            }
+            finally
+            {
+                (PlayerSettings.Android.useCustomKeystore, PlayerSettings.Android.keystoreName, PlayerSettings.Android.keyaliasName) = signing;
+                PlayerSettings.Android.keystorePass = PlayerSettings.Android.keyaliasPass = "";
+                EditorUserBuildSettings.buildAppBundle = bundle;
+                if (moved)
+                {
+                    Directory.Move(away, pso);
+                    File.Move(away + ".meta", pso + ".meta");
+                    AssetDatabase.Refresh();
+                }
+            }
+        }
         [MenuItem("Beets/3. Build/iPhone and iPad (Xcode project)")]
         public static void IOS()
         {
