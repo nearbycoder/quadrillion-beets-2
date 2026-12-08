@@ -42,6 +42,9 @@ namespace Beets
             foreach (var e in list.Children())
             {
                 if (!e.ClassListContains("item")) continue;
+                foreach (var ch in e.Children())
+                    if (ch.ClassListContains("col") || ch.ClassListContains("plate"))
+                        ch.usageHints = UsageHints.DynamicTransform;
                 e.AddToClassList("wait");
                 e.schedule.Execute(() => e.RemoveFromClassList("wait")).StartingIn(startMs + i++ * 55);
             }

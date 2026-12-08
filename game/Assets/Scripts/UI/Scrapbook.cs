@@ -79,6 +79,12 @@ namespace Beets
             BuildScrap();
         }
         static string Of(int n, int all) => $"{n}/{all}";
+        static Target[] scrapTargets;
+        static SeedBed[] scrapBeds;
+        static Target[] AllTargets() => scrapTargets != null && (scrapTargets.Length == 0 || scrapTargets[0])
+            ? scrapTargets : scrapTargets = FindObjectsByType<Target>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        static SeedBed[] AllBeds() => scrapBeds != null && (scrapBeds.Length == 0 || scrapBeds[0])
+            ? scrapBeds : scrapBeds = FindObjectsByType<SeedBed>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         int PageCount(string p, out int all)
         {
             switch (p)
@@ -96,7 +102,7 @@ namespace Beets
                 all = Collect.SeedCount;
                 return Collect.SeedsFound;
             case "Bullseyes":
-                all = FindObjectsByType<Target>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length;
+                all = AllTargets().Length;
                 return G.Flags.Count(f => f.StartsWith("target"));
             }
             all = 0;
@@ -333,7 +339,7 @@ namespace Beets
                 var e = w.El("seedslot" + (got ? " got" : ""));
                 e.Plate(got ? "sprout" : "lock");
             }
-            var beds_ = FindObjectsByType<SeedBed>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var beds_ = AllBeds();
             int ripe = beds_.Count(b => b.Ripe);
             scrapDetail.Plate("sprout", "gold");
             scrapDetail.Text($"{beds} / {Mathf.Max(Collect.SeedCount, beds_.Length)}", "n h");
@@ -354,7 +360,7 @@ namespace Beets
 
         void TargetPage()
         {
-            var all = FindObjectsByType<Target>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            var all = AllTargets();
             int n = all.Count(t => t.Flag);
             Head("Bullseye targets", n, all.Length, "Hit them with anything you can throw or fire. Every fifth one gives a Beet Soul.");
             var w = scrapList.El("zones");
@@ -529,13 +535,15 @@ namespace Beets
         }
         static void Work()
         {
-            for (int n = 0; n < 4 && todo.Count > 0; n++)
+            if (todo.Count > 0)
             {
                 var (id, e) = todo.Dequeue();
                 if (!pics.TryGetValue(id, out var t)) pics[id] = t = Take(id);
-                if (e.panel == null) continue;
-                if (t) e.style.backgroundImage = t;
-                else if (e.childCount == 0) e.Plate("star"); // no model to photograph (yet)
+                if (e.panel != null)
+                {
+                    if (t) e.style.backgroundImage = t;
+                    else if (e.childCount == 0) e.Plate("star"); // no model to photograph (yet)
+                }
             }
             if (todo.Count == 0)
             {

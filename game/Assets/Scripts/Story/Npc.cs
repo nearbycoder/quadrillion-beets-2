@@ -639,44 +639,58 @@ namespace Beets
 
         // ---- name tags -------------------------------------------------------------------------------
         static float newsT;
+        static VisualElement tagHud;
         const string Bang = "<size=150%><color=#ffd23f>!</color></size>";
         string tagNews;
+        float tagOp = -1;
         /// <summary>Names over heads nearby, and a "!" over anyone with something new to say.</summary>
         public static void Tags()
         {
+            if (Menus.I && Menus.I.Open) return;
             var G = Game.I;
-            var hud = Hud.I.Root.Q("hud");
+            if (tagHud == null || tagHud.panel == null) tagHud = Hud.I.Root.Q("hud");
+            var hud = tagHud;
             var cam = G.Player.cam;
             bool hide = Cine.Playing || Story.Busy;
             bool ask = (newsT -= Time.unscaledDeltaTime) < 0;
             if (ask) newsT = 1;
+            Vector3 cp = cam.transform.position, cf = cam.transform.forward;
+            Vector2 hudPos = hud.worldBound.position;
             foreach (var n in All)
             {
                 if (n.nameTag == null || n.nameTag.panel == null)
                 {
                     n.nameTag = hud.Text("", "h");
+                    n.nameTag.usageHints = UsageHints.DynamicTransform;
                     var s = n.nameTag.style;
                     s.position = Position.Absolute;
+                    s.left = 0;
+                    s.top = 0;
                     s.fontSize = 22;
                     s.width = 300;
                     s.marginLeft = -150;
                     s.unityTextAlign = TextAnchor.LowerCenter;
                     s.textShadow = new TextShadow { offset = new Vector2(0, 2), blurRadius = 5, color = new Color(0, 0, 0, .95f) };
                     s.color = Story.Who(n.id).color;
+                    n.tagOp = -1;
                 }
                 if (ask && n.isActiveAndEnabled) n.News = Story.News(n.id);
-                Vector3 top = n.Head + Vector3.up * .75f, v = top - cam.transform.position;
+                Vector3 top = n.Head + Vector3.up * .75f, v = top - cp;
                 float d = v.magnitude;
-                bool on = !hide && n.isActiveAndEnabled && !n.Dancing && d < 32 && Vector3.Dot(v, cam.transform.forward) > 0 && (d < 12 || n.News);
+                bool on = !hide && n.isActiveAndEnabled && !n.Dancing && d < 32 && Vector3.Dot(v, cf) > 0 && (d < 12 || n.News);
                 n.nameTag.Show(on);
                 if (!on) continue;
-                var q = RuntimePanelUtils.CameraTransformWorldToPanel(hud.panel, top, cam) - hud.worldBound.position;
-                n.nameTag.style.left = q.x;
-                n.nameTag.style.top = q.y - 34;
+                var q = RuntimePanelUtils.CameraTransformWorldToPanel(hud.panel, top, cam) - hudPos;
+                n.nameTag.style.translate = new Translate(q.x, q.y - 34);
                 // lane X: the four texts a tag can have, made once (this ran every frame for everyone in view)
                 string t = d < 12 ? (n.News ? n.tagNews ??= n.Name + "  " + Bang : n.Name) : n.News ? Bang : "";
                 if (n.nameTag.text != t) n.nameTag.text = t;
-                n.nameTag.style.opacity = Mathf.Clamp01((32 - d) / 6);
+                float op = Mathf.Clamp01((32 - d) / 6);
+                if (Mathf.Abs(op - n.tagOp) > .01f)
+                {
+                    n.tagOp = op;
+                    n.nameTag.style.opacity = op;
+                }
             }
         }
     }

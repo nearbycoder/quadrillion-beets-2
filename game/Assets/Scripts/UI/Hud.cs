@@ -27,6 +27,7 @@ namespace Beets
             public int distM = -1; // lane X: the metres shown, so the label's text is only made when it changes
             public string raw;     // lane X: the goal's text as it came, to skip re-making the shown one
             public Device dev;
+            public float lastOp = -1, lastAng = -999;
             public string last, lastIcon;
             public Vector3? at;
         }
@@ -68,8 +69,12 @@ namespace Beets
             for (int i = 0; i < 2; i++)
             {
                 var k = goals[i] = new GoalRow { mark = hud.El("mark hide" + (i > 0 ? " second" : "")) };
+                k.mark.usageHints = UsageHints.DynamicTransform;
+                k.mark.style.left = 0;
+                k.mark.style.top = 0;
                 k.mark.El("halo");
                 k.arrow = k.mark.El("arrow");
+                k.arrow.usageHints = UsageHints.DynamicTransform;
                 k.arrow.Icon("arrow", "tipp");
                 k.pin = k.mark.El("pin").Icon("star");
                 k.dist = k.mark.Text("", "h");
@@ -94,6 +99,7 @@ namespace Beets
                 return r.Text("0", c + " h");
             }
             coins = Row("coin", "coins", out coinCard);
+            coinCard.usageHints = UsageHints.DynamicTransform;
             coinCard.AddToClassList("coin");
             coinGlow = coinCard.El("cglow");
             coinGlow.SendToBack();
@@ -105,7 +111,9 @@ namespace Beets
             tabKey = tab.Text("", "pic");
             tabHint = tab.Text("Upgrades");
             gain = hud.Text("", "h", "gain");
+            gain.usageHints = UsageHints.DynamicTransform;
             var b = bagCard = hud.El("card", "bag");
+            bagCard.usageHints = UsageHints.DynamicTransform;
             var br = b.El("row");
             br.Icon("beet");
             bagCount = br.Text("", "count h");
@@ -121,7 +129,12 @@ namespace Beets
             prompt = promptBox.Text("");
             big = hud.El(null, "big");
             big.El("bglow");
-            for (int i = 0; i < sparks.Length; i++) sparks[i] = big.El("spk");
+            for (int i = 0; i < sparks.Length; i++)
+            {
+                sparks[i] = big.El("spk");
+                sparks[i].usageHints = UsageHints.DynamicTransform;
+                sparks[i].style.left = Length.Percent(50);
+            }
             bigI = big.Icon("star", "icon bigicon art");
             bigT = big.Text("", "t h");
             bigS = big.Text("", "s");
@@ -235,7 +248,10 @@ namespace Beets
         {
             saved.style.opacity = 1;
             savedT = 1.6f;
+            savedOn = true;
         }
+        bool savedOn, visionOn;
+        float coolWas = -1;
         string promptRaw;
         public void Prompt(string s)
         {
@@ -336,12 +352,21 @@ namespace Beets
                         r.mark.EnableInClassList("edge", over > 1);
                         if (over > 1)
                         {
-                            r.arrow.style.rotate = new Rotate(Mathf.Atan2(q.y * h, q.x * w) * Mathf.Rad2Deg);
+                            float ang = Mathf.Atan2(q.y * h, q.x * w) * Mathf.Rad2Deg;
+                            if (Mathf.Abs(ang - r.lastAng) > .25f)
+                            {
+                                r.lastAng = ang;
+                                r.arrow.style.rotate = new Rotate(ang);
+                            }
                             q /= over;
                         }
-                        r.mark.style.left = (q.x * .5f + .5f) * w;
-                        r.mark.style.top = (q.y * .5f + .5f) * h;
-                        r.mark.style.opacity = Mathf.Clamp01((d - 5.5f) / 3);
+                        r.mark.style.translate = new Translate((q.x * .5f + .5f) * w, (q.y * .5f + .5f) * h);
+                        float op = Mathf.Clamp01((d - 5.5f) / 3);
+                        if (Mathf.Abs(op - r.lastOp) > .01f)
+                        {
+                            r.lastOp = op;
+                            r.mark.style.opacity = op;
+                        }
                         int dm = Mathf.RoundToInt(d);
                         if (dm != r.distM)
                         {
@@ -568,7 +593,6 @@ namespace Beets
                 float tw = Mathf.Pow(Mathf.Max(0, Mathf.Sin(bigAge * (3 + i * .7f) + i * 1.7f)), 3);
                 float k = bigAge < .5f ? 1.4f - bigAge * 1.2f : .25f + .75f * tw;
                 var st = sparks[i].style;
-                st.left = Length.Percent(50);
                 st.translate = new Translate(x, y + (bigI.resolvedStyle.display == DisplayStyle.Flex ? 120 : 0));
                 st.scale = new Scale(Vector3.one * k * (i % 2 == 0 ? 1 : .7f));
                 st.rotate = new Rotate(bigAge * 40 + i * 30);
@@ -581,6 +605,12 @@ namespace Beets
         {
             if (!G || G.InMenu) return;
             float dt = Time.unscaledDeltaTime;
+            if (savedOn && (savedT -= dt) < 0)
+            {
+                savedOn = false;
+                saved.style.opacity = 0;
+            }
+            if (G.Paused || (Menus.I && Menus.I.Open)) return;
             if (dirty) Refresh();
             Field();
             if ((goalT -= dt) < 0) Objective();
@@ -613,12 +643,25 @@ namespace Beets
                 bagPop = Mathf.Max(0, bagPop - dt * 5);
                 bagCard.style.scale = new Scale(Vector3.one * (1 + .05f * bagPop * bagPop));
             }
-            gripBox.Show(Grip > 0 && Grip < 1);
-            gripFill.style.width = Length.Percent(Grip * 100);
+            bool showGrip = Grip > 0 && Grip < 1;
+            gripBox.Show(showGrip);
+            if (showGrip) gripFill.style.width = Length.Percent(Grip * 100);
             Grip = -1;
-            if (cool != null) cool.style.height = Length.Percent(G.Player.belt.Cooldown01 * 100);
-            if ((savedT -= dt) < 0) saved.style.opacity = 0;
-            vision.Show(G.Player.VisionLeft > 0);
+            if (cool != null)
+            {
+                float c01 = G.Player.belt.Cooldown01;
+                if (Mathf.Abs(c01 - coolWas) > .002f)
+                {
+                    coolWas = c01;
+                    cool.style.height = Length.Percent(c01 * 100);
+                }
+            }
+            bool vis = G.Player.VisionLeft > 0;
+            if (vis != visionOn)
+            {
+                visionOn = vis;
+                vision.Show(vis);
+            }
             if ((bigT0 -= dt) < 0)
             {
                 big.EnableInClassList("on", false);

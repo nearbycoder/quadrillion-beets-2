@@ -68,10 +68,21 @@ namespace Beets
         }
         protected virtual void AfterFly() => gameObject.SetActive(false);
 
+        static int playerFrame = -1;
+        static Vector3 playerPos;
+        protected static Vector3 PlayerPos(Game g)
+        {
+            if (playerFrame != Time.frameCount)
+            {
+                playerFrame = Time.frameCount;
+                playerPos = g.Player.transform.position;
+            }
+            return playerPos;
+        }
         protected virtual void Update()
         {
             if (G == null || G.InMenu || flying) return;
-            Vector3 me = G.Player.transform.position, d = me - p0;
+            Vector3 me = PlayerPos(G), d = me - p0;
             float far = d.sqrMagnitude;
             if (far > 3600) return; // nobody is looking from 60 m
             Animate(Time.time + phase);

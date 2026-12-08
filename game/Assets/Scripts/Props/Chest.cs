@@ -7,17 +7,23 @@ namespace Beets
         public float coins;
         Transform lid;
         float open;
-        void Awake() => lid = Part("Lid");
+        void Awake()
+        {
+            lid = Part("Lid");
+            enabled = false;
+        }
         public override string Prompt => Flag ? null : "[E] Open";
         public override void Refresh()
         {
             open = Flag ? 1 : 0;
             Pose();
+            enabled = false;
         }
         public override void Use()
         {
             if (Flag) return;
             Flag = true;
+            enabled = true;
             G.Earn(coins);
             G.Achieve("chest");
             Sfx.Play("chest");
@@ -34,6 +40,7 @@ namespace Beets
                 open = Mathf.MoveTowards(open, 1, Time.deltaTime * 3);
                 Pose();
             }
+            if (open >= 1) enabled = false;
         }
     }
 }

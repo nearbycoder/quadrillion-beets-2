@@ -11,8 +11,11 @@ namespace Beets
         // lane N: one shared system of droplets for every fountain, splashed up where the spout lands (no allocation)
         static ParticleSystem spray;
         float sprayAcc;
-        static readonly int Atmo = Shader.PropertyToID("_BeetAtmo"), Hor = Shader.PropertyToID("_BeetSkyHor"), Fill = Shader.PropertyToID("_Fill");
+        static readonly int Atmo = Shader.PropertyToID("_BeetAtmo"), Hor = Shader.PropertyToID("_BeetSkyHor"),
+                            Fill = Shader.PropertyToID("_Fill"), TintId = Shader.PropertyToID("_Tint");
         float wait, total = 1, level = 1, y0;
+        Vector3 pos;
+        bool posed;
         MaterialPropertyBlock m;
         Renderer wr, sr;
         static readonly Dictionary<string, string> text =
@@ -28,6 +31,7 @@ namespace Beets
                                          : new Color(.75f, 1.25f, .5f);
         void Awake()
         {
+            pos = transform.position;
             water = Part("Water");
             stream = Part("Stream");
             m = new MaterialPropertyBlock();
@@ -69,9 +73,10 @@ namespace Beets
             water.localPosition = new Vector3(water.localPosition.x, y0 - .145f * (1 - level), water.localPosition.z);
             water.localScale = new Vector3(r / .572f, 1, r / .572f);
             water.gameObject.SetActive(level > .02f);
-            m.SetColor("_Tint", Tone);
+            m.SetColor(TintId, Tone);
             m.SetFloat(Fill, level); // lane S: Flow.shader mirrors more of the bowl's wall as the level drops
             wr.SetPropertyBlock(m);
+            posed = true;
             if (!stream) return;
             // the spout runs while the bowl is filling and trickles once it is full
             bool run = wait <= 0 || wait < total - 1.2f;
@@ -83,12 +88,17 @@ namespace Beets
         void Update()
         {
             if (G == null || G.Paused) return;
-            if (wait > 0) wait -= Time.deltaTime;
-            float want = wait > 0 ? Mathf.Clamp01(1 - wait / total) : 1;
-            level = Mathf.MoveTowards(level, want, Time.deltaTime * (want < level ? 1.1f : .6f));
-            Pose();
-            if (stream && stream.gameObject.activeSelf && Camera.main &&
-                (Camera.main.transform.position - transform.position).sqrMagnitude < 900)
+            bool moving = !posed || wait > 0 || level < 1;
+            if (moving)
+            {
+                if (wait > 0) wait -= Time.deltaTime;
+                float want = wait > 0 ? Mathf.Clamp01(1 - wait / total) : 1;
+                level = Mathf.MoveTowards(level, want, Time.deltaTime * (want < level ? 1.1f : .6f));
+                Pose();
+            }
+            var cam = G.Player ? G.Player.cam : null;
+            if (stream && stream.gameObject.activeSelf && cam &&
+                (cam.transform.position - pos).sqrMagnitude < 900)
                 Splash(transform.TransformPoint(new Vector3(0, 1.045f - .145f * (1 - level), -.165f)), wait > 0 ? 1 : .62f);
         }
         /// <summary>Drops jumping out of the churn where the spout lands, more while it pours hard to refill.</summary>

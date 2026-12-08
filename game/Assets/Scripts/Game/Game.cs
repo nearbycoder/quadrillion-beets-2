@@ -96,7 +96,7 @@ namespace Beets
         {
             I = this;
             Application.targetFrameRate = 120;
-            if (Settings.Phone) gameObject.AddComponent<Pace>();
+            if (Settings.Phone || Settings.MobileGpu) gameObject.AddComponent<Pace>();
 #if ENABLE_WINMD_SUPPORT && !UNITY_EDITOR
             // On an Xbox, B also means Back, and an app that does not answer Back is closed.
             UnityEngine.WSA.Application.InvokeOnUIThread(
@@ -713,12 +713,13 @@ namespace Beets
         }
         void OnApplicationQuit()
         {
-            if (!InMenu) Save();
+            if (!InMenu) Save(sync: true, thumb: false);
+            else FlushSave();
         }
         /// <summary>Phones and consoles stop an app without quitting it, so save as soon as it goes to the background.</summary>
         void OnApplicationPause(bool away)
         {
-            if (away && !InMenu && (Web || Console || Application.isMobilePlatform)) Save();
+            if (away && !InMenu && (Web || Console || Application.isMobilePlatform || Settings.MobileGpu)) Save(sync: true, thumb: false);
         }
         /// <summary>A browser tab can close without a word, so the web version saves more often.</summary>
         public static bool Web => Application.platform == RuntimePlatform.WebGLPlayer;
@@ -730,9 +731,43 @@ namespace Beets
         }
 
         // ---- save / load ---------------------------------------------------------------------------------
-        public bool HasSave => File.Exists(SavePath);
+        static readonly object saveLock = new object();
+        static System.Threading.Tasks.Task saveTask;
+        public static void FlushSave()
+        {
+            var t = saveTask;
+            if (t != null && !t.IsCompleted)
+            {
+                try { t.Wait(3000); } catch { }
+            }
+        }
+        static void WriteSaveFile(string path, string json)
+        {
+            lock (saveLock)
+            {
+                try
+                {
+                    File.WriteAllText(path + ".tmp", json);
+                    if (File.Exists(path)) File.Delete(path);
+                    File.Move(path + ".tmp", path);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogWarning("Save failed: " + e.Message);
+                }
+            }
+        }
+        public bool HasSave
+        {
+            get
+            {
+                FlushSave();
+                return File.Exists(SavePath);
+            }
+        }
         public SaveData Peek(int slot = -1)
         {
+            FlushSave();
             try
             {
                 string f = slot < 0 ? SavePath : PathOf(slot);
@@ -743,10 +778,11 @@ namespace Beets
                 return null;
             }
         }
-        public void Save()
+        public void Save() => Save(sync: false, thumb: true);
+        public void Save(bool sync, bool thumb)
         {
             if (NoSave || InMenu) return;
-            if (!Menus.I.Open) Thumb.Take();
+            if (thumb && !Menus.I.Open) Thumb.Take();
             var s = new SaveData { version = 4,          coins = Coins,        keys = Keys,        mandrakes = Mandrakes,
                                    souls = Souls,        props = Propellers, step = Step,
                                    ngplus = NgPlus,      time = PlayTime,    total = TotalSold,
@@ -774,17 +810,24 @@ namespace Beets
             }
             s.held.AddRange(Held);
             s.woke = (int[])Woke.Clone();
-            try
+            string path = SavePath;
+            string json = JsonUtility.ToJson(s);
+            if (sync || Web)
             {
-                File.WriteAllText(SavePath + ".tmp", JsonUtility.ToJson(s));
-                if (File.Exists(SavePath)) File.Delete(SavePath);
-                File.Move(SavePath + ".tmp", SavePath);
-                Hud.I.Saved();
+                FlushSave();
+                WriteSaveFile(path, json);
             }
-            catch (Exception e)
+            else
             {
-                Debug.LogWarning("Save failed: " + e.Message);
+                var prev = saveTask;
+                saveTask = System.Threading.Tasks.Task.Run(() =>
+                {
+                    if (prev != null)
+                        try { prev.Wait(); } catch { }
+                    WriteSaveFile(path, json);
+                });
             }
+            Hud.I.Saved();
         }
         public void NewGame(bool plus = false)
         {

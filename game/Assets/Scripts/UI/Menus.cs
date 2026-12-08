@@ -28,15 +28,20 @@ namespace Beets
             blur.isGlobal = true;
             blur.priority = 50;
             blur.weight = 0;
-            var d = blur.profile.Add<DepthOfField>(true);
-            d.mode.value = DepthOfFieldMode.Gaussian;
-            d.gaussianStart.value = 0;
-            d.gaussianEnd.value = .1f;
-            d.gaussianMaxRadius.value = 1.5f;
-            d.highQualitySampling.value = true;
+            blur.enabled = false;
+            blurDof = blur.profile.Add<DepthOfField>(true);
+            blurDof.mode.value = DepthOfFieldMode.Gaussian;
+            blurDof.gaussianStart.value = 0;
+            blurDof.gaussianEnd.value = .1f;
+            blurDof.gaussianMaxRadius.value = 1.5f;
+            blurDof.highQualitySampling.value = false;
             ring = Root.El("ring padonly");
+            ring.usageHints = UsageHints.DynamicTransform;
+            ring.style.left = 0;
+            ring.style.top = 0;
             ring.style.opacity = 0;
             Settings.Load();
+            SyncBlur();
             Title();
             In.Unplugged += Unplugged;
         }
@@ -64,10 +69,27 @@ namespace Beets
 
         // ---- how menus appear ------------------------------------------------------------------
         Volume blur;
+        DepthOfField blurDof;
+        static bool blurAllowed = true;
+        /// <summary>Gaussian DoF requires a full-scene depth prepass and extra blur passes, which stalls menu opens on
+        /// Low quality and tile/mobile GPUs (including Android/Droid Deck via DXVK). The translucent veil already frames
+        /// the menu cleanly there.</summary>
+        public static void SyncBlur()
+        {
+            blurAllowed = Settings.Level > 0 && !Settings.Phone && !Settings.MobileGpu;
+            if (!I || !I.blur) return;
+            if (I.blurDof) I.blurDof.highQualitySampling.value = Settings.Level >= 2;
+            if (!blurAllowed)
+            {
+                I.blur.weight = 0;
+                I.blur.enabled = false;
+            }
+        }
         /// <summary>A layer over the game. It fades in, and whatever sits on it pops into place.</summary>
         VisualElement Veil(string cls = "", string name = null)
         {
             var v = Root.El(("fill veil pre " + cls).Trim(), name);
+            v.usageHints = UsageHints.DynamicTransform;
             v.pickingMode = PickingMode.Position;
             v.schedule.Execute(() => v.RemoveFromClassList("pre")).StartingIn(15);
             return v;
@@ -75,6 +97,7 @@ namespace Beets
         VisualElement Box(VisualElement veil, string title, string name = null)
         {
             var b = veil.El("panel box", name);
+            b.usageHints = UsageHints.DynamicTransform;
             b.Ribbon(title);
             return b;
         }
@@ -216,8 +239,11 @@ namespace Beets
                 Vector2 c = at.worldBound.center, dir = new Vector2(d.x, -d.y);
                 VisualElement best = null;
                 float score = 1e9f;
-                foreach (var e in top.Query(null, "nav").ToList())
+                navBuf.Clear();
+                top.Query(null, "nav").ForEach(e => navBuf.Add(e));
+                for (int i = 0; i < navBuf.Count; i++)
                 {
+                    var e = navBuf[i];
                     if (e == at || !Usable(e)) continue;
                     Vector2 v = e.worldBound.center - c;
                     float ahead = Vector2.Dot(v, dir), side = Mathf.Abs(Vector2.Dot(v, new Vector2(dir.y, dir.x)));
@@ -247,23 +273,41 @@ namespace Beets
                 Sfx.Play("click", .4f);
             }
         }
-        /// <summary>A glowing ring glides to whatever the controller has selected.</summary>
+        readonly System.Collections.Generic.List<VisualElement> navBuf = new System.Collections.Generic.List<VisualElement>(64);
+        /// <summary>A glowing ring glides to whatever the controller has selected. Positioned via GPU transform
+        /// (DynamicTransform + translate/scale) instead of mutating left/top/width/height every frame, which dirtied
+        /// Yoga layout on Root every frame while a menu was open with a controller.</summary>
         void Ring()
         {
             bool on = at != null && at.panel != null && !at.ClassListContains("item") && Usable(at);
             float dt = Time.unscaledDeltaTime;
-            ring.style.opacity = Mathf.MoveTowards(ring.style.opacity.value, on ? 1 : 0, dt * 9);
+            float wantOp = on ? 1 : 0;
+            if (Mathf.Abs(ringOp - wantOp) > 1e-4f)
+            {
+                ringOp = Mathf.MoveTowards(ringOp, wantOp, dt * 9);
+                ring.style.opacity = ringOp;
+            }
             if (!on) return;
             var r = Root.WorldToLocal(at.worldBound);
-            float k = ringAt.width < 1 || ring.style.opacity.value < .2f ? 1 : 1 - Mathf.Exp(-dt * 26);
+            float k = ringAt.width < 1 || ringOp < .2f ? 1 : 1 - Mathf.Exp(-dt * 26);
             ringAt = new Rect(Vector2.Lerp(ringAt.position, r.position, k), Vector2.Lerp(ringAt.size, r.size, k));
-            float m = 10 + Mathf.Sin(Time.unscaledTime * 5) * 1.2f;
-            ring.style.left = ringAt.x - m;
-            ring.style.top = ringAt.y - m;
-            ring.style.width = ringAt.width + m * 2;
-            ring.style.height = ringAt.height + m * 2;
+            const float pad = 10;
+            float w = ringAt.width + pad * 2, h = ringAt.height + pad * 2;
+            if (Mathf.Abs(w - ringW) > .25f || Mathf.Abs(h - ringH) > .25f)
+            {
+                ringW = w;
+                ringH = h;
+                ring.style.width = w;
+                ring.style.height = h;
+            }
+            ring.style.translate = new Translate(ringAt.x - pad, ringAt.y - pad);
+            float pulse = Mathf.Sin(Time.unscaledTime * 5) * 1.2f;
+            float sx = w > 1 ? 1 + (pulse * 2) / w : 1, sy = h > 1 ? 1 + (pulse * 2) / h : 1;
+            ring.style.scale = new Scale(new Vector3(sx, sy, 1));
         }
         Rect ringAt;
+        float ringOp, ringW = -1, ringH = -1;
+        bool wasOpen;
         VisualElement hudEl;
 
         void Back()
@@ -288,9 +332,18 @@ namespace Beets
             Garbage.Tick();
             Navigate();
             bool open = Open;
-            blur.weight = Mathf.MoveTowards(blur.weight, open ? 1 : 0, Time.unscaledDeltaTime * 6);
-            (hudEl ??= Hud.I.Root.Q("hud")).EnableInClassList("under", open); // lane U: found once, not a tree search a frame
-            main?.EnableInClassList("under", open);
+            float wantBlur = open && blurAllowed ? 1 : 0;
+            if (blur.weight != wantBlur)
+            {
+                blur.weight = Mathf.MoveTowards(blur.weight, wantBlur, Time.unscaledDeltaTime * 6);
+                blur.enabled = blur.weight > 1e-4f;
+            }
+            if (open != wasOpen)
+            {
+                wasOpen = open;
+                (hudEl ??= Hud.I.Root.Q("hud")).EnableInClassList("under", open); // lane U: found once, not a tree search a frame
+                main?.EnableInClassList("under", open);
+            }
             if (G.InMenu)
             {
                 MenuCam();
@@ -504,16 +557,13 @@ namespace Beets
         // ---- pause ------------------------------------------------------------------------------
         public void Pause()
         {
-            if (Game.NoSave)
-                Thumb.Take();
-            else
-                G.Save();
             G.Paused = true;
             Time.timeScale = 0;
             Cursor(true);
             pause = Veil("side", "pause");
             pause.El("fill shade");
             var b = pause.El("left");
+            b.usageHints = UsageHints.DynamicTransform;
             var hd = b.El("row thead");
             hd.El("zapi");
             hd.Text("Paused", "title h");
@@ -536,12 +586,13 @@ namespace Beets
                    () =>
                    {
                        G.Paused = false;
-                       G.Save();
+                       G.Save(sync: true, thumb: false);
                        Title();
                    });
             Stagger(b, 60);
 
             var c = pause.El("panel status");
+            c.usageHints = UsageHints.DynamicTransform;
             c.Text("Next up", "cap h");
             foreach (var q in G.Goals())
             {
@@ -562,6 +613,8 @@ namespace Beets
             Fact("beet", $"{sold * 100 / G.Beets.N}%", "harvested");
             Fact("duration", $"{(int)G.PlayTime / 3600}h {(int)G.PlayTime / 60 % 60}m", "on the farm");
             Fact("trophy", $"{G.Ach.Count}/{Achievements.All.Length}", "awards");
+            // Save asynchronously after opening pause and skip the extra full-world thumbnail cam.Render() on this frame
+            if (!Game.NoSave) G.Save(sync: false, thumb: false);
         }
         void Resume()
         {

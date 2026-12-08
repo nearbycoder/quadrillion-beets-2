@@ -106,7 +106,7 @@ namespace Beets
                 }
             }
             float q = Shader.GetGlobalFloat("_BeetQ");
-            bool small = Settings.Phone || Game.Web, near = (transform.position - c).sqrMagnitude < 70 * 70;
+            bool small = Settings.Phone || Game.Web || Settings.MobileGpu, near = (transform.position - c).sqrMagnitude < 70 * 70;
             bool on = q >= 1 && !Env.Plain && near;
             float lit = Lamps.Lit;
             // night lights: warm pools inside and on the ground outside the doors

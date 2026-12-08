@@ -65,12 +65,13 @@ namespace Beets
             if ((check -= Time.deltaTime) < 0)
             {
                 check = 1;
+                Vector3 me = PlayerPos(G);
                 if (!flying && shown == Taken)
                 {
                     Show(!Taken);
-                    if (shown && (G.Player.transform.position - p0).sqrMagnitude < 900) Fx.Sparkle(p0 + Vector3.up * .6f, glint, 20, 1.4f);
+                    if (shown && (me - p0).sqrMagnitude < 900) Fx.Sparkle(p0 + Vector3.up * .6f, glint, 20, 1.4f);
                 }
-                glow.enabled = shown && (G.Player.transform.position - p0).sqrMagnitude < 1600;
+                glow.enabled = shown && (me - p0).sqrMagnitude < 1600;
             }
             if (!shown && !flying) return;
             if (glow.enabled) glow.intensity = 2.1f + Mathf.Sin(Time.time * 4 + phase) * .6f;

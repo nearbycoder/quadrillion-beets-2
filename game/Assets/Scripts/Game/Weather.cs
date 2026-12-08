@@ -62,7 +62,7 @@ namespace Beets
             m.startSizeZ = 1;
             m.startColor = new Color(.75f, .82f, 1, .38f);
             m.simulationSpace = ParticleSystemSimulationSpace.World;
-            m.maxParticles = Settings.Phone || Game.Web ? 700 : 2200;
+            m.maxParticles = Settings.Phone || Game.Web || Settings.MobileGpu ? 700 : 2200;
             var v = p.velocityOverLifetime;
             v.enabled = true;
             v.space = ParticleSystemSimulationSpace.World;

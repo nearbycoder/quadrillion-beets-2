@@ -214,7 +214,7 @@ namespace Beets
             mm.startColor = new ParticleSystem.MinMaxGradient(a, b);
             mm.startRotation = new ParticleSystem.MinMaxCurve(0, 6.28f);
             mm.simulationSpace = ParticleSystemSimulationSpace.World;
-            mm.maxParticles = Settings.Phone || Game.Web ? max / 2 : max;
+            mm.maxParticles = Settings.Phone || Game.Web || Settings.MobileGpu ? max / 2 : max;
             var sh = p.shape;
             sh.shapeType = ParticleSystemShapeType.Box;
             sh.scale = glow ? new Vector3(30, 2.5f, 30) : new Vector3(40, 1, 40);

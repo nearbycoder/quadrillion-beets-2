@@ -12,9 +12,14 @@ namespace Beets
         public GameObject openModel, lockedModel;
         public bool Open => cost == 0 || Flag;
         float t;
+        Vector3 pos;
         readonly List<int> hit = new List<int>();
 
-        void Awake() => All.Add(this);
+        void Awake()
+        {
+            All.Add(this);
+            pos = transform.position;
+        }
         void OnDestroy() => All.Remove(this);
         public override string Prompt => !Open              ? $"[E] Unlock this chute  -  {Money(cost)}"
                                          : G.Player.Holding ? $"[E] Sell crate  ({G.Player.Holding.Count} beets)"
@@ -22,8 +27,10 @@ namespace Beets
                                                             : "Beet chute";
         public override void Refresh()
         {
-            if (openModel) openModel.SetActive(Open);
-            if (lockedModel) lockedModel.SetActive(!Open);
+            bool open = Open;
+            if (openModel) openModel.SetActive(open);
+            if (lockedModel) lockedModel.SetActive(!open);
+            enabled = open;
         }
         public override void Use()
         {
@@ -56,7 +63,7 @@ namespace Beets
         {
             if (G == null || G.InMenu || G.Paused || !Open || (t -= Time.deltaTime) > 0) return;
             t = .2f;
-            Vector3 p = transform.position;
+            Vector3 p = pos;
             for (int i = 0; i < Crate.All.Count; i++) // no ToArray copy: Take kills one crate, then we return
                 if (Crate.All[i] is var c && !c.held && !c.hauled && (c.transform.position - p).sqrMagnitude < 4.4f)
                 {

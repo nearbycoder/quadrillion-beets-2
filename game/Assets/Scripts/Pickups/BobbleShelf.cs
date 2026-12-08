@@ -17,16 +17,22 @@ namespace Beets
             head = Part("Head");
             if (head) h0 = head.localRotation;
             r0 = transform.rotation;
+            enabled = false;
         }
         public override void Refresh() => gameObject.SetActive(Collect.Has("bobble", id));
         public override void Use()
         {
             poke = 1.6f;
+            enabled = true;
             Sfx.Play("squeak", .7f, transform.position);
         }
         void Update()
         {
-            if (poke <= 0) return;
+            if (poke <= 0)
+            {
+                enabled = false;
+                return;
+            }
             poke -= Time.deltaTime;
             transform.rotation = r0;
             Bobble.Nod(head, h0, transform, Time.time * 1.4f, poke * poke * .9f);
@@ -34,6 +40,7 @@ namespace Beets
             {
                 transform.rotation = r0;
                 if (head) head.localRotation = h0;
+                enabled = false;
             }
         }
         public static void RefreshAll()

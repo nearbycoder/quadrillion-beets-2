@@ -74,11 +74,37 @@ namespace Beets
             return i >= 3 && i + 3 <= g.Length && (g[i] == '4' || g[i] == '5') && char.IsDigit(g[i + 1]) && char.IsDigit(g[i + 2])
                 && (i + 3 == g.Length || !char.IsDigit(g[i + 3]));
         }
-        static int handheld = -1;
+        static int handheld = -1, mobileGpu = -1;
+        /// <summary>A mobile tile GPU running a desktop build through a compatibility layer (e.g. Windows build on Android
+        /// via Droid Deck / Winlator / Wine + DXVK + Turnip / Vortek / Adreno / Mali / Xclipse / PowerVR).</summary>
+        public static bool MobileGpu
+        {
+            get
+            {
+                if (mobileGpu < 0)
+                {
+                    if (Application.isMobilePlatform || Game.Web)
+                        mobileGpu = 0;
+                    else
+                    {
+                        string g = SystemInfo.graphicsDeviceName.ToLowerInvariant();
+                        string v = SystemInfo.graphicsDeviceVendor.ToLowerInvariant();
+                        bool hit = g.Contains("adreno") || g.Contains("turnip") || g.Contains("freedreno")
+                            || g.Contains("mali") || g.Contains("immortalis") || g.Contains("xclipse")
+                            || g.Contains("powervr") || g.Contains("vortek") || g.Contains("virgl")
+                            || g.Contains("panfrost") || g.Contains("maleoon") || g.Contains("tegra")
+                            || v.Contains("qualcomm") || v.Contains("imagination");
+                        mobileGpu = hit ? 1 : 0;
+                    }
+                }
+                return mobileGpu == 1;
+            }
+        }
         /// <summary>
         /// Lane V: Steam Deck class. The Deck's APU ("AMD Custom GPU 0405/0932", Mesa's "VANGOGH") is named the same under
         /// SteamOS (Vulkan/GL) and under Proton (a Windows build through DXVK/VKD3D); Steam also sets SteamDeck=1. Also AMD
-        /// handhelds (ROG Ally, Legion Go...) on their 800p panels: an integrated Radeon driving 1280x800 or less.
+        /// handhelds (ROG Ally, Legion Go...) on their 800p panels: an integrated Radeon driving 1280x800 or less, and
+        /// Android handhelds/phones running the Windows build (MobileGpu).
         /// </summary>
         public static bool Handheld
         {
@@ -86,6 +112,11 @@ namespace Beets
             {
                 if (handheld < 0)
                 {
+                    if (MobileGpu)
+                    {
+                        handheld = 1;
+                        return true;
+                    }
                     string g = SystemInfo.graphicsDeviceName.ToLowerInvariant();
                     bool deck = g.Contains("vangogh") || g.Contains("sephiroth") || g.Contains("custom gpu 0405") || g.Contains("custom gpu 0932")
                         || System.Environment.GetEnvironmentVariable("SteamDeck") == "1";
@@ -104,13 +135,15 @@ namespace Beets
         {
             if (ForceScale > 0) return ForceScale;
             float px = Mathf.Max(1e5f, (float)Screen.width * Screen.height);
-            float budget = (Phone ? new[] { 1f, 1.4f, 2f, 2.8f } : new[] { .9f, 1.5f, 3.7f, 8.3f })[q] * 1e6f;
+            bool mobile = Phone || MobileGpu;
+            float budget = (mobile ? new[] { 1f, 1.4f, 2f, 2.8f } : new[] { .9f, 1.5f, 3.7f, 8.3f })[q] * 1e6f;
             // lane V: an M-class iPad (8 GB and up) has about a base Mac's graphics behind a 4-6 MP panel; on the phone budget it
             // drew half its pixels. Pace still steps the scale down if its frames run late.
             if (Tablet) budget *= 1.5f;
-            float top = Phone ? new[] { .6f, .75f, .9f, 1 }[q] : new[] { .65f, .85f, 1, Web || Game.Console ? 1 : Ultra }[q];
+            float top = mobile ? new[] { .7f, .82f, .92f, 1 }[q] : new[] { .65f, .85f, 1, Web || Game.Console ? 1 : Ultra }[q];
+            if (Phone) top = new[] { .6f, .75f, .9f, 1 }[q];
             // lane V: a 1280x800 handheld draws few pixels, so its cheap tiers can afford more of them (FSR upscales the rest)
-            if (Handheld) top = Mathf.Max(top, new[] { .8f, .9f, 1, 1 }[q]);
+            if (Handheld && !MobileGpu) top = Mathf.Max(top, new[] { .8f, .9f, 1, 1 }[q]);
             return Mathf.Clamp(Mathf.Sqrt(budget / px), Mathf.Min(.5f, top), top);
         }
         /// <summary>Lane V: an iPad with an M-series chip (8 GB or more; iPhones top out at 8 with A-series graphics).</summary>
@@ -127,6 +160,11 @@ namespace Beets
                 // arrive unevenly (16/33 ms alternation).
                 Application.targetFrameRate = -1;
                 QualitySettings.vSyncCount = Vsync;
+                if (MobileGpu)
+                {
+                    int hz = Hz >= 30 ? Hz : 60;
+                    Pace.Target = Halve ? Mathf.Max(30, hz / 2) : Mathf.Min(hz, 60);
+                }
             }
         }
         /// <summary>Computers: every refresh, or every other one ("Frame rate" half: an even 60 on a 120 Hz screen
@@ -151,7 +189,7 @@ namespace Beets
             seenW = Screen.width;
             seenH = Screen.height;
             if (UniversalRenderPipeline.asset is UniversalRenderPipelineAsset a)
-                if (Phone) Pace.Cap(a, Scale(quality)); else a.renderScale = Scale(quality);
+                if (Phone || MobileGpu) Pace.Cap(a, Scale(quality)); else a.renderScale = Scale(quality);
         }
         /// <summary>Text has to be a readable size in the hand as well as on a desk, so small screens get a larger interface.</summary>
         public static void Size(int i)
@@ -176,7 +214,7 @@ namespace Beets
         {
             q = Mathf.Clamp(q, 0, 3);
             quality = q;
-            bool small = Phone || Web;
+            bool small = Phone || Web || MobileGpu;
             bool taa = steady && q >= 2 && !small; // temporal smoothing replaces MSAA (they cannot be combined)
             GrassField.Quality = new[] { .3f, .7f, 1, 1.25f }[q];
             BeetWorld.Quality = new[] { .65f, .85f, 1, 1.3f }[q];
@@ -194,11 +232,12 @@ namespace Beets
             else
                 Shader.DisableKeyword("_BEETS_LOW");
             Bloom(low && !BloomHalf);
+            int msaa = 1;
             if (QualitySettings.renderPipeline is UniversalRenderPipelineAsset a || (a = UniversalRenderPipeline.asset) != null)
             {
                 seenW = Screen.width;
                 seenH = Screen.height;
-                if (Phone)
+                if (Phone || MobileGpu)
                     Pace.Cap(a, Scale(q));
                 else
                 {
@@ -206,21 +245,23 @@ namespace Beets
                     if (Handheld) a.upscalingFilter = UpscalingFilterSelection.FSR; // lane V: sharper than bilinear on the small panel
                 }
                 a.shadowDistance = new[] { 35, 60, 95, small || Game.Console ? 150 : UltraShadow }[q];
-                a.msaaSampleCount = taa ? 1 : new[] { 1, 2, 4, 4 }[q];
+                // On mobile tile GPUs through DXVK (Droid Deck), MSAA costs heavy resolve bandwidth: use FXAA on Low/Med and cap at 2x
+                msaa = taa ? 1 : MobileGpu ? (q <= 1 ? 1 : 2) : new[] { 1, 2, 4, 4 }[q];
+                a.msaaSampleCount = msaa;
                 a.shadowCascadeCount = small ? Mathf.Min(q + 1, 2) : q == 0 ? 2 : 4;
-                a.mainLightShadowmapResolution = new[] { 1024, 2048, small ? 2048 : 4096, small || Game.Console ? 4096 : 8192 }[q];
-                Env.SoftShadows = q > 0;
+                a.mainLightShadowmapResolution = new[] { 1024, MobileGpu ? 1024 : 2048, small ? 2048 : 4096, small || Game.Console ? 4096 : 8192 }[q];
+                Env.SoftShadows = q > 0 && !(MobileGpu && q == 1);
                 // wider shadow filters as the tiers go up (Low is hard): the sun's penumbra instead of stair-steps
                 var sun = RenderSettings.sun;
                 if (sun)
                     sun.GetUniversalAdditionalLightData().softShadowQuality = q == 3 ? SoftShadowQuality.High : SoftShadowQuality.Medium;
-                // SSAO is the dearest pass: off on Low, on phones, and on the web below High
+                // SSAO is the dearest pass: off on Low, on phones/mobile GPUs (except Ultra if forced), and on the web below High
                 foreach (var d in a.rendererDataList)
                     if (d)
                         foreach (var f in d.rendererFeatures)
                             if (f && f.name.Contains("AmbientOcclusion"))
                             {
-                                LayerCull.Ao = !Phone && (Web ? q > 1 : q > 0);
+                                LayerCull.Ao = !Phone && !(MobileGpu && q < 3) && (Web ? q > 1 : q > 0);
                                 LayerCull.AoPass = f; // which also turns it off while the camera is high above the ground
                                 f.SetActive(LayerCull.Ao);
                             }
@@ -232,7 +273,7 @@ namespace Beets
             var cam = Camera.main;
             if (cam && cam.TryGetComponent<UniversalAdditionalCameraData>(out var cd))
             {
-                cd.antialiasing = taa ? AntialiasingMode.TemporalAntiAliasing : q > 0 ? AntialiasingMode.None
+                cd.antialiasing = taa ? AntialiasingMode.TemporalAntiAliasing : msaa > 1 ? AntialiasingMode.None
                                 : small || Handheld ? AntialiasingMode.FastApproximateAntialiasing : AntialiasingMode.SubpixelMorphologicalAntiAliasing;
                 cd.antialiasingQuality = AntialiasingQuality.Medium;
                 cd.requiresDepthTexture = !low || DepthOnLow;
@@ -258,6 +299,7 @@ namespace Beets
                     if (q >= 3 && !small) Shader.EnableKeyword("_BEETS_PROPFADE"); else Shader.DisableKeyword("_BEETS_PROPFADE");
                 }
             }
+            Menus.SyncBlur();
         }
         const float Ultra = 1.5f, UltraShadow = 180;
         /// <summary>Test harness only: keep the depth texture on the cheap paths too, to measure what it costs.</summary>
@@ -357,7 +399,7 @@ namespace Beets
             Slide("music", "Music", 0, 1, Sfx.MusicVol, Pc, v => Sfx.MusicVol = v);
             Slide("person", "Voices", 0, 1, Voice.Vol, Pc, v => Voice.Vol = v);
             Pick("picture", "Graphics", new[] { "Low", "Medium", "High", "Ultra" }, quality, Quality);
-            if (!Application.isMobilePlatform && !Game.Web) // High and Ultra only
+            if (!Application.isMobilePlatform && !Game.Web && !MobileGpu) // High and Ultra only
                 Pick("picture", "Edge smoothing", new[] { "Sharp", "Steady" }, steady ? 1 : 0, i =>
                 {
                     steady = i == 1;

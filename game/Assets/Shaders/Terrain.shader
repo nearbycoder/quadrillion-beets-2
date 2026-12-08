@@ -42,7 +42,7 @@ Shader "Beets/Terrain"
                 half3 grass = lerp(half3(0.115, 0.36, 0.035), half3(0.29, 0.53, 0.075), saturate(nz.r * 0.7 + nf.g * 0.35 + (g2.r - 0.5)));
                 grass *= 0.62 + g.r * 0.75;
                 // carry the grass blades' meadow patches into the ground, so blades fade into ground of their own colour
-                grass *= lerp(1, Meadow(i.w.xz).rgb, 0.6) * half3(0.94, 0.96, 1.04);
+                grass *= lerp(1, MeadowA(nz).rgb, 0.6) * half3(0.94, 0.96, 1.04);
                 // broad swathes a few hundred metres across, lush and blue-green in the hollows, sun-bleached on the rises,
                 // and darker on slopes: from the air the land never reads as one even green. Up close the blades cover it.
                 float gd0 = distance(i.w, _WorldSpaceCameraPos);
@@ -82,12 +82,20 @@ Shader "Beets/Terrain"
                 soil = lerp(soil, half3(0.40, 0.29, 0.17) * (0.8 + g.r * 0.4) * lerp(1, 0.85, ridge * rows), headl * 0.8);
                 half3 path = lerp(half3(0.30, 0.20, 0.12), half3(0.60, 0.47, 0.33), saturate((g.b - 0.36) * 3.2));
                 half3 sand = half3(0.83, 0.62, 0.29) * (0.6 + g.a * 0.8);
-                // cliffs get their rock from the side, or it would smear down the slope
-                half2 sw = pow(abs(n.xz), 3); sw /= (sw.x + sw.y + 1e-3);
-                half rt = SAMPLE_TEXTURE2D(_Rock, sampler_Rock, i.w.zy * 0.17).r * sw.x + SAMPLE_TEXTURE2D(_Rock, sampler_Rock, i.w.xy * 0.17).r * sw.y;
-                half rl = SAMPLE_TEXTURE2D(_Rock, sampler_Rock, i.w.zy * 0.045 + 0.4).r * sw.x + SAMPLE_TEXTURE2D(_Rock, sampler_Rock, i.w.xy * 0.045 + 0.4).r * sw.y;
-                half strata = 0.5 + 0.5 * sin(i.w.y * 5.2 + rl * 9 + nz.g * 6);
-                half3 rock = lerp(half3(0.135, 0.14, 0.165), half3(0.50, 0.49, 0.50), saturate(rt * 0.95 + (rl - 0.5) * 0.9 + (strata - 0.5) * 0.16));
+                // cliffs get their rock from the side, or it would smear down the slope; skip the 4 texture fetches on flat ground
+                float3 wdx = ddx(i.w), wdy = ddy(i.w);
+                half2 sw = 0; half rt = 0.5h, rl = 0.5h, strata = 0.5h;
+                half3 rock = half3(0.32h, 0.315h, 0.33h);
+                UNITY_BRANCH if (n.y < 0.975h || s2.g > 0.04h || s2.r > 0.04h || i.w.y < -15.0)
+                {
+                    sw = pow(abs(n.xz), 3); sw /= (sw.x + sw.y + 1e-3);
+                    rt = SAMPLE_TEXTURE2D_GRAD(_Rock, sampler_Rock, i.w.zy * 0.17, wdx.zy * 0.17, wdy.zy * 0.17).r * sw.x
+                       + SAMPLE_TEXTURE2D_GRAD(_Rock, sampler_Rock, i.w.xy * 0.17, wdx.xy * 0.17, wdy.xy * 0.17).r * sw.y;
+                    rl = SAMPLE_TEXTURE2D_GRAD(_Rock, sampler_Rock, i.w.zy * 0.045 + 0.4, wdx.zy * 0.045, wdy.zy * 0.045).r * sw.x
+                       + SAMPLE_TEXTURE2D_GRAD(_Rock, sampler_Rock, i.w.xy * 0.045 + 0.4, wdx.xy * 0.045, wdy.xy * 0.045).r * sw.y;
+                    strata = 0.5 + 0.5 * sin(i.w.y * 5.2 + rl * 9 + nz.g * 6);
+                    rock = lerp(half3(0.135, 0.14, 0.165), half3(0.50, 0.49, 0.50), saturate(rt * 0.95 + (rl - 0.5) * 0.9 + (strata - 0.5) * 0.16));
+                }
                 half3 alb = grass;
                 alb = lerp(alb, sand, smoothstep(0.35, 0.6, s.b + e));
                 // height-based blends: the path's stones poke out into the grass, clods break the edge of a field
@@ -192,7 +200,7 @@ Shader "Beets/Terrain"
                 c += EnvSky(reflect(-v, n)) * pow(1 - saturate(dot(n, v)), 5) * wet * 0.6;
                 // lane AA: the Underroot's floor: the roots run across it glowing, and moss glows teal in the damp hollows
                 // (lane AD: roots in from the walls, branching and tapering, CaveRoots; the derivative outside the branch)
-                float cpx = max(length(fwidth(i.w)), 1e-3);
+                float cpx = max(length(abs(wdx) + abs(wdy)), 1e-3);
                 UNITY_BRANCH if (i.w.y < -15 && _BeetCave > 0.01)
                 {
                     half vn, vb;
@@ -202,14 +210,13 @@ Shader "Beets/Terrain"
                     c += alb * moss * half3(0.2, 0.9, 0.8) * 0.5 * _BeetCave;
                 }
                 // snow glitter: tiny crystals that catch the sun and twinkle as you move
-                float gd = distance(i.w, _WorldSpaceCameraPos);
-                if (snow > 0.3 && gd < 45)
+                if (snow > 0.3 && gd0 < 45)
                 {
                     float2 gc = floor(i.w.xz * 7);
                     half gh = frac(sin(dot(gc, float2(12.9898, 78.233))) * 43758.5453);
                     half tw = step(0.993, frac(gh * 13.7 + dot(v, half3(2.3, 1.7, 3.1))));
                     half gsh = MainLightRealtimeShadow(TransformWorldToShadowCoord(i.w));
-                    c += _MainLightColor.rgb * tw * gsh * snow * saturate(1 - gd / 45) * 2.5 * (1 - _BeetAtmo.x * 0.6);
+                    c += _MainLightColor.rgb * tw * gsh * snow * saturate(1 - gd0 / 45) * 2.5 * (1 - _BeetAtmo.x * 0.6);
                 }
                 return half4(BeetFog(c, i.w), 1);
             }

@@ -40,23 +40,39 @@ float WindAt(float3 p)
 // Snow settles on things that face up, above the snow line, in the mountains only.
 half SnowAt(float3 p, half ny)
 {
-    if (_BeetSnow.y <= 0) return 0;
-    float a = degrees(atan2(p.z, p.x)); a += a < 0 ? 360 : 0;
-    float r = length(p.xz);
-    half zone = smoothstep(_BeetSnow.z - 6, _BeetSnow.z + 4, a) * smoothstep(_BeetSnow.w + 6, _BeetSnow.w - 4, a) * smoothstep(_BeetSnowR, _BeetSnowR + 25, r);
-    half nz = SAMPLE_TEXTURE2D(_BeetNoise, sampler_BeetNoise, p.xz * 0.07).g;
-    half h = smoothstep(_BeetSnow.x - 3, _BeetSnow.x + 5, p.y + (nz - 0.5) * 6);
-    return saturate(zone * h * smoothstep(0.35, 0.75, ny + (nz - 0.5) * 0.4) * _BeetSnow.y);
+    half res = 0;
+    UNITY_BRANCH if (_BeetSnow.y > 0 && p.y >= _BeetSnow.x - 6.0 && dot(p.xz, p.xz) > _BeetSnowR * _BeetSnowR)
+    {
+        float a = degrees(atan2(p.z, p.x)); a += a < 0 ? 360 : 0;
+        float r = length(p.xz);
+        half zone = smoothstep(_BeetSnow.z - 6, _BeetSnow.z + 4, a) * smoothstep(_BeetSnow.w + 6, _BeetSnow.w - 4, a) * smoothstep(_BeetSnowR, _BeetSnowR + 25, r);
+        UNITY_BRANCH if (zone > 0.001h)
+        {
+            half nz = SAMPLE_TEXTURE2D_LOD(_BeetNoise, sampler_BeetNoise, p.xz * 0.07, 0).g;
+            half h = smoothstep(_BeetSnow.x - 3, _BeetSnow.x + 5, p.y + (nz - 0.5) * 6);
+            res = saturate(zone * h * smoothstep(0.35, 0.75, ny + (nz - 0.5) * 0.4) * _BeetSnow.y);
+        }
+    }
+    return res;
 }
 
 // 0..1, how far inside the bog a point is
 half BogAt(float3 p)
 {
-    if (_BeetBogZone.w <= 0) return 0;
-    float a = degrees(atan2(p.z, p.x)); a += a < 0 ? 360 : 0;
-    float r = length(p.xz);
-    return smoothstep(_BeetBogZone.x - 3, _BeetBogZone.x + 5, a) * smoothstep(_BeetBogZone.y + 3, _BeetBogZone.y - 5, a)
-         * smoothstep(_BeetBogZone.z - 5, _BeetBogZone.z + 5, r) * smoothstep(_BeetBogZone.w + 5, _BeetBogZone.w - 8, r);
+    half res = 0;
+    if (_BeetBogZone.w > 0)
+    {
+        float r2 = dot(p.xz, p.xz);
+        float rLo = _BeetBogZone.z - 5, rHi = _BeetBogZone.w + 5;
+        UNITY_BRANCH if (r2 > rLo * rLo && r2 < rHi * rHi)
+        {
+            float a = degrees(atan2(p.z, p.x)); a += a < 0 ? 360 : 0;
+            float r = sqrt(r2);
+            res = smoothstep(_BeetBogZone.x - 3, _BeetBogZone.x + 5, a) * smoothstep(_BeetBogZone.y + 3, _BeetBogZone.y - 5, a)
+                * smoothstep(_BeetBogZone.z - 5, _BeetBogZone.z + 5, r) * smoothstep(_BeetBogZone.w + 5, _BeetBogZone.w - 8, r);
+        }
+    }
+    return res;
 }
 
 // The sky as seen in a direction, for reflections and fog. Matches Sky.shader closely enough to read as the same sky.
@@ -273,9 +289,8 @@ float WindGust(float3 p, out float gust) { return WindGustT(p, _Time.y, gust); }
 // Meadow patches: lush deep-green hollows, sunny rises, drier golden drifts and cool blue-green swales. rgb multiplies a
 // grass colour, a = 0..1 how long the grass grows there. The grass blades use it per clump; the ground under them can
 // multiply its grass colour by lerp(1, rgb, 0.6) so the blades fade out into ground of their own colour.
-half4 Meadow(float2 xz, out half sun)
+half4 MeadowA(half4 a, out half sun)
 {
-    half4 a = SAMPLE_TEXTURE2D_LOD(_BeetNoise, sampler_BeetNoise, xz * 0.011, 0);
     sun = saturate(a.r * 1.05h - 0.02h); // the broad blend the Terrain shader's grass uses
     half3 c = lerp(half3(0.62h, 0.82h, 0.62h), half3(1.04h, 1.02h, 0.86h), sun);
     half dry = smoothstep(0.58h, 0.74h, a.a + (a.g - 0.5h) * 0.3h);
@@ -284,7 +299,12 @@ half4 Meadow(float2 xz, out half sun)
     c = lerp(c, half3(0.7h, 0.88h, 0.86h), cool * 0.6h);
     return half4(c, saturate(a.g * 1.7h - 0.35h + dry * 0.2h));
 }
+half4 Meadow(float2 xz, out half sun)
+{
+    return MeadowA(SAMPLE_TEXTURE2D_LOD(_BeetNoise, sampler_BeetNoise, xz * 0.011, 0), sun);
+}
 half4 Meadow(float2 xz) { half sun; return Meadow(xz, sun); }
+half4 MeadowA(half4 a) { half sun; return MeadowA(a, sun); }
 // What a beet canopy averages to from far off (lane S): the far beets (Plants.shader) pre-filter towards it and the Terrain
 // paints it past the beets' drawing range, so near and far fields match. Patchy at a field's scale, as real crops grow.
 // (BeetCanopyA: with the broad noise, xz * 0.011 .r, already sampled)

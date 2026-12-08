@@ -201,6 +201,7 @@ namespace Beets
             Scale[i] = .98f + r1 * .34f;
             if (State[i] != BeetState.Planted) CropMap.Planted(i, 1);
             State[i] = BeetState.Planted;
+            packDirty = true;
             grip[i] = Resist(i);
             homing[i] = null;
             Planted[Field[i]]++;
@@ -356,6 +357,7 @@ namespace Beets
             if (State[i] != BeetState.Flying)
             {
                 State[i] = BeetState.Flying;
+                packDirty = true;
                 active.Add(i);
             }
             rest[i] = 0;
@@ -367,6 +369,7 @@ namespace Beets
             if (State[i] == BeetState.Loose)
             {
                 State[i] = BeetState.Flying;
+                packDirty = true;
                 active.Add(i);
                 rest[i] = 0;
                 spin[i] = Random.insideUnitSphere * 160;
@@ -381,6 +384,7 @@ namespace Beets
             if (State[i] == BeetState.Gone) return;
             if (State[i] != BeetState.Flying) Loosen(i, Vector3.up * 2);
             homing[i] = t;
+            packDirty = true;
             vel[i] = Vector3.up * Random.Range(1.5f, 3f) + Random.insideUnitSphere;
         }
         public bool IsHoming(int i) => !ReferenceEquals(homing[i], null);
@@ -393,6 +397,7 @@ namespace Beets
                 CropMap.Planted(i, -1);
             }
             State[i] = BeetState.Gone;
+            packDirty = true;
             homing[i] = null;
             Unlink(i);
             Push(i);
@@ -881,8 +886,8 @@ namespace Beets
                 mb.SetVector("_LodFade", l == 0 ? new Vector4(-1000, 1e5f, 1, 1) : l == 1 ? new Vector4(-1000, d1, 1, w1)
                                              : l == 2 ? new Vector4(d1, 1e5f, w1, 1) : new Vector4(-1000, 1e5f, 1, 1));
                 var rp = new RenderParams(sl >= L ? fadeMat : material) { matProps = mb, worldBounds = new Bounds(cp, Vector3.one * 900),
-                                                      shadowCastingMode = l == 1 || l == 2 ? UnityEngine.Rendering.ShadowCastingMode.On
-                                                                                           : UnityEngine.Rendering.ShadowCastingMode.Off,
+                                                      shadowCastingMode = l == 1 || (l == 2 && Quality >= .9f) ? UnityEngine.Rendering.ShadowCastingMode.On
+                                                                                                               : UnityEngine.Rendering.ShadowCastingMode.Off,
                                                       receiveShadows = true, camera = cam,
                                                       motionVectorMode = l < 3 ? MotionVectorGenerationMode.Object : MotionVectorGenerationMode.Camera }; // own motion vectors (TAA) where sway shows
                 Graphics.RenderMeshPrimitives(rp, l == 0 ? lod0 : l == 1 ? lod1 : l == 2 ? lod2 : lod3, 0, n);
@@ -918,8 +923,10 @@ namespace Beets
         byte[] packB, packWas;
         System.IO.MemoryStream packMs;
         string packed;
+        bool packDirty = true;
         public string Pack()
         {
+            if (!packDirty && packed != null) return packed;
             int len = N / 4 + 1;
             if (packB == null || packB.Length != len)
             {
@@ -929,11 +936,14 @@ namespace Beets
             }
             var b = packB;
             System.Array.Clear(b, 0, len);
+            var st = State;
+            var hm = homing;
             for (int i = 0; i < N; i++)
-                b[i >> 2] |= (byte)((State[i] == BeetState.Gone || IsHoming(i) ? 2
-                                     : State[i] == BeetState.Planted           ? 0
-                                                                               : 1)
+                b[i >> 2] |= (byte)((st[i] == BeetState.Gone || !ReferenceEquals(hm[i], null) ? 2
+                                     : st[i] == BeetState.Planted                              ? 0
+                                                                                               : 1)
                                     << ((i & 3) * 2));
+            packDirty = false;
             if (packed != null && System.MemoryExtensions.SequenceEqual(new System.ReadOnlySpan<byte>(b), new System.ReadOnlySpan<byte>(packWas))) return packed;
             System.Buffer.BlockCopy(b, 0, packWas, 0, len);
             packMs ??= new System.IO.MemoryStream(len);
@@ -944,6 +954,7 @@ namespace Beets
         }
         public void Unpack(string s)
         {
+            packDirty = true;
             var b = new byte[N / 4 + 1];
             using (var z = new System.IO.Compression.DeflateStream(new System.IO.MemoryStream(System.Convert.FromBase64String(s)),
                                                                    System.IO.Compression.CompressionMode.Decompress))

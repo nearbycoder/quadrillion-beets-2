@@ -135,7 +135,7 @@ namespace Beets
         /// <summary>What is moved away (Menus.Usable skips it): a set, not a class, for the same reason.</summary>
         static readonly HashSet<VisualElement> awaySet = new HashSet<VisualElement>();
         static bool IsAway(VisualElement e) => awaySet.Contains(e);
-        /// <summary>Off the screen (still styled, laid out and drawn) or back.</summary>
+        /// <summary>Off the screen (still styled and laid out, without drawing or receiving opacity updates) or back.</summary>
         static void Away(VisualElement e, bool away)
         {
             if (away) awaySet.Add(e);
@@ -143,7 +143,10 @@ namespace Beets
             if (hideNone)
                 e.style.display = away ? DisplayStyle.None : DisplayStyle.Flex;
             else
+            {
                 e.style.translate = away ? new Translate(-30000, 0) : new Translate(0, 0);
+                e.style.visibility = away ? Visibility.Hidden : Visibility.Visible;
+            }
         }
 
         // ---- the book and its pages -----------------------------------------------------------------
@@ -708,13 +711,18 @@ namespace Beets
         // ---- map -------------------------------------------------------------------------------------
         Texture2D map;
         VisualElement sheet, me;
-        readonly List<(VisualElement e, Robot r)> bots = new List<(VisualElement, Robot)>();
+        readonly List<(VisualElement e, Robot r, float px, float py)> bots = new List<(VisualElement, Robot, float, float)>();
+        static Fountain[] mapFountains;
+        static Gate[] mapGates;
+        float pinsT, mePx = -999, mePy = -999, meYaw = -999;
         /// <summary>The map is drawn fresh on each look (pins, field numbers and gates move); it is light.</summary>
         void BuildMap()
         {
             var p = bookPages["Map"];
             p.root.Clear();
             bots.Clear();
+            pinsT = 0;
+            mePx = mePy = meYaw = -999;
             var m = p.root.El(null, "map");
             sheet = m.El("sheet");
             sheet.style.backgroundImage = map;
@@ -734,15 +742,24 @@ namespace Beets
             }
             foreach (var c in SellChute.All)
                 if (c.Open && c.zone != 8) Pin(c.transform.position, "chute");
-            foreach (var f in FindObjectsByType<Fountain>(FindObjectsSortMode.None))
-                if (f.transform.position.y > -15) Pin(f.transform.position, "fountain");
-            foreach (var g in FindObjectsByType<Gate>(FindObjectsSortMode.None))
-                if (!G.Flags.Contains(g.uid)) Pin(g.transform.position, G.HasKey(g.zone) ? "key" : "lock");
+            if (mapFountains == null || mapFountains.Length > 0 && !mapFountains[0])
+                mapFountains = FindObjectsByType<Fountain>(FindObjectsSortMode.None);
+            foreach (var f in mapFountains)
+                if (f && f.transform.position.y > -15) Pin(f.transform.position, "fountain");
+            if (mapGates == null || mapGates.Length > 0 && !mapGates[0])
+                mapGates = FindObjectsByType<Gate>(FindObjectsSortMode.None);
+            foreach (var g in mapGates)
+                if (g && !G.Flags.Contains(g.uid)) Pin(g.transform.position, G.HasKey(g.zone) ? "key" : "lock");
             foreach (var r in Robot.All)
-                if (r.Fixed && r.transform.position.y > -15) bots.Add((Pin(r.transform.position, "robots"), r));
+                if (r.Fixed && r.transform.position.y > -15)
+                {
+                    var pe = Pin(r.transform.position, "robots");
+                    bots.Add((pe, r, -999, -999));
+                }
             foreach (var q in G.Goals())
                 if (q.at is Vector3 gp) Pin(Route.To(new Vector3(0, 5, 0), gp), q.icon).AddToClassList("goal");
             me = Pin(Vector3.zero, "arrow");
+            me.usageHints = UsageHints.DynamicTransform;
             Pins();
 
             var detail = p.detail = p.root.El("detail keys");
@@ -792,10 +809,40 @@ namespace Beets
         void Pins()
         {
             if (me == null) return;
-            foreach (var b in bots) Put(b.e, b.r.transform.position);
-            Put(me, G.Player.transform.position);
-            me.style.rotate = new Rotate(G.Player.Yaw);
-            me.Show(G.Player.transform.position.y > -15);
+            var r = G.W.Meta.mapRect;
+            if ((pinsT -= Time.unscaledDeltaTime) <= 0)
+            {
+                pinsT = .16f;
+                for (int i = 0; i < bots.Count; i++)
+                {
+                    var b = bots[i];
+                    if (!b.r) continue;
+                    var bp = b.r.transform.position;
+                    float px = 100 * Mathf.InverseLerp(r.x0, r.x1, bp.x), py = 100 * (1 - Mathf.InverseLerp(r.z0, r.z1, bp.z));
+                    if (Mathf.Abs(px - b.px) > .05f || Mathf.Abs(py - b.py) > .05f)
+                    {
+                        b.e.style.left = Length.Percent(px);
+                        b.e.style.top = Length.Percent(py);
+                        bots[i] = (b.e, b.r, px, py);
+                    }
+                }
+            }
+            var mp = G.Player.transform.position;
+            float mx = 100 * Mathf.InverseLerp(r.x0, r.x1, mp.x), my = 100 * (1 - Mathf.InverseLerp(r.z0, r.z1, mp.z));
+            if (Mathf.Abs(mx - mePx) > .05f || Mathf.Abs(my - mePy) > .05f)
+            {
+                mePx = mx;
+                mePy = my;
+                me.style.left = Length.Percent(mx);
+                me.style.top = Length.Percent(my);
+            }
+            float yaw = G.Player.Yaw;
+            if (Mathf.Abs(yaw - meYaw) > .5f)
+            {
+                meYaw = yaw;
+                me.style.rotate = new Rotate(yaw);
+            }
+            me.Show(mp.y > -15);
         }
     }
 }
