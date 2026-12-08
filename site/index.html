@@ -63,7 +63,7 @@
         <a class="btn big" href="play/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>Play in your browser</a>
         <a class="btn big glass" id="get" href="#download"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v11m-5-5 5 5 5-5M4 19h16"/></svg><span>Download free</span></a>
       </div>
-      <p class="also">Windows · Mac · Linux · web. iPhone and iPad coming soon. <a href="https://github.com/nearbycoder/quadrillion-beets-2">Source on GitHub</a></p>
+      <p class="also">Windows · Mac · Linux · Android (DroidDeck) · web. iPhone and iPad coming soon. <a href="https://github.com/nearbycoder/quadrillion-beets-2">Source on GitHub</a></p>
     </div>
     <div class="row" id="row" aria-hidden="true"></div>
   </div>
@@ -408,11 +408,22 @@
         <p>Open the disk image and drag <b>Quadrillion Beets 2</b> into <b>Applications</b>.</p></li>
       <li data-os="linux"><h3>Linux</h3>
         <a class="btn" href="https://github.com/nearbycoder/quadrillion-beets-2/releases/latest/download/QuadrillionBeets2-Linux.tar.gz">Download for Linux</a>
-        <p>Unpack it and run <code>QuadrillionBeets2.x86_64</code>.</p></li>
+        <p>Unpack it and run <code>QuadrillionBeets2.x86_64</code>, or grab the <a href="https://github.com/nearbycoder/quadrillion-beets-2/releases/latest/download/QuadrillionBeets2-x86_64.AppImage">x86_64 AppImage</a>.</p></li>
       <li data-os="ios"><h3>iPhone and iPad</h3>
         <span class="btn off" aria-disabled="true">Coming soon</span>
         <p>Play sideways, or upright with the map under your thumbs. Touch or a controller.</p></li>
     </ul>
+    <div class="droiddeck" id="droiddeck" data-os="android">
+      <div>
+        <h3>Android (DroidDeck)</h3>
+        <p>Run the Linux build on Android phones and handhelds with <a href="https://github.com/Droid-Deck/DroidDeck">DroidDeck</a>. Copy the repo below, then in DroidDeck open <b>Desktop</b> → <b>Add</b> → <b>GitHub</b>, paste <code>nearbycoder/quadrillion-beets-2</code> and tap <b>Add</b> — DroidDeck downloads the x86_64 AppImage, runs it through FEX, and checks for updates automatically.</p>
+      </div>
+      <div class="dd-actions">
+        <button class="btn" type="button" data-copy="nearbycoder/quadrillion-beets-2">Copy repo for DroidDeck</button>
+        <a class="btn glass" href="https://github.com/nearbycoder/quadrillion-beets-2/releases/latest/download/QuadrillionBeets2-x86_64.AppImage">Download .AppImage</a>
+        <p class="dd-note">Or download the <code>.AppImage</code> and pick it under <b>Desktop → Add → AppImage</b>.</p>
+      </div>
+    </div>
     <p class="note">Every version is on the <a href="https://github.com/nearbycoder/quadrillion-beets-2/releases">releases page</a>, with the source code.</p>
   </div>
 </section>
@@ -425,6 +436,7 @@
     <details><summary>Can I use a controller or a touch screen?</summary><p>Yes. The game shows the right buttons for a keyboard and mouse, an Xbox-style controller or a touch screen, and you can switch at any time.</p></details>
     <details><summary>Where is my farm saved?</summary><p>On your own device, in one of three farm slots. In the web version it is kept by your browser, so clearing your browser's site data clears your farm. Nothing is sent anywhere.</p></details>
     <details><summary>Can I make it more comfortable to play?</summary><p>The settings let you turn down head bob, change the field of view and the size of the interface, set the mouse sensitivity and invert the look, set music, voice and sound volumes separately and keep it daytime all the time.</p></details>
+    <details><summary>How do I install it on Android with DroidDeck?</summary><p>Open <a href="https://github.com/Droid-Deck/DroidDeck">DroidDeck</a>, go to <b>Desktop</b> → <b>Add</b> → <b>GitHub</b>, paste <code>nearbycoder/quadrillion-beets-2</code>, and tap <b>Add</b>. DroidDeck pulls the latest x86_64 AppImage, sets up the icon, runs it through FEX, and checks for updates. You can also download <code>QuadrillionBeets2-x86_64.AppImage</code> directly and pick it under <b>Add → AppImage</b>.</p></details>
     <details><summary>When is the iPhone and iPad version coming?</summary><p>It's on its way. Like the first game, it will play sideways or upright, with touch controls or a connected controller.</p></details>
     <details><summary>How was it made?</summary><p>With Unity and Blender. Nothing in the world is placed by hand: the island, its fields, the town, the characters and all twenty tools are built by Python scripts in Blender, and every line of dialogue is in one file. It's all <a href="https://github.com/nearbycoder/quadrillion-beets-2">on GitHub</a>.</p></details>
     <details><summary>I found a bug, or I'm stuck.</summary><p>See <a href="support/">player support</a>. If you're wedged against a cliff, open the pause menu and choose <b>I'm stuck</b>.</p></details>
@@ -438,7 +450,7 @@
       <dl class="facts">
         <dt>Title</dt><dd>Quadrillion Beets 2: Electric Beetaloo</dd>
         <dt>Developer</dt><dd>Josh Hamilton (nearbycoder)</dd>
-        <dt>Platforms</dt><dd>Windows, Mac, Linux, web browsers; iPhone and iPad coming soon</dd>
+        <dt>Platforms</dt><dd>Windows, Mac, Linux, Android (via DroidDeck), web browsers; iPhone and iPad coming soon</dd>
         <dt>Price</dt><dd>Free, with no purchases or adverts</dd>
         <dt>Genre</dt><dd>First-person farming, incremental, exploration</dd>
         <dt>Licence</dt><dd>Code: MIT. Art: CC BY 4.0</dd>

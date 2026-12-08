@@ -284,6 +284,16 @@ tbody tr:last-child > * { border-bottom: 0; }
 .platforms .btn { justify-content: center; }
 .platforms p { font-size: 15.5px; color: var(--lilac); }
 .platforms .mine { background: rgb(34 230 255 / .1); box-shadow: inset 0 0 0 2px var(--volt), 0 0 40px -10px rgb(34 230 255 / .5); }
+.platforms p a, .droiddeck a:not(.btn) { color: var(--volt); }
+.droiddeck { margin: 0 0 24px; padding: 22px 24px; border-radius: 20px; background: rgb(255 255 255 / .05); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .09); text-align: left; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 18px 28px; align-items: center; }
+.droiddeck.mine { background: rgb(34 230 255 / .1); box-shadow: inset 0 0 0 2px var(--volt), 0 0 40px -10px rgb(34 230 255 / .5); }
+.droiddeck h3 { font: 700 28px/1 "Chakra Petch", system-ui; margin-bottom: 10px; }
+.droiddeck p { font-size: 15.5px; color: var(--lilac); }
+.droiddeck b { color: var(--cream); }
+.dd-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dd-actions .btn { justify-content: center; }
+.dd-actions .btn.copied { background: #26c478; color: #051c11; box-shadow: inset 0 2px 0 #9df5c8, 0 5px 0 #116b40; }
+.dd-note { flex: 1 1 100%; font-size: 14px !important; }
 code { font: 600 .92em ui-monospace, Menlo, monospace; padding: 1px 5px; border-radius: 6px; background: rgb(255 255 255 / .1); }
 
 /* ---- questions and the press kit --------------------------------------------------------------------------------- */
@@ -327,7 +337,7 @@ dl.facts dt { font: 600 14px/1.6 Fredoka, system-ui; text-transform: uppercase; 
   .tiles .tile:last-child video { aspect-ratio: 21 / 9; }
 }
 @media (max-width: 860px) {
-  .atlas, .loot, .kit, .guide .wrap { grid-template-columns: minmax(0, 1fr); }
+  .atlas, .loot, .kit, .guide .wrap, .droiddeck { grid-template-columns: minmax(0, 1fr); }
   .map { position: relative; top: 0; }
   .chapters { grid-template-columns: minmax(0, 1fr); }
   .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
