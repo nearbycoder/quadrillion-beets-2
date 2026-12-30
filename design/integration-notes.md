@@ -2665,7 +2665,8 @@ frame).
 
 ## Lane WEB: the marketing site (done; 1 Mac build in a scratch clone, full: rsync --delete, BeetsBuild.All, BeetsBuild.Mac, 301 MB)
 - **What is there**: `site/index.html`, `style.css` and `app.js` are rewritten for the sequel. It is static, with no
-  build step and no trackers. It makes no requests outside the site except links. Fonts are self-hosted: Lilita One,
+  build step. It makes no requests outside the site except links and the anonymous counter from bloodhog.com, which
+  counts visitors, page views and play clicks. Fonts are self-hosted: Lilita One,
   a 16 KB subset of Fredoka 600 with its OFL, and Nunito. Sections in order:
   - hero: a seamless dusk loop of the lit Beetaloo, the logo, and "Play in your browser" plus a download button that
     matches your OS. It has a row of beets to pull, which counts down from 256,088 in localStorage `beets2Left`;
